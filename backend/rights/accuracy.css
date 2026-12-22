@@ -1,0 +1,340 @@
+/* Auction photo accuracy desk: the rights desk's ivory editorial language (rights.css) plus a
+   queue and record layout. System fonts only, no external assets. */
+.metric-hint {
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  line-height: 1.25;
+}
+
+.metric[aria-pressed="true"] .metric-hint {
+  color: var(--ivory);
+}
+
+.acc-metric-incorrect .metric-count,
+.acc-metric-missing .metric-count {
+  color: var(--vermilion);
+}
+
+.metric[aria-pressed="true"] .metric-count {
+  color: var(--ivory);
+}
+
+/* Seven status metrics fill whole rows instead of rights.css auto-fill, which leaves empty grey
+   tracks: one row on wide screens; below it "All" spans two columns so every row ends flush. */
+.metrics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.acc-metric {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.acc-metric-all {
+  grid-column: span 2;
+}
+
+@media (min-width: 560px) {
+  .metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 980px) {
+  .metrics {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .acc-metric-all {
+    grid-column: auto;
+  }
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 4px;
+  border: 1px solid currentcolor;
+  font: 600 11.5px/1.5 var(--mono);
+  text-align: center;
+}
+
+/* Queue and record */
+.desk {
+  display: grid;
+  gap: 16px;
+  padding-top: 4px;
+}
+
+.queue-list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+  list-style: none;
+}
+
+.queue-item {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 10px 10px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-left: 4px solid transparent;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.queue-item:hover {
+  background: var(--paper);
+}
+
+.queue-item:focus-visible {
+  outline-offset: -3px;
+}
+
+.queue-item[aria-current="true"] {
+  border-left-color: var(--vermilion);
+  background: var(--paper);
+}
+
+.queue-name {
+  font: 700 16px/1.2 var(--serif);
+  overflow-wrap: anywhere;
+}
+
+.queue-meta,
+.queue-reason {
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.queue-reason {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.queue-more {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.record {
+  min-width: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--ink);
+}
+
+.record > .empty {
+  margin-top: 0;
+}
+
+#record-body[aria-busy="true"] {
+  opacity: 0.7;
+}
+
+.record-head {
+  display: grid;
+  gap: 6px;
+}
+
+.record-head .eyebrow {
+  margin: 0;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.record-title {
+  margin: 0;
+  font: 700 clamp(28px, 4vw, 40px) / 1.1 var(--serif);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.record-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+/* Expected card beside the actual picture */
+.compare {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.compare-photo {
+  margin: 0;
+}
+
+.compare-photo .hint {
+  margin-top: 6px;
+}
+
+.acc-frame {
+  max-height: 62vh;
+  border: 1px solid var(--rule-strong);
+}
+
+.compare-sides .section-title:first-child {
+  margin-top: 0;
+}
+
+/* Status and badge colors; text always names the status */
+.acc-status {
+  border-width: 1px;
+}
+
+.acc-verified {
+  background: var(--forest);
+  color: var(--ivory);
+}
+
+.acc-screened {
+  background: var(--lavender);
+}
+
+.acc-related {
+  background: var(--acid);
+}
+
+.acc-review {
+  border-style: dashed;
+}
+
+.acc-incorrect,
+.acc-missing {
+  background: var(--vermilion);
+}
+
+.acc-hold {
+  background: var(--acid);
+}
+
+.acc-source-names-card {
+  border-color: var(--forest);
+  color: var(--forest);
+}
+
+.acc-stale-evidence,
+.acc-evidence-conflict,
+.acc-file-missing,
+.acc-stale-decision,
+.acc-damaged,
+.acc-shared-clash {
+  border-color: var(--vermilion);
+  border-width: 2px;
+}
+
+/* Decisions */
+.decision-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 132px), 1fr));
+  gap: 6px;
+  width: 100%;
+}
+
+.acc-action {
+  gap: 8px;
+  min-height: 48px;
+}
+
+.acc-action.is-current {
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.acc-action:disabled kbd {
+  border-color: var(--rule-strong);
+}
+
+.lane {
+  margin-top: 18px;
+  padding: 2px 14px 14px;
+  border: 1px solid var(--rule-strong);
+}
+
+.lane-state {
+  margin: 0;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.lane-state a,
+.card-name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.acc-game {
+  min-height: 48px;
+}
+
+.alias-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 0;
+  border-top: 1px solid var(--ink);
+  list-style: none;
+}
+
+.alias-list code {
+  display: inline-block;
+  padding: 2px 6px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+}
+
+.history-head time {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+@media (min-width: 720px) {
+  .compare {
+    grid-template-columns: minmax(220px, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+}
+
+@media (min-width: 980px) {
+  .desk {
+    grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+    align-items: start;
+    gap: 28px;
+  }
+
+  .queue {
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .compare-photo {
+    position: sticky;
+    top: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .queue-item {
+    transition: background-color 120ms ease;
+  }
+}

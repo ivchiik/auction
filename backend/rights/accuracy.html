@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Photo accuracy · Auction</title>
+    <link rel="stylesheet" href="/rights.css" />
+    <link rel="stylesheet" href="/accuracy.css" />
+    <script type="module" src="/accuracy.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="/accuracy">Auction<span class="brand-dot">.</span></a>
+      <h1 class="bar-title">Photo accuracy</h1>
+      <span class="stamp">Local only</span>
+      <a class="bar-link" href="/">Photo rights</a>
+      <a class="bar-link" href="http://127.0.0.1:4326/">
+        Photo finder<span class="sr-only"> (private local studio)</span>
+      </a>
+    </header>
+
+    <main class="page">
+      <p class="warning">
+        <strong>Accuracy is not permission.</strong> This desk records only whether a picture shows
+        its card. It never grants rights, approves redistribution or changes the Photo rights desk
+        and its approved feed. A game hold only keeps a picture out of the next accuracy export.
+      </p>
+      <p class="meta" id="meta">Loading the cards…</p>
+      <p class="status" id="load-error" role="alert" hidden></p>
+
+      <section aria-labelledby="metrics-title">
+        <h2 class="sr-only" id="metrics-title">Accuracy status</h2>
+        <div class="metrics" id="metrics" role="group" aria-label="Show cards by status"></div>
+      </section>
+
+      <section class="controls" aria-label="Filters">
+        <div class="search-row">
+          <label class="label" for="search">Search</label>
+          <input
+            id="search"
+            class="search"
+            type="search"
+            placeholder="Card, subtitle, caption or ID"
+            autocomplete="off"
+            spellcheck="false"
+            aria-keyshortcuts="/"
+          />
+          <button type="button" class="button" id="reset">Reset</button>
+        </div>
+        <div class="selects">
+          <label class="select">
+            <span class="label">Category</span>
+            <select id="category"></select>
+          </label>
+          <label class="select">
+            <span class="label">Badge</span>
+            <select id="badge"></select>
+          </label>
+        </div>
+      </section>
+
+      <div class="desk">
+        <section class="queue" aria-labelledby="queue-title">
+          <h2 class="sr-only" id="queue-title">Queue</h2>
+          <p class="summary" id="summary" aria-live="polite"></p>
+          <ol class="queue-list" id="queue"></ol>
+          <button type="button" class="button queue-more" id="more" hidden>Show more</button>
+        </section>
+
+        <section class="record" aria-labelledby="record-title">
+          <p class="empty" id="record-empty">Choose a card from the queue.</p>
+          <div id="record-body" hidden>
+            <header class="record-head">
+              <p class="eyebrow" id="record-eyebrow"></p>
+              <h2 class="record-title" id="record-title" tabindex="-1"></h2>
+              <p class="record-status" id="record-status"></p>
+              <div class="badges" id="record-badges"></div>
+            </header>
+
+            <div class="compare">
+              <figure class="compare-photo">
+                <div class="frame" id="record-figure"></div>
+                <figcaption class="hint">
+                  Private local file. Outside pages open only when you follow a link.
+                </figcaption>
+              </figure>
+              <div class="compare-sides">
+                <h3 class="section-title">Expected card</h3>
+                <dl class="facts" id="record-expected"></dl>
+                <h3 class="section-title">Actual picture</h3>
+                <dl class="facts" id="record-actual"></dl>
+              </div>
+            </div>
+
+            <h3 class="section-title">Why this status</h3>
+            <ul class="checks" id="record-reasons"></ul>
+
+            <h3 class="section-title">Screening evidence</h3>
+            <dl class="facts" id="record-evidence"></dl>
+
+            <form class="decision" id="decision-form" novalidate>
+              <fieldset class="choices">
+                <legend class="section-title">Accuracy decision</legend>
+                <div class="decision-grid" id="decisions"></div>
+              </fieldset>
+              <label class="field">
+                <span class="label">Reason</span>
+                <span class="hint">Optional. Empty uses the standard reason for the button.</span>
+                <textarea id="reason" rows="2" maxlength="2000"></textarea>
+              </label>
+              <label class="check">
+                <input type="checkbox" id="advance" checked />
+                <span>Open the next card after an accuracy decision</span>
+              </label>
+              <p class="form-error" id="form-error" role="alert" hidden></p>
+              <button type="button" class="button" id="reload" hidden>Reload record</button>
+              <p class="copy-status" id="saved" role="status"></p>
+            </form>
+
+            <section class="lane" aria-labelledby="game-title">
+              <h3 class="section-title" id="game-title">Game use</h3>
+              <p class="hint">
+                A hold keeps this card's picture out of the game export even when it is accurate.
+                Release lifts the hold. Neither grants any rights.
+              </p>
+              <p class="lane-state" id="game-state"></p>
+              <div class="actions" id="game-actions"></div>
+            </section>
+
+            <section class="lane" aria-labelledby="rights-title">
+              <h3 class="section-title" id="rights-title">Rights and redistribution</h3>
+              <p class="hint">
+                Decided separately in the Photo rights desk. Accuracy decisions never change it.
+              </p>
+              <p class="lane-state" id="rights-state"></p>
+            </section>
+
+            <h3 class="section-title">Same picture on other cards</h3>
+            <ul class="cards" id="record-shared"></ul>
+
+            <h3 class="section-title">Game IDs in the export</h3>
+            <p class="hint">Exported only while this card is accurate and not held.</p>
+            <ul class="alias-list" id="record-aliases"></ul>
+
+            <h3 class="section-title">History</h3>
+            <p class="status" id="record-problem" role="alert" hidden></p>
+            <ol class="history" id="record-history"></ol>
+          </div>
+        </section>
+      </div>
+
+      <footer class="footer">
+        <h2 class="section-title">Keys and export</h2>
+        <p>
+          <kbd>j</kbd>/<kbd>k</kbd> next or previous card, <kbd>v</kbd> verify,
+          <kbd>s</kbd> screened, <kbd>l</kbd> related, <kbd>r</kbd> review, <kbd>x</kbd> incorrect,
+          <kbd>m</kbd> missing, <kbd>/</kbd> search. Share a card with
+          <code>/accuracy#card=&lt;card ID&gt;</code>.
+        </p>
+        <p>
+          The game snapshot is built offline with
+          <code>node backend/rights/export-accuracy.mjs</code>; add <code>--check</code> to compare
+          without writing. <code>GET /api/accuracy</code> and
+          <code>GET /api/accuracy/&lt;card ID&gt;</code> answer only on 127.0.0.1.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

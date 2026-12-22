@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Photo rights · Auction</title>
+    <link rel="stylesheet" href="/rights.css" />
+    <script type="module" src="/rights.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="/">Auction<span class="brand-dot">.</span></a>
+      <h1 class="bar-title">Photo rights</h1>
+      <span class="stamp">Local only</span>
+      <a class="bar-link" href="/accuracy">Photo accuracy</a>
+      <a class="bar-link" href="/api/v1/photos" target="_blank" rel="noopener noreferrer"
+        >Approved feed</a
+      >
+    </header>
+
+    <main class="page">
+      <p class="warning">
+        <strong>Local-only desk.</strong> Decisions are saved on this computer in
+        <code>.work/open-media/rights</code>. Nothing is emailed, published or hosted, and no
+        outside image loads unless you open a link yourself.
+      </p>
+      <p class="meta" id="meta">Loading the review set…</p>
+      <p class="status" id="load-error" role="alert" hidden></p>
+
+      <section aria-labelledby="metrics-title">
+        <h2 class="sr-only" id="metrics-title">Review status</h2>
+        <div class="metrics" id="metrics" role="group" aria-label="Show photos by status"></div>
+      </section>
+
+      <section class="controls" aria-label="Filters">
+        <div class="search-row">
+          <label class="label" for="search">Search</label>
+          <input
+            id="search"
+            class="search"
+            type="search"
+            placeholder="Card, photo ID, credit or license"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="button" class="button" id="reset" disabled>Reset</button>
+        </div>
+        <div class="selects">
+          <label class="select">
+            <span class="label">Review group</span>
+            <select id="group"></select>
+          </label>
+          <label class="select">
+            <span class="label">Category</span>
+            <select id="category"></select>
+          </label>
+          <label class="select">
+            <span class="label">Check</span>
+            <select id="check"></select>
+          </label>
+          <label class="select">
+            <span class="label">Replacement candidates</span>
+            <select id="candidates"></select>
+          </label>
+        </div>
+      </section>
+
+      <section class="results" aria-labelledby="results-title">
+        <h2 class="sr-only" id="results-title">Photos</h2>
+        <p class="summary" id="summary" tabindex="-1" aria-live="polite"></p>
+        <p class="empty" id="empty" hidden>No photos match. Change the filters or press Reset.</p>
+        <ul class="grid" id="grid"></ul>
+        <nav class="pager" id="pager" aria-label="Pages" hidden>
+          <button type="button" class="button" id="prev">Previous</button>
+          <span class="page-label" id="page-label"></span>
+          <button type="button" class="button" id="next">Next</button>
+        </nav>
+      </section>
+
+      <footer class="footer">
+        <h2 class="section-title">Developer routes on this computer</h2>
+        <ul class="routes">
+          <li>
+            <a href="/api/v1/photos" target="_blank" rel="noopener noreferrer"
+              ><code>GET /api/v1/photos</code></a
+            >
+            — approved, unexpired photos for their current file, with exact credit and attribution.
+          </li>
+          <li>
+            <code>GET /api/v1/photos/&lt;photoId&gt;/image</code> — the verified file, only while
+            approved.
+          </li>
+          <li>
+            <a href="/api/rights" target="_blank" rel="noopener noreferrer"
+              ><code>GET /api/rights</code></a
+            >
+            and <code>GET /photos/&lt;photoId&gt;</code> — private desk data and file previews.
+          </li>
+        </ul>
+        <p>
+          These routes answer only on 127.0.0.1. They are a local preview, not a hosting or
+          publishing service. Third-party credits stay with each photo.
+        </p>
+      </footer>
+    </main>
+
+    <dialog class="detail" id="detail" aria-labelledby="detail-title">
+      <div class="detail-body">
+        <header class="detail-head">
+          <div>
+            <p class="eyebrow" id="detail-eyebrow"></p>
+            <h2 class="detail-title" id="detail-title"></h2>
+            <p class="detail-status" id="detail-status"></p>
+          </div>
+          <button type="button" class="button" id="detail-close">Close</button>
+        </header>
+        <div class="detail-grid">
+          <div class="detail-media">
+            <div class="frame frame-large" id="detail-figure"></div>
+            <a class="button" id="open-file" target="_blank" rel="noopener noreferrer"
+              >Open local file</a
+            >
+          </div>
+          <div class="detail-info">
+            <p class="status" id="detail-problem" role="alert" hidden></p>
+            <h3 class="section-title">Cards using this photo</h3>
+            <ul class="cards" id="detail-cards"></ul>
+
+            <h3 class="section-title">Rights details</h3>
+            <dl class="facts" id="detail-facts"></dl>
+
+            <h3 class="section-title">Exact attribution</h3>
+            <p class="attribution" id="detail-attribution"></p>
+            <button type="button" class="button" id="copy-attribution">Copy attribution</button>
+
+            <h3 class="section-title">Checks</h3>
+            <ul class="checks" id="detail-checks"></ul>
+
+            <h3 class="section-title">Replacement candidates</h3>
+            <p class="hint">
+              Links open Wikimedia Commons in a new tab; nothing loads before you click. A candidate
+              never replaces this photo automatically.
+            </p>
+            <ul class="candidates" id="detail-candidates"></ul>
+
+            <h3 class="section-title"><label for="request-text">Permission request</label></h3>
+            <p class="hint">Copy it into your own email. This desk never sends anything.</p>
+            <textarea id="request-text" class="request" rows="12" readonly></textarea>
+            <div class="actions">
+              <button type="button" class="button" id="copy-request">Copy request</button>
+            </div>
+            <p class="copy-status" id="copy-status" role="status"></p>
+
+            <form class="decision" id="decision-form" novalidate>
+              <fieldset class="choices">
+                <legend class="section-title">Record a decision</legend>
+                <label class="choice">
+                  <input type="radio" name="decision" value="approved" /> Approve
+                </label>
+                <label class="choice"
+                  ><input type="radio" name="decision" value="hold" /> Hold</label
+                >
+                <label class="choice">
+                  <input type="radio" name="decision" value="rejected" /> Reject
+                </label>
+                <label class="choice">
+                  <input type="radio" name="decision" value="unreviewed" /> Mark unreviewed
+                </label>
+              </fieldset>
+              <label class="field">
+                <span class="label">Reason (required)</span>
+                <textarea id="reason" rows="3" maxlength="2000"></textarea>
+              </label>
+              <label class="field">
+                <span class="label">Evidence or reference</span>
+                <span class="hint">
+                  Required to approve: where the permission is kept, such as the reply date and
+                  sender, a ticket number or the license page you checked, and any terms or
+                  constraints the owner set.
+                </span>
+                <textarea id="evidence" rows="3" maxlength="2000"></textarea>
+              </label>
+              <div class="group-fields" id="approve-fields" hidden>
+                <label class="field">
+                  <span class="label">Permission expires (optional)</span>
+                  <input type="date" id="expires" />
+                </label>
+                <fieldset class="confirmations">
+                  <legend class="label">Confirm every point to approve</legend>
+                  <p class="hint">
+                    The grant covers Auction and independent third-party developers outside our
+                    team. Record the owner's terms, end date and constraints above; do not approve
+                    if they conflict with a point here.
+                  </p>
+                  <label class="check">
+                    <input type="checkbox" name="confirm" value="worldwide" />
+                    <span>
+                      Worldwide hosting, API download and redistribution by Auction and by
+                      independent third-party developers, granted to them directly or sublicensable
+                      by us.
+                    </span>
+                  </label>
+                  <label class="check">
+                    <input type="checkbox" name="confirm" value="commercial" />
+                    <span>
+                      Free and commercial use in Auction and in those developers' own products,
+                      including paid apps and app store releases.
+                    </span>
+                  </label>
+                  <label class="check">
+                    <input type="checkbox" name="confirm" value="adaptation" />
+                    <span>
+                      Adaptation by us and those developers: cropping, resizing, compressing and
+                      format changes.
+                    </span>
+                  </label>
+                  <label class="check">
+                    <input type="checkbox" name="confirm" value="credits" />
+                    <span>
+                      The exact attribution above, or the owner's preferred credit, is shown
+                      wherever a credit applies, including in third-party products.
+                    </span>
+                  </label>
+                  <label class="check">
+                    <input type="checkbox" name="confirm" value="likeness" />
+                    <span>
+                      Anyone recognisable, or their estate, permits use of their likeness, or no
+                      likeness rights apply.
+                    </span>
+                  </label>
+                </fieldset>
+              </div>
+              <div class="group-fields" id="reject-fields" hidden>
+                <label class="check">
+                  <input type="checkbox" id="replace" />
+                  <span>Needs a replacement photo</span>
+                </label>
+                <label class="field">
+                  <span class="label">Candidate to check (optional)</span>
+                  <select id="candidate" disabled></select>
+                </label>
+                <p class="hint">
+                  Noting a candidate does not swap the photo. A replacement arrives through the
+                  content pipeline and comes back here for its own review.
+                </p>
+              </div>
+              <p class="form-error" id="form-error" role="alert" hidden></p>
+              <div class="actions">
+                <button type="submit" class="button button-dark" id="submit">
+                  Record decision
+                </button>
+                <button type="button" class="button" id="reload" hidden>Reload record</button>
+              </div>
+            </form>
+
+            <h3 class="section-title">History</h3>
+            <ol class="history" id="detail-history"></ol>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

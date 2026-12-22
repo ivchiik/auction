@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Photo library · Auction</title>
+    <link rel="stylesheet" href="/gallery.css" />
+    <script type="module" src="/gallery.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="/">Auction<span class="brand-dot">.</span></a>
+      <h1 class="bar-title">Photo library</h1>
+      <span class="stamp">Local review</span>
+      <a class="bar-link" href="/api/v1/photos" target="_blank" rel="noopener noreferrer"
+        >JSON API</a
+      >
+    </header>
+
+    <main class="page">
+      <p class="meta">
+        <span id="meta">Loading catalog…</span>
+        <span>· Redistribution not reviewed yet. For local developer review only.</span>
+      </p>
+
+      <section class="controls" aria-label="Filters">
+        <div class="search-row">
+          <label class="label" for="search">Search</label>
+          <input
+            id="search"
+            class="search"
+            type="search"
+            placeholder="Card name, card ID, photo ID or credit"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="button" class="button" id="reset" disabled>Reset</button>
+        </div>
+        <div class="facet">
+          <span class="label" id="categories-label">Category</span>
+          <div class="chips" id="categories" role="group" aria-labelledby="categories-label"></div>
+        </div>
+        <div class="facet">
+          <span class="label" id="flags-label">Issues</span>
+          <div class="chips" id="flags" role="group" aria-labelledby="flags-label"></div>
+        </div>
+      </section>
+
+      <section class="results" id="results" aria-labelledby="results-title">
+        <h2 class="sr-only" id="results-title">Photos</h2>
+        <div class="results-head">
+          <p class="summary" id="summary" tabindex="-1" aria-live="polite">Loading photos…</p>
+          <label class="page-size">
+            Per page
+            <select id="page-size">
+              <option value="24">24</option>
+              <option value="36">36</option>
+              <option value="48">48</option>
+            </select>
+          </label>
+        </div>
+        <p class="status" id="status" role="status" hidden></p>
+        <p class="empty" id="empty" hidden>No photos match. Change the search or press Reset.</p>
+        <ul class="grid" id="grid"></ul>
+        <nav class="pager" id="pager" aria-label="Pages" hidden>
+          <button type="button" class="button" id="prev">Previous</button>
+          <span class="page-label" id="page-label"></span>
+          <button type="button" class="button" id="next">Next</button>
+        </nav>
+      </section>
+
+      <footer class="footer">
+        <p id="notice"></p>
+        <p>
+          Credits and licenses are listed with each photo. This page loads only from this local
+          server; source and license links open the original sites.
+        </p>
+      </footer>
+    </main>
+
+    <dialog class="detail" id="detail" aria-labelledby="detail-title">
+      <div class="detail-body">
+        <header class="detail-head">
+          <div>
+            <p class="eyebrow" id="detail-eyebrow"></p>
+            <h2 class="detail-title" id="detail-title"></h2>
+          </div>
+          <button type="button" class="button" id="detail-close">Close</button>
+        </header>
+        <div class="detail-grid">
+          <div id="detail-figure"></div>
+          <div class="detail-info">
+            <div class="actions">
+              <button type="button" class="button button-dark" id="copy-url">Copy local URL</button>
+              <a class="button" id="open-file" target="_blank" rel="noopener noreferrer">
+                Open local file
+              </a>
+              <a class="button" id="open-json" target="_blank" rel="noopener noreferrer">
+                Record JSON
+              </a>
+            </div>
+            <p class="copy-status" id="copy-status" role="status"></p>
+            <h3 class="section-title">Cards using this photo</h3>
+            <ul class="cards" id="detail-cards"></ul>
+            <h3 class="section-title">Photo record</h3>
+            <dl class="facts" id="detail-facts"></dl>
+            <details class="raw">
+              <summary>Show record JSON</summary>
+              <pre id="detail-json"></pre>
+            </details>
+            <p class="note">
+              Redistribution has not been reviewed yet. These files and URLs are for local developer
+              review only and are not cleared for publication or sharing.
+            </p>
+            <p class="detail-notice" id="detail-notice"></p>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

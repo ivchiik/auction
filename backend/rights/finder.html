@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Photo finder · Auction</title>
+    <link rel="stylesheet" href="/finder.css" />
+    <script type="module" src="/finder.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#record">Skip to the selected card</a>
+    <header class="bar">
+      <a class="brand" href="/">Auction<span class="brand-dot">.</span></a>
+      <h1 class="bar-title">Photo finder</h1>
+      <span class="stamp">Private · this computer</span>
+      <nav class="bar-links" aria-label="Other desks">
+        <a class="bar-link" href="http://127.0.0.1:4325/accuracy">Photo accuracy</a>
+        <a class="bar-link" href="http://127.0.0.1:4317/library">Catalog Studio</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section class="intro" aria-labelledby="intro-title">
+        <p class="eyebrow">Replacement research</p>
+        <h2 class="headline" id="intro-title">A better picture for every hidden card</h2>
+        <p class="lede">
+          Options and choices stay in a private folder on this computer. Choosing an option records
+          a proposal and nothing more. The game, the accuracy desk and photo rights stay unchanged.
+        </p>
+        <ul class="lanes-key" aria-label="Three separate questions">
+          <li><strong>Identity</strong> Does the picture show this card?</li>
+          <li><strong>Reuse</strong> Who made it and under which terms?</li>
+          <li><strong>Promotion</strong> Never from here. The accuracy and rights desks decide.</li>
+        </ul>
+      </section>
+
+      <p class="meta" id="meta">Loading the cards…</p>
+      <p class="status" id="load-error" role="alert" hidden></p>
+      <details class="problems" id="problems" hidden>
+        <summary id="problems-summary"></summary>
+        <ul id="problems-list"></ul>
+      </details>
+
+      <section aria-labelledby="progress-title">
+        <h2 class="sr-only" id="progress-title">Progress</h2>
+        <div class="metrics" id="metrics" role="group" aria-label="Show cards by progress"></div>
+      </section>
+
+      <section class="controls" aria-label="Filters">
+        <div class="search-row">
+          <label class="label" for="search">Search all cards</label>
+          <input
+            id="search"
+            class="search"
+            type="search"
+            placeholder="Name, subtitle, category or card ID"
+            autocomplete="off"
+            spellcheck="false"
+            aria-keyshortcuts="/"
+          />
+          <button type="button" class="button" id="reset">Reset</button>
+        </div>
+        <div class="chips" id="categories" role="group" aria-label="Category"></div>
+      </section>
+
+      <div class="desk">
+        <section class="queue" aria-labelledby="queue-title">
+          <h2 class="sr-only" id="queue-title">Queue</h2>
+          <p class="summary" id="summary" aria-live="polite"></p>
+          <ol class="queue-list" id="queue"></ol>
+          <button type="button" class="button queue-more" id="more" hidden>Show more</button>
+        </section>
+
+        <section class="record" id="record" aria-labelledby="record-title" tabindex="-1">
+          <p class="empty" id="record-empty">Choose a card from the queue.</p>
+          <div id="record-body" hidden>
+            <header class="record-head">
+              <p class="eyebrow" id="record-eyebrow"></p>
+              <h2 class="record-title" id="record-title" tabindex="-1"></h2>
+              <p class="record-sub" id="record-sub"></p>
+            </header>
+
+            <div class="panels">
+              <section class="panel" aria-labelledby="current-title">
+                <h3 class="section-title" id="current-title">Current photo</h3>
+                <div class="current">
+                  <div id="current-figure"></div>
+                  <div class="current-text">
+                    <p class="lane-state" id="current-state"></p>
+                    <ul class="checks" id="current-reasons"></ul>
+                    <dl class="facts" id="current-facts"></dl>
+                    <p class="links" id="current-links"></p>
+                  </div>
+                </div>
+              </section>
+              <section class="panel" aria-labelledby="reference-title">
+                <h3 class="section-title" id="reference-title">Reference</h3>
+                <div id="reference"></div>
+              </section>
+            </div>
+
+            <section class="find" aria-labelledby="find-title">
+              <h3 class="find-title" id="find-title">Find photos</h3>
+              <p class="find-why" id="find-why"></p>
+              <div class="actions" id="find-actions"></div>
+              <p class="find-sources" id="find-sources"></p>
+              <p class="job" id="job" role="status" aria-live="polite"></p>
+              <p class="last-run" id="last-run"></p>
+              <p class="form-error" id="find-error" role="alert" hidden></p>
+            </section>
+
+            <section class="options-block" aria-labelledby="options-title">
+              <div class="options-head">
+                <h3 class="section-title" id="options-title">Best options</h3>
+                <p class="hint">
+                  Ranking points order the options within one run. They are not a probability.
+                </p>
+              </div>
+              <p class="empty" id="options-empty" hidden></p>
+              <ol class="options" id="options"></ol>
+              <ul class="notes" id="run-notes"></ul>
+              <details class="earlier" id="earlier-box" hidden>
+                <summary id="earlier-summary"></summary>
+                <ol class="options options-compact" id="earlier"></ol>
+              </details>
+            </section>
+
+            <section class="panel choice" aria-labelledby="choice-title">
+              <h3 class="section-title" id="choice-title">Your choice</h3>
+              <p class="choice-state" id="choice-state"></p>
+              <label class="field">
+                <span class="label">Reason</span>
+                <span class="hint">Optional. A weak match needs one before you propose it.</span>
+                <textarea id="reason" rows="2" maxlength="500"></textarea>
+              </label>
+              <label class="check">
+                <input type="checkbox" id="advance" checked />
+                <span>Open the next card after choosing a replacement</span>
+              </label>
+              <div class="actions">
+                <button type="button" class="button" id="undo">Undo last choice</button>
+                <button type="button" class="button" id="next">Review next card</button>
+              </div>
+              <p class="form-error" id="choice-error" role="alert" hidden></p>
+              <button type="button" class="button" id="reload" hidden>Reload card</button>
+              <p class="saved" id="saved" role="status"></p>
+              <ol class="history" id="history"></ol>
+            </section>
+
+            <section class="panel supply" aria-labelledby="supply-title">
+              <h3 class="section-title" id="supply-title">Supplied photos</h3>
+              <p class="hint">
+                Add JPEG, PNG or WebP pictures you own or were given for this card. They stay in the
+                private finder folder and join the next comparison.
+              </p>
+              <div class="upload-row">
+                <label class="file">
+                  <span class="label">Pictures</span>
+                  <input type="file" id="files" accept="image/jpeg,image/png,image/webp" multiple />
+                </label>
+                <button type="button" class="button" id="upload" disabled>
+                  Add to private inbox
+                </button>
+              </div>
+              <p class="saved" id="upload-status" role="status"></p>
+              <ul class="thumbs" id="uploads"></ul>
+              <p class="hint" id="inbox-hint"></p>
+            </section>
+          </div>
+        </section>
+      </div>
+
+      <footer class="footer">
+        <h2 class="section-title">Keys and folders</h2>
+        <p>
+          <kbd>j</kbd> and <kbd>k</kbd> move through the queue, <kbd>/</kbd> searches. Share a card
+          with <code>http://127.0.0.1:4326/#card=&lt;card ID&gt;</code>.
+        </p>
+        <p>
+          Prepared leads are compared offline with
+          <code>node backend/rights/finder.mjs --seed</code>. Runs and choices stay in
+          <code>.work/open-media/finder</code>. Nothing is published.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

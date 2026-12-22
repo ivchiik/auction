@@ -1,0 +1,9 @@
+# Photo finder engine (backend/rights/photo_match.py) and its offline tests.
+# Pinned for the private virtual environment .work/match21/venv (Python 3.13). The engine never
+# installs or downloads code at runtime. The tests use only these packages and the standard library.
+# The local CLIP model (Xenova/clip-vit-base-patch32, revision
+# 6b7c523703ae26e39be4b03774966f8571c7f523) lives in .work/match21/model and is not a package.
+pillow==13.0.0
+numpy==2.5.5
+onnxruntime==1.32.0
+tokenizers==1.0.0
