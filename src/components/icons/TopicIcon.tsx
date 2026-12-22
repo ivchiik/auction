@@ -6,9 +6,13 @@ import {
   CarIcon,
   Disc3Icon,
   FilmIcon,
+  GemIcon,
   PawPrintIcon,
+  PizzaIcon,
+  SkullIcon,
   TheaterIcon,
   UtensilsIcon,
+  WandSparklesIcon,
   type IconComponent,
 } from "./icons";
 import { SportIcon } from "./SportIcon";
@@ -22,6 +26,10 @@ const TOPIC_ICONS: Record<TopicId, IconComponent> = {
   [TopicId.Food]: UtensilsIcon,
   [TopicId.Actors]: TheaterIcon,
   [TopicId.Animals]: PawPrintIcon,
+  [TopicId.Lifestyle]: GemIcon,
+  [TopicId.Powers]: WandSparklesIcon,
+  [TopicId.Chaos]: SkullIcon,
+  [TopicId.PartyFood]: PizzaIcon,
 };
 
 export interface TopicIconProps {

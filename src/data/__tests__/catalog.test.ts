@@ -116,7 +116,7 @@ describe("catalog", () => {
     assert.ok(SPORTS_PACKS.every((pack) => pack.topic === TopicId.Sports));
   });
 
-  it("adds the 22 collection packs after them, on eight home topics", () => {
+  it("adds the 22 collection packs after them, on eight home topics before the party ones", () => {
     // Twelve food and UFC packs, then ten more: actors, animals and the car and song remixes.
     assert.equal(COLLECTION_PACKS.length, 22);
     assert.equal(PACKS.length, 35 + 22);
@@ -124,8 +124,8 @@ describe("catalog", () => {
       PACKS.slice(35).map((pack) => pack.id),
       COLLECTION_PACKS.map((pack) => pack.id)
     );
-    // Home rows: Sports and Food, Movies and Actors, Characters and Animals, Songs and Cars.
-    // Dailies keep the first five.
+    // Home rows: Sports and Food, Movies and Actors, Characters and Animals, Songs and Cars, then
+    // the four party topics (partyCatalog.test.ts). Dailies keep the original five.
     assert.deepEqual(TOPIC_ORDER, [
       TopicId.Sports,
       TopicId.Food,
@@ -135,6 +135,10 @@ describe("catalog", () => {
       TopicId.Animals,
       TopicId.Songs,
       TopicId.Cars,
+      TopicId.Lifestyle,
+      TopicId.Powers,
+      TopicId.Chaos,
+      TopicId.PartyFood,
     ]);
     assert.deepEqual([...Object.values(TopicId)].sort(), [...TOPIC_ORDER].sort());
     assert.deepEqual(DAILY_TOPIC_ORDER, ORIGINAL_TOPICS);
@@ -178,11 +182,12 @@ describe("catalog", () => {
     for (const retired of ["characters-cloud-watch", "characters-midnight-circuit"]) {
       assert.equal(getPack(retired), null, retired);
     }
-    // The summary covers the whole catalog now; the snapshot date stays the original one.
+    // The summary covers the whole catalog, with the 14 party packs of 30 cards that stay out of
+    // PACKS; the snapshot date stays the original one.
     assert.deepEqual(getCatalogSummary(), {
-      topics: 8,
-      packs: 57,
-      cards: cardsIn(PACKS),
+      topics: 8 + 4,
+      packs: 57 + 14,
+      cards: cardsIn(PACKS) + 14 * 30,
       snapshotDate: "2026-11-24",
     });
   });

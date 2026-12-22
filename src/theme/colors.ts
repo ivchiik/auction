@@ -23,6 +23,11 @@ export const PALETTE = {
   powder: "#D9E2F0",
   /** Sea-glass green for Animals: cooler and brighter than Sports' grey sage. */
   seafoam: "#D4E8DE",
+  // The party packs run a step brighter than the topics above them, each its own hue.
+  lagoon: "#C4E9EF",
+  orchid: "#F5D6EA",
+  apricot: "#FAD9B8",
+  mustard: "#F3E08E",
   scrim: "rgba(28, 37, 32, 0.45)",
 } as const;
 
@@ -53,6 +58,10 @@ export interface ColorTheme {
   topicFood: string;
   topicActors: string;
   topicAnimals: string;
+  topicLifestyle: string;
+  topicPowers: string;
+  topicChaos: string;
+  topicPartyFood: string;
   seat1: string;
   onSeat1: string;
   seat2: string;
@@ -91,6 +100,10 @@ export const LIGHT_COLORS: ColorTheme = {
   topicFood: PALETTE.saffron,
   topicActors: PALETTE.powder,
   topicAnimals: PALETTE.seafoam,
+  topicLifestyle: PALETTE.lagoon,
+  topicPowers: PALETTE.orchid,
+  topicChaos: PALETTE.apricot,
+  topicPartyFood: PALETTE.mustard,
   seat1: PALETTE.vermilion,
   onSeat1: PALETTE.ivory,
   seat2: PALETTE.lavender,

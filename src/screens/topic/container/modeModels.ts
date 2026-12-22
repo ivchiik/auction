@@ -203,14 +203,20 @@ export const buildPackCardModel = (
     translate("topic.cards", { count: pack.cards.length }),
     translate("topic.format", { budget: pack.budget, picks: rosterSizeOf(pack) }),
   ].join(" · ");
-  const positions = describePackPositions(pack.slots, translate);
+  const isParty = lineupStyleOf(pack) === LineupStyle.Party;
+  const positions = describePackPositions(
+    pack.slots,
+    translate,
+    isParty ? LineupStyle.Party : undefined
+  );
   const basis = translate("topic.ratedOn", { basis: scorings ?? pack.ratingLabel });
   const label = [
     action ?? translate("topic.choose", { pack: pack.title }),
     pack.subtitle,
     stats,
     seats?.label,
-    positions?.label,
+    // The party wording is a full sentence, and the join below adds its own full stop.
+    positions?.label.replace(/\.$/, ""),
     // Only Characters cards come with table sizes; a Movies card keeps the words it had.
     seats ? basis : null,
   ]

@@ -228,7 +228,8 @@ describe("character heroes and villains", () => {
     }
     // Lists, the chooser and dailies read PACKS, so no variant shows up as a pack of its own.
     assert.equal(PACKS.length, 57);
-    assert.equal(getCatalogSummary().packs, 57);
+    // The 14 party packs are the only ones the summary counts outside PACKS.
+    assert.equal(getCatalogSummary().packs, 57 + 14);
     const ids = new Set(all.map(({ id }) => id));
     for (const topic of Object.values(TopicId)) {
       assert.ok(

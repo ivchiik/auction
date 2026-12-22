@@ -11,4 +11,8 @@ export const TOPIC_SURFACE: Record<TopicId, ColorToken> = {
   [TopicId.Food]: "topicFood",
   [TopicId.Actors]: "topicActors",
   [TopicId.Animals]: "topicAnimals",
+  [TopicId.Lifestyle]: "topicLifestyle",
+  [TopicId.Powers]: "topicPowers",
+  [TopicId.Chaos]: "topicChaos",
+  [TopicId.PartyFood]: "topicPartyFood",
 };

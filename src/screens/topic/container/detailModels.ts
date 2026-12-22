@@ -59,6 +59,7 @@ const SOURCE_KEYS: SourceKeys = {
   [PackOrigin.Editorial]: { title: "topic.editorialSource", body: "topic.editorialSourceBody" },
   [PackOrigin.Remix]: { title: "topic.remixSource", body: "topic.remixSourceBody" },
   [PackOrigin.Roster]: { title: "topic.rosterSource", body: "topic.rosterSourceBody" },
+  [PackOrigin.Party]: { title: "topic.partySource", body: "topic.partySourceBody" },
 };
 
 /**

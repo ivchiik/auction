@@ -15,6 +15,11 @@ export enum TopicId {
   Actors = "actors",
   /** Auction editorial collection, like Food: quick play only, never a daily. */
   Animals = "animals",
+  // The four party topics (src/data/party), quick play only and never a daily.
+  Lifestyle = "lifestyle",
+  Powers = "powers",
+  Chaos = "chaos",
+  PartyFood = "partyFood",
 }
 
 export enum RatingSource {

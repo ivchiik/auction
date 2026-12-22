@@ -9,7 +9,7 @@ import {
   NoticeBanner,
   SettingsIcon,
 } from "components";
-import { TopicId } from "data";
+import { PARTY_TOPICS, TopicId } from "data";
 import { TextVariant, useTheme } from "theme";
 
 import { DailyHero } from "./components/DailyHero";
@@ -27,6 +27,11 @@ const GRID_ROWS: readonly (readonly TopicId[])[] = [
   [TopicId.Movies, TopicId.Actors],
   [TopicId.Characters, TopicId.Animals],
   [TopicId.Songs, TopicId.Cars],
+];
+
+const PARTY_ROWS: readonly (readonly TopicId[])[] = [
+  PARTY_TOPICS.slice(0, 2),
+  PARTY_TOPICS.slice(2),
 ];
 
 export const HomeTab = () => {
@@ -91,6 +96,22 @@ export const HomeTab = () => {
         />
         <View style={styles.grid}>
           {GRID_ROWS.map((row) => (
+            <View key={row.join("-")} style={styles.gridRow}>
+              {row.map((topic) => (
+                <TopicTile key={topic} topic={topic} onPress={home.handleOpenTopic} />
+              ))}
+            </View>
+          ))}
+        </View>
+
+        <AppText
+          variant={TextVariant.Title}
+          i18nKey="home.partyTitle"
+          accessibilityRole="header"
+          style={styles.sectionTitle}
+        />
+        <View style={styles.grid}>
+          {PARTY_ROWS.map((row) => (
             <View key={row.join("-")} style={styles.gridRow}>
               {row.map((topic) => (
                 <TopicTile key={topic} topic={topic} onPress={home.handleOpenTopic} />

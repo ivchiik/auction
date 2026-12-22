@@ -1,4 +1,5 @@
 import {
+  PARTY_TOPICS,
   soccerPoolOfPackId,
   sportOfPack,
   SportId,
@@ -83,6 +84,58 @@ const POSITION_ENTRIES = new Map<string, PositionEntry>([
   ["attacker", "attacker"],
   ["strategist", "strategist"],
   ["allrounder", "allrounder"],
+  ["outdoors", "outdoors"],
+  ["lounge", "lounge"],
+  ["kitchen", "kitchen"],
+  ["comfort", "comfort"],
+  ["bonus", "bonus"],
+  ["flight", "flight"],
+  ["hotel", "hotel"],
+  ["destination", "destination"],
+  ["excursion", "excursion"],
+  ["transfer", "transfer"],
+  ["ride", "ride"],
+  ["music", "music"],
+  ["snack", "snack"],
+  ["climate", "climate"],
+  ["extra", "extra"],
+  ["travel", "travel"],
+  ["stealth", "stealth"],
+  ["mind", "mind"],
+  ["defense", "defense"],
+  ["wildcard", "wildcard"],
+  ["headliner", "headliner"],
+  ["opener", "opener"],
+  ["stage", "stage"],
+  ["pass", "pass"],
+  ["amenity", "amenity"],
+  ["weapon", "weapon"],
+  ["armor", "armor"],
+  ["healing", "healing"],
+  ["tool", "tool"],
+  ["relic", "relic"],
+  ["shelter", "shelter"],
+  ["water", "water"],
+  ["gear", "gear"],
+  ["food", "food"],
+  ["rescue", "rescue"],
+  ["planner", "planner"],
+  ["hacker", "hacker"],
+  ["lookout", "lookout"],
+  ["specialist", "specialist"],
+  ["crust", "crust"],
+  ["sauce", "sauce"],
+  ["cheese", "cheese"],
+  ["topping", "topping"],
+  ["dip", "dip"],
+  ["eggs", "eggs"],
+  ["sweet", "sweet"],
+  ["savory", "savory"],
+  ["handheld", "handheld"],
+  ["wrap", "wrap"],
+  ["fries", "fries"],
+  ["popcorn", "popcorn"],
+  ["candy", "candy"],
 ]);
 
 export interface PositionLabels {
@@ -158,7 +211,8 @@ export const describeLineup = (
 
 /**
  * How a pack's lineup is worded: a sports team, or in words for a Food menu, a UFC fight card, an
- * Actors cast, an Animals lineup, a Cars garage, a Songs set or a balanced Characters team.
+ * Actors cast, an Animals lineup, a Cars garage, a Songs set, a balanced Characters team or a
+ * party pack.
  */
 export enum LineupStyle {
   /** "The whole team", "Lineup: GK ×1 · CB ×2 · …" */
@@ -177,6 +231,8 @@ export enum LineupStyle {
   Set = "set",
   /** "Five characters", "One defender, powerhouse, attacker, … per player." */
   Squad = "squad",
+  /** "Five roles", "One car, soundtrack, snack, … per player." */
+  Party = "party",
 }
 
 /** Topics whose lineups are worded rather than charted, and the words they use. */
@@ -187,6 +243,10 @@ const TOPIC_LINEUP_STYLES: Partial<Record<TopicId, LineupStyle>> = {
   [TopicId.Cars]: LineupStyle.Garage,
   [TopicId.Songs]: LineupStyle.Set,
   [TopicId.Characters]: LineupStyle.Squad,
+  [TopicId.Lifestyle]: LineupStyle.Party,
+  [TopicId.Powers]: LineupStyle.Party,
+  [TopicId.Chaos]: LineupStyle.Party,
+  [TopicId.PartyFood]: LineupStyle.Party,
 };
 
 export const lineupStyleOf = (pack: ContentPack): LineupStyle => {
@@ -309,6 +369,11 @@ const WORDED_LINEUP_KEYS: Record<Exclude<LineupStyle, LineupStyle.Team>, WordedL
     cta: "lineups.squad.cta",
     positions: "lineups.squad.positions",
   },
+  [LineupStyle.Party]: {
+    eyebrow: "lineups.party.eyebrow",
+    cta: "lineups.party.cta",
+    positions: "lineups.party.positions",
+  },
 };
 
 /** The forest card's eyebrow and call to action: "Five courses" / "Draft a menu". */
@@ -386,7 +451,7 @@ const ROSTER_PUBLISHER = "Auction character rosters";
 
 /**
  * Where a pack comes from: the licensed snapshot, Auction editorial, an Auction remix of snapshot
- * cards, a soccer player pool, or a full character roster.
+ * cards, a soccer player pool, a full character roster, or one of Auction's own party packs.
  */
 export enum PackOrigin {
   Snapshot = "snapshot",
@@ -394,9 +459,11 @@ export enum PackOrigin {
   Remix = "remix",
   Pool = "pool",
   Roster = "roster",
+  Party = "party",
 }
 
 export const packOriginOf = (pack: ContentPack): PackOrigin => {
+  if (PARTY_TOPICS.includes(pack.topic)) return PackOrigin.Party;
   if (soccerPoolOfPackId(pack.id)) return PackOrigin.Pool;
   if (pack.provenance.publisher === EDITORIAL_PUBLISHER) return PackOrigin.Editorial;
   if (pack.provenance.publisher === ROSTER_PUBLISHER) return PackOrigin.Roster;

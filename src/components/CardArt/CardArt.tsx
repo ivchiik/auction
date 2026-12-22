@@ -15,7 +15,7 @@ import { useImageLoad } from "./useImageLoad";
 export interface CardArtProps {
   name: string;
   topic: TopicId;
-  /** The card's position code: Food courses and UFC weight groups draw their own glyph. */
+  /** The card's position code: courses, weight groups and party roles draw their own glyph. */
   position?: string | null;
   /** The card's cleared photo (getDisplayCardPhoto), drawn with its own fit; null draws it. */
   photo?: DisplayCardPhoto | null;
@@ -99,8 +99,13 @@ export const CardArt = ({
               },
             ]}
           >
-            {hasRoleIcon(position) ? (
-              <RoleIcon position={position} size={layout.glyphSize} color={glyphColor} />
+            {hasRoleIcon(position, topic) ? (
+              <RoleIcon
+                position={position}
+                topic={topic}
+                size={layout.glyphSize}
+                color={glyphColor}
+              />
             ) : (
               <TopicIcon topic={topic} size={layout.glyphSize} color={glyphColor} />
             )}

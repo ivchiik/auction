@@ -1,33 +1,86 @@
+import { TopicId } from "data";
+
 import {
+  AirVentIcon,
+  AmphoraIcon,
+  AppleIcon,
+  ArmchairIcon,
+  AxeIcon,
+  BackpackIcon,
+  BathIcon,
+  BeefIcon,
+  BinocularsIcon,
   BirdIcon,
   BrainIcon,
   CakeSliceIcon,
+  CandyIcon,
+  CarIcon,
   CarrotIcon,
+  CheeseIcon,
   ChefHatIcon,
   ClapperboardIcon,
+  ClipboardListIcon,
+  CompassIcon,
+  CookieIcon,
+  CookingPotIcon,
+  DicesIcon,
+  DonutIcon,
+  DoorOpenIcon,
   DramaIcon,
+  DropletIcon,
+  DropletsIcon,
   EggFriedIcon,
   FishIcon,
+  FlameIcon,
+  FlaskRoundIcon,
+  GaugeIcon,
+  GhostIcon,
   GlassWaterIcon,
+  GuitarIcon,
+  HamburgerIcon,
+  HamIcon,
+  HammerIcon,
   HandFistIcon,
+  HotelIcon,
+  LaptopIcon,
   LaughIcon,
+  LifeBuoyIcon,
+  LuggageIcon,
+  MapPinIcon,
+  MicVocalIcon,
+  MusicIcon,
+  PackageOpenIcon,
+  PlaneIcon,
+  PopcornIcon,
   RabbitIcon,
+  RocketIcon,
   SaladIcon,
+  SandwichIcon,
   ShapesIcon,
   ShieldIcon,
+  SofaIcon,
   SoupIcon,
+  SpeakerIcon,
   SwordsIcon,
+  TentIcon,
+  TicketIcon,
+  TreesIcon,
   UtensilsIcon,
+  VaultIcon,
+  WheatIcon,
   ZapIcon,
   type IconComponent,
 } from "./icons";
 
+type RoleIcons = Readonly<Record<string, IconComponent>>;
+
 /**
  * Drawn-card glyphs for the editorial roles (Food courses, UFC weight groups, Actors' genres,
- * Animals' habitats and the spots of a balanced character team), so a starter and a dessert, or a
- * land animal and a bird, look different without photos. Every other pack keeps its topic glyph.
+ * Animals' habitats, the spots of a balanced character team and the party packs' roles), so a
+ * starter and a dessert, or a land animal and a bird, look different without photos. Every other
+ * pack keeps its topic glyph.
  */
-export const ROLE_ICONS: Readonly<Record<string, IconComponent>> = {
+const ROLE_ICONS: RoleIcons = {
   drama: DramaIcon,
   comedy: LaughIcon,
   action: ClapperboardIcon,
@@ -51,8 +104,74 @@ export const ROLE_ICONS: Readonly<Record<string, IconComponent>> = {
   attacker: SwordsIcon,
   strategist: BrainIcon,
   allrounder: ShapesIcon,
+  // Lifestyle: a house, a vacation and a road trip.
+  outdoors: TreesIcon,
+  lounge: SofaIcon,
+  kitchen: CookingPotIcon,
+  comfort: BathIcon,
+  bonus: DoorOpenIcon,
+  flight: PlaneIcon,
+  hotel: HotelIcon,
+  destination: MapPinIcon,
+  excursion: CompassIcon,
+  transfer: LuggageIcon,
+  ride: CarIcon,
+  music: MusicIcon,
+  snack: CookieIcon,
+  climate: AirVentIcon,
+  extra: PackageOpenIcon,
+  // Powers: a superpower loadout, a festival and a game inventory.
+  travel: RocketIcon,
+  stealth: GhostIcon,
+  mind: BrainIcon,
+  defense: ShieldIcon,
+  wildcard: DicesIcon,
+  headliner: MicVocalIcon,
+  opener: GuitarIcon,
+  stage: SpeakerIcon,
+  pass: TicketIcon,
+  amenity: ArmchairIcon,
+  weapon: AxeIcon,
+  armor: ShieldIcon,
+  healing: FlaskRoundIcon,
+  tool: HammerIcon,
+  relic: AmphoraIcon,
+  // Chaos: a zombie kit, an island loadout and a heist crew.
+  shelter: TentIcon,
+  water: DropletsIcon,
+  gear: BackpackIcon,
+  food: AppleIcon,
+  rescue: LifeBuoyIcon,
+  planner: ClipboardListIcon,
+  hacker: LaptopIcon,
+  lookout: BinocularsIcon,
+  specialist: VaultIcon,
+  // Party food: a pizza, a breakfast plate, fast food, street food and movie snacks.
+  crust: WheatIcon,
+  sauce: DropletIcon,
+  cheese: CheeseIcon,
+  topping: HamIcon,
+  dip: SoupIcon,
+  eggs: EggFriedIcon,
+  sweet: DonutIcon,
+  savory: BeefIcon,
+  handheld: HamburgerIcon,
+  wrap: SandwichIcon,
+  fries: FlameIcon,
+  popcorn: PopcornIcon,
+  candy: CandyIcon,
 };
 
+/** A heist's getaway driver. Formula 1 uses the same code, and its cards keep their topic glyph. */
+const CHAOS_ROLE_ICONS: RoleIcons = { ...ROLE_ICONS, driver: GaugeIcon };
+
+/** The role glyphs a topic's cards draw. */
+export const roleIconsOf = (topic?: TopicId): RoleIcons =>
+  topic === TopicId.Chaos ? CHAOS_ROLE_ICONS : ROLE_ICONS;
+
 /** Own keys only, so codes such as "constructor" never match Object.prototype. */
-export const hasRoleIcon = (position: string | null | undefined): position is string =>
-  !!position && Object.prototype.hasOwnProperty.call(ROLE_ICONS, position);
+export const hasRoleIcon = (
+  position: string | null | undefined,
+  topic?: TopicId
+): position is string =>
+  !!position && Object.prototype.hasOwnProperty.call(roleIconsOf(topic), position);

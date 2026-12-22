@@ -33,7 +33,8 @@ export interface LineupCardProps {
 
 /**
  * Fork and knife before "Five courses", a fist before "Five fighters", and each topic's own glyph
- * before a cast, animals, a garage or a set, people before a squad; sports teams have none.
+ * before a cast, animals, a garage or a set, people before a squad; sports teams have none. Party
+ * packs are listed on a PackCard, so theirs is never drawn.
  */
 const EYEBROW_ICONS: Record<LineupStyle, IconComponent | null> = {
   [LineupStyle.Team]: null,
@@ -44,6 +45,7 @@ const EYEBROW_ICONS: Record<LineupStyle, IconComponent | null> = {
   [LineupStyle.Garage]: CarIcon,
   [LineupStyle.Set]: Disc3Icon,
   [LineupStyle.Squad]: UsersIcon,
+  [LineupStyle.Party]: null,
 };
 
 /**

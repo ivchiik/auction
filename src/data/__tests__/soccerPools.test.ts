@@ -532,10 +532,11 @@ describe("All players with pools around", () => {
       2409
     );
     assert.equal(PACKS.length, 57);
+    // The summary also counts the 14 party packs of 30 cards, on four topics of their own.
     assert.deepEqual(getCatalogSummary(), {
-      topics: 8,
-      packs: 57,
-      cards: PACKS.reduce((total, pack) => total + pack.cards.length, 0),
+      topics: 8 + 4,
+      packs: 57 + 14,
+      cards: PACKS.reduce((total, pack) => total + pack.cards.length, 0) + 14 * 30,
       snapshotDate: "2026-11-24",
     });
     assert.ok(PACKS.every((pack) => !pack.id.startsWith(SOCCER_POOL_PACK_PREFIX)));

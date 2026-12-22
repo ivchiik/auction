@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { AppText, PressableCard, TOPIC_SURFACE, TopicIcon } from "components";
-import type { TopicId } from "data";
+import { PARTY_TOPICS, type TopicId } from "data";
 import { topicBlurbKey, topicNameKey } from "i18n";
 import { TextVariant, useTheme } from "theme";
 
@@ -29,7 +29,7 @@ export const TopicTile = ({ topic, onPress }: TopicTileProps) => {
       <TopicIcon topic={topic} size={isNarrow ? 24 : 28} />
       <AppText
         variant={TextVariant.Subhead}
-        numberOfLines={1}
+        numberOfLines={PARTY_TOPICS.includes(topic) ? 3 : 1}
         adjustsFontSizeToFit
         minimumFontScale={0.8}
         style={styles.label}
