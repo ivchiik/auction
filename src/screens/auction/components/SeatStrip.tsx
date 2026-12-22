@@ -48,7 +48,7 @@ export const SeatStrip = ({ seats, lotTag = null }: SeatStripProps) => {
               <AppText variant={TextVariant.BodyStrong} numberOfLines={1}>
                 {seat.name}
               </AppText>
-              <AppText variant={TextVariant.Caption} color="textMuted" numberOfLines={2}>
+              <AppText variant={TextVariant.Caption} color="textMuted">
                 {status ? `${money} · ${status}` : `${money} · ${skips}`}
               </AppText>
             </View>

@@ -97,7 +97,12 @@ export const HistoryDetailScreen = ({ route }: RootScreenProps<RootRoute.HISTORY
         accessibilityRole="header"
         style={styles.sectionTitle}
       />
-      <RatedRoster seats={record.seats} onDark={false} positionOf={detail.positionOf} />
+      <RatedRoster
+        seats={record.seats}
+        onDark={false}
+        positionOf={detail.positionOf}
+        packId={record.packId}
+      />
     </AppScreen>
   );
 };

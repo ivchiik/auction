@@ -9,12 +9,11 @@ import { _styles } from "./TopicTile.styles";
 
 export interface TopicTileProps {
   topic: TopicId;
-  /** The wide tile also shows the topic's line ("Cars · Build your dream garage"). */
-  wide?: boolean;
   onPress: (topic: TopicId) => void;
 }
 
-export const TopicTile = ({ topic, wide = false, onPress }: TopicTileProps) => {
+/** One half-width topic tile: its glyph and name on the topic's surface; the blurb is spoken. */
+export const TopicTile = ({ topic, onPress }: TopicTileProps) => {
   const { styles, theme, dimensions } = useTheme(_styles);
   const { t } = useTranslation();
   const name = t(topicNameKey(topic));
@@ -30,12 +29,12 @@ export const TopicTile = ({ topic, wide = false, onPress }: TopicTileProps) => {
       <TopicIcon topic={topic} size={isNarrow ? 24 : 28} />
       <AppText
         variant={TextVariant.Subhead}
-        numberOfLines={wide ? 2 : 1}
-        adjustsFontSizeToFit={!wide}
+        numberOfLines={1}
+        adjustsFontSizeToFit
         minimumFontScale={0.8}
         style={styles.label}
       >
-        {wide ? t("home.carsWide", { name, blurb }) : name}
+        {name}
       </AppText>
     </PressableCard>
   );

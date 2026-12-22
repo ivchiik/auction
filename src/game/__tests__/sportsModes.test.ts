@@ -4,12 +4,15 @@ import { describe, it } from "node:test";
 import {
   buildSportCatalog,
   getPack,
+  isLineupPack,
   isQuickPack,
+  packForSportMode,
   PACKS,
   rulesForPack,
   SportEra,
   SportId,
   SPORT_ORDER,
+  sportOfPack,
   sportOfPackId,
   TopicId,
   toEngineCards,
@@ -79,8 +82,33 @@ describe("sports modes", () => {
     assert.equal(sportOfPackId("f1-fantasy-team-current"), SportId.F1);
     const moviesPack = PACKS.find((pack) => pack.topic === TopicId.Movies) as ContentPack;
     assert.equal(sportOfPackId(moviesPack.id), null);
+    assert.equal(sportOfPackId("food-full-course"), null);
     // A history record can outlive its pack; it falls back to the topic glyph.
     assert.equal(sportOfPackId("soccer-retired-pack"), null);
+  });
+
+  it("offer UFC as five all-time modes, one of them a lineup, with no current era", () => {
+    assert.ok(SPORT_ORDER.includes(SportId.UFC));
+    assert.equal(new Set(SPORT_ORDER).size, 5);
+    const ufc = buildSportCatalog(SportId.UFC);
+    assert.deepEqual(ufc.eras, [SportEra.AllTime]);
+    assert.equal(ufc.modes.length, 5);
+    const packs = ufc.modes.map((mode) => {
+      assert.ok(mode.packs.alltime && !mode.packs.current, mode.key);
+      assert.equal(mode.isExtra, false, mode.key);
+      // All players is the only UFC pool: the chooser plays the shipped pack itself.
+      assert.equal(packForSportMode(mode, SportEra.AllTime, null), mode.packs.alltime, mode.key);
+      assert.equal(packForSportMode(mode, SportEra.Current, null), null, mode.key);
+      return mode.packs.alltime;
+    });
+    assert.ok(packs.every((pack) => pack.id.endsWith("-alltime") && pack.topic === TopicId.Sports));
+    assert.ok(packs.every((pack) => sportOfPackId(pack.id) === SportId.UFC));
+    assert.equal(packs.filter(isLineupPack).length, 1);
+    assert.equal(
+      PACKS.filter((pack) => sportOfPack(pack) === SportId.UFC).length,
+      packs.length,
+      "every UFC pack is a mode"
+    );
   });
 });
 
@@ -88,9 +116,13 @@ describe("sports dailies", () => {
   it("only ever pick a quick $20, five-pick pack, never a lineup", () => {
     let date = "2026-11-24";
     const seen = new Set<string>();
+    const legacy = PACKS.slice(0, 35);
     for (let day = 0; day < 120; day += 1) {
       const status = getDailyTopicStatus(createEmptyGameData(), date, TopicId.Sports);
       assert.ok(status.pack && isQuickPack(status.pack), `${date}: ${status.pack?.id}`);
+      // UFC singles are quick packs too, but dailies keep the legacy selection.
+      assert.ok(legacy.includes(status.pack), `${date}: ${status.pack.id} is not a legacy pack`);
+      assert.notEqual(sportOfPack(status.pack), SportId.UFC, date);
       seen.add(status.pack.id);
       date = addDays(date, 1);
     }

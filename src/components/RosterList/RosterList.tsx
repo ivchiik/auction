@@ -2,12 +2,14 @@ import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
+import { getDisplayCardPhoto } from "data";
 import type { SlotRule } from "engine";
 import type { SeatPickView, SeatView } from "game";
 import { positionLabels, slotLabels, type TranslationKey, type TranslationValues } from "i18n";
 import { TextVariant, useTheme } from "theme";
 
 import { AppText } from "../AppText/AppText";
+import { CardThumb, isThumbPhoto } from "../CardPhoto/CardThumb";
 import { LockIcon } from "../icons/icons";
 import { SeatAvatar } from "../SeatAvatar/SeatAvatar";
 import { _styles } from "./RosterList.styles";
@@ -20,6 +22,8 @@ export interface RosterListProps {
   showHiddenMark?: boolean;
   testID?: string;
 }
+
+const THUMB_SIZE = 36;
 
 interface RosterRow {
   key: string;
@@ -35,7 +39,7 @@ export const RosterList = ({
   showHiddenMark = false,
   testID,
 }: RosterListProps) => {
-  const { styles, theme } = useTheme(_styles);
+  const { styles, theme, dimensions } = useTheme(_styles);
   const { t } = useTranslation();
   const translate = useCallback(
     (key: TranslationKey, values?: TranslationValues) => t(key, values ?? {}),
@@ -43,6 +47,11 @@ export const RosterList = ({
   );
   const isLineup = slots.length > 1;
   const hasPositions = new Set(slots.flatMap((slot) => slot.accepts)).size > 1;
+  // Photos once any pick has one of itself, so names stay aligned down the list. A lineup on a
+  // narrow phone keeps the room for its names instead.
+  const showThumbs =
+    !(isLineup && dimensions.width < theme.breakpoints.narrowWidth) &&
+    seats.some((seat) => seat.picks.some((pick) => isThumbPhoto(getDisplayCardPhoto(pick.cardId))));
 
   const rowsFor = (seat: SeatView): RosterRow[] => {
     const tagOf = (pick: SeatPickView) =>
@@ -104,6 +113,13 @@ export const RosterList = ({
                   <AppText variant={TextVariant.Label} color="textMuted" style={styles.tag}>
                     {tag}
                   </AppText>
+                ) : null}
+                {showThumbs ? (
+                  <CardThumb
+                    photo={getDisplayCardPhoto(pick.cardId)}
+                    name={pick.name}
+                    size={THUMB_SIZE}
+                  />
                 ) : null}
                 <View style={styles.pickText}>
                   <AppText variant={TextVariant.BodyStrong}>{pick.name}</AppText>

@@ -2,7 +2,15 @@ import { TopicId, type SportId } from "data";
 import { useTheme } from "theme";
 
 import { BasketballIcon, MaskIcon } from "./CustomIcons";
-import { CarIcon, Disc3Icon, FilmIcon, type IconComponent } from "./icons";
+import {
+  CarIcon,
+  Disc3Icon,
+  FilmIcon,
+  PawPrintIcon,
+  TheaterIcon,
+  UtensilsIcon,
+  type IconComponent,
+} from "./icons";
 import { SportIcon } from "./SportIcon";
 
 const TOPIC_ICONS: Record<TopicId, IconComponent> = {
@@ -11,6 +19,9 @@ const TOPIC_ICONS: Record<TopicId, IconComponent> = {
   [TopicId.Characters]: MaskIcon,
   [TopicId.Songs]: Disc3Icon,
   [TopicId.Cars]: CarIcon,
+  [TopicId.Food]: UtensilsIcon,
+  [TopicId.Actors]: TheaterIcon,
+  [TopicId.Animals]: PawPrintIcon,
 };
 
 export interface TopicIconProps {

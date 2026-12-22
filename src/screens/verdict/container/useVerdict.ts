@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Animated, Share } from "react-native";
 import { useTranslation } from "react-i18next";
 
-import { getPack } from "data";
+import { getPack, soccerPoolOfPackId } from "data";
 import { DraftMode } from "engine";
 import { buildShareText, buildTableView, type HistorySeat } from "game";
 import { HapticKind, useHaptic, usePickPositions, useReducedMotion } from "hooks";
@@ -129,6 +129,8 @@ export const useVerdict = () => {
     isRevealed,
     isDaily,
     pack,
+    /** "Starting XI · El Clásico · Current players" when a soccer player pool was played. */
+    poolLine: pack && soccerPoolOfPackId(pack.id) ? `${pack.title} · ${pack.subtitle}` : null,
     preView,
     record,
     positionOf,

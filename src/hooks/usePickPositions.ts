@@ -25,7 +25,8 @@ export const usePickPositions = (packId: string | null): PickPositionLookup | nu
     const positions = new Set(pack?.slots.flatMap((slot) => slot.accepts) ?? []);
     if (!pack || positions.size < 2) return null;
     const translate = (key: TranslationKey, values?: TranslationValues) => t(key, values ?? {});
-    const positionByCard = new Map(pack.cards.map((card) => [card.id, card.position]));
+    const cards = pack.beforeRetirement?.cards ?? pack.cards;
+    const positionByCard = new Map(cards.map((card) => [card.id, card.position]));
     return (cardId: string) => {
       const position = positionByCard.get(cardId);
       if (!position) return null;

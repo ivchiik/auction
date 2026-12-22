@@ -9,6 +9,12 @@ export enum TopicId {
   Characters = "characters",
   Songs = "songs",
   Cars = "cars",
+  /** Auction's own editorial collection; quick play only, never a daily. */
+  Food = "food",
+  /** Auction editorial collection, like Food: quick play only, never a daily. */
+  Actors = "actors",
+  /** Auction editorial collection, like Food: quick play only, never a daily. */
+  Animals = "animals",
 }
 
 export enum RatingSource {
@@ -80,6 +86,17 @@ export interface ContentPack {
   slots: SlotRule[];
   cards: CatalogCard[];
   provenance: PackProvenance;
+  /**
+   * The pack as it was dealt before some of its cards were retired (src/data/retired.ts): that
+   * version and every card it had, in order. Only drafts saved before the retirement read it, to
+   * resume and reveal unchanged; nothing new is dealt from it.
+   */
+  beforeRetirement?: PackRelease;
+}
+
+export interface PackRelease {
+  version: string;
+  cards: readonly CatalogCard[];
 }
 
 /**

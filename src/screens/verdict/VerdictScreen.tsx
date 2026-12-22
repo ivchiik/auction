@@ -71,6 +71,7 @@ export const VerdictScreen = () => {
   return (
     <>
       <AppScreen
+        key="verdict-revealed"
         background="primary"
         statusBar="light"
         testID="verdict-screen"
@@ -119,6 +120,11 @@ export const VerdictScreen = () => {
         }
       >
         <AppText variant={TextVariant.Label} color="highlight" i18nKey="verdict.eyebrow" />
+        {verdict.poolLine ? (
+          <AppText variant={TextVariant.Label} color="textMutedOnDark" testID="verdict-pool">
+            {verdict.poolLine}
+          </AppText>
+        ) : null}
         <AppText
           variant={TextVariant.Display}
           style={[styles.title, styles.titleOnDark]}
@@ -179,7 +185,12 @@ export const VerdictScreen = () => {
           accessibilityRole="header"
           style={styles.sectionTitle}
         />
-        <RatedRoster seats={record.seats} onDark positionOf={verdict.positionOf} />
+        <RatedRoster
+          seats={record.seats}
+          onDark
+          positionOf={verdict.positionOf}
+          packId={record.packId}
+        />
         <AppButton
           i18nKey="verdict.gradeHelp"
           variant={ButtonVariant.OnDark}

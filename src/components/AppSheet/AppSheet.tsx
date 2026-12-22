@@ -15,6 +15,8 @@ export interface AppSheetProps {
   visible: boolean;
   onClose: () => void;
   title?: string;
+  /** Heading by default; a picker sheet with no eyebrow can lead with the larger Title. */
+  titleVariant?: TextVariant.Heading | TextVariant.Title;
   eyebrow?: string;
   children?: ReactNode;
   footer?: ReactNode;
@@ -35,6 +37,7 @@ export const AppSheet = ({
   visible,
   onClose,
   title,
+  titleVariant = TextVariant.Heading,
   eyebrow,
   children,
   footer,
@@ -93,7 +96,7 @@ export const AppSheet = ({
                 </AppText>
               ) : null}
               {title ? (
-                <AppText variant={TextVariant.Heading} accessibilityRole="header">
+                <AppText variant={titleVariant} accessibilityRole="header">
                   {title}
                 </AppText>
               ) : null}

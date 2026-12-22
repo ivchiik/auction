@@ -17,18 +17,12 @@ import {
   TOPIC_SURFACE,
   TopicIcon,
 } from "components";
-import { MAX_SEATS, MIN_SEATS } from "engine";
 import type { RootRoute, RootScreenProps } from "navigation";
 import { TextVariant, useTheme } from "theme";
 
 import { SeatCard } from "./components/SeatCard";
 import { useSetup } from "./container/useSetup";
 import { _styles } from "./SetupScreen.styles";
-
-const SEAT_COUNTS = Array.from(
-  { length: MAX_SEATS - MIN_SEATS + 1 },
-  (_, index) => MIN_SEATS + index
-);
 
 export const SetupScreen = ({ route }: RootScreenProps<RootRoute.SETUP>) => {
   const { styles, theme } = useTheme(_styles);
@@ -88,24 +82,44 @@ export const SetupScreen = ({ route }: RootScreenProps<RootRoute.SETUP>) => {
           accessibilityLabel={`${pack.title}. ${pack.subtitle}`}
         >
           <TopicIcon topic={pack.topic} sport={setup.sport} size={28} />
-          <AppText variant={TextVariant.Subhead} style={styles.packText} numberOfLines={2}>
-            {`${pack.title} · ${pack.subtitle}`}
+          <AppText
+            variant={TextVariant.Subhead}
+            style={styles.packText}
+            numberOfLines={setup.isPoolPack ? undefined : 3}
+          >
+            {setup.packLabel}
           </AppText>
         </View>
 
         <View style={styles.section}>
           <AppText variant={TextVariant.Label} color="textMuted" i18nKey="setup.howMany" />
-          <SegmentedControl
-            options={SEAT_COUNTS.map((count) => ({
-              value: count,
-              label: t("setup.players", { count }),
-              accessibilityLabel: t("setup.playersLabel", { count }),
-            }))}
-            value={setup.seats.length}
-            onChange={setup.handleSeatCount}
-            accessibilityLabel={t("setup.howMany")}
-            testID="setup-count"
-          />
+          {setup.seatCounts.length > 1 ? (
+            <SegmentedControl
+              options={setup.seatCounts.map((count) => ({
+                value: count,
+                label: t("setup.players", { count }),
+                accessibilityLabel: t("setup.playersLabel", { count }),
+              }))}
+              value={setup.seats.length}
+              onChange={setup.handleSeatCount}
+              accessibilityLabel={t("setup.howMany")}
+              testID="setup-count"
+            />
+          ) : (
+            // One possible table size is a fact, not a choice: no control that does nothing.
+            <AppText
+              variant={TextVariant.Subhead}
+              accessibilityLabel={t("setup.playersLabel", { count: setup.seats.length })}
+              testID="setup-count-fixed"
+            >
+              {t("setup.players", { count: setup.seats.length })}
+            </AppText>
+          )}
+          {setup.tableLimit ? (
+            <AppText variant={TextVariant.Body} color="textMuted" testID="setup-table-limit">
+              {setup.tableLimit}
+            </AppText>
+          ) : null}
         </View>
 
         <View

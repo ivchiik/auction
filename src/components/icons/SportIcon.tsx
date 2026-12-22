@@ -2,13 +2,14 @@ import { SportId } from "data";
 import { useTheme } from "theme";
 
 import { BasketballIcon, CheckeredFlagIcon, SoccerBallIcon } from "./CustomIcons";
-import { RugbyBallIcon, type IconComponent } from "./icons";
+import { HandFistIcon, RugbyBallIcon, type IconComponent } from "./icons";
 
 const SPORT_ICONS: Record<SportId, IconComponent> = {
   [SportId.Soccer]: SoccerBallIcon,
   [SportId.NFL]: RugbyBallIcon,
   [SportId.NBA]: BasketballIcon,
   [SportId.F1]: CheckeredFlagIcon,
+  [SportId.UFC]: HandFistIcon,
 };
 
 export interface SportIconProps {

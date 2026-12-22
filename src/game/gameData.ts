@@ -1,7 +1,8 @@
-import { getPack, type ContentPack } from "data";
+import { getPack, type ContentPack, type PackRelease } from "data";
 import { DraftMode, DraftPhase, parseDraftState, type DraftState } from "engine";
 
 import { createEmptyDailyRecords, ensureDailyAttempt, parseDailyRecords } from "./dailyRecords";
+import { matchesFirstCollectionRelease } from "./firstCollectionSaves";
 import { parseHistoryRecords } from "./history";
 import { recordReveal } from "./session";
 import {
@@ -46,14 +47,22 @@ const parseOptions = (value: unknown): SessionOptions | null => {
 };
 
 /** The draft must still match the shipped pack card for card, or resuming would lie. */
-const matchesShippedPack = (draft: DraftState, pack: ContentPack, packVersion: string) => {
-  if (pack.version !== packVersion || draft.pool.length !== pack.cards.length) return false;
-  const shipped = new Map(pack.cards.map((card) => [card.id, card]));
+const matchesRelease = (draft: DraftState, release: PackRelease, packVersion: string) => {
+  if (release.version !== packVersion || draft.pool.length !== release.cards.length) return false;
+  const shipped = new Map(release.cards.map((card) => [card.id, card]));
   return draft.pool.every((card) => {
     const current = shipped.get(card.id);
     return !!current && current.position === card.position && current.rating === card.rating;
   });
 };
+
+/**
+ * Today's pack, or the pack as it dealt before some of its cards were retired: a draft saved then
+ * keeps playing its own pool, retired cards included, while new drafts never see them.
+ */
+const matchesShippedPack = (draft: DraftState, pack: ContentPack, packVersion: string) =>
+  matchesRelease(draft, pack, packVersion) ||
+  (!!pack.beforeRetirement && matchesRelease(draft, pack.beforeRetirement, packVersion));
 
 type SessionParse = { session: ActiveSession | null; discarded: boolean };
 
@@ -71,7 +80,14 @@ const parseSession = (value: unknown): SessionParse => {
   if (!parsed.ok) return discard;
   const draft = parsed.value;
   const pack = getPack(draft.packId);
-  if (!pack || !matchesShippedPack(draft, pack, packVersion)) return discard;
+  if (!pack) return discard;
+  // Today's pack, the pack before a retirement, or a food or UFC pack as the first collection
+  // build shipped it (only appended to since). Every way the session keeps its own packVersion
+  // and pool.
+  const isShipped =
+    matchesShippedPack(draft, pack, packVersion) ||
+    matchesFirstCollectionRelease(draft, pack, packVersion);
+  if (!isShipped) return discard;
   if (revealed && draft.phase !== DraftPhase.Complete) return discard;
   if (draft.mode === DraftMode.Daily && !draft.dailyKey) return discard;
   return { session: { draft, packVersion, options, revealed, startedAt }, discarded: false };

@@ -34,6 +34,20 @@ export const _styles = (theme: Theme, { width }: WindowDimensions) => {
       flex: 1,
       gap: 2,
     },
+    stats: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      columnGap: theme.space.lg,
+      rowGap: theme.space.md,
+      paddingVertical: theme.space.lg,
+    },
+    stat: {
+      flexGrow: 1,
+      minWidth: 72,
+    },
+    block: {
+      gap: 2,
+    },
     links: {
       gap: theme.space.sm,
     },

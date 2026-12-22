@@ -97,6 +97,9 @@ export const AuctionScreen = () => {
           positionLabel={auction.positionLabel}
           accessibilityLabel={auction.cardAccessibilityLabel}
           isReducedMotion={auction.isReducedMotion}
+          isPhotoOpen={auction.overlay === AuctionOverlay.Photo}
+          onOpenPhoto={auction.handleOpenPhoto}
+          onClosePhoto={auction.handleCloseOverlay}
         />
         <SeatStrip seats={auction.seats} lotTag={auction.lotTag} />
       </AppScreen>

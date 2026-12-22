@@ -3,11 +3,22 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import type { ScrollViewInstance } from "react-native";
 import { useTranslation } from "react-i18next";
 
-import { getPack, rulesForPack, sportOfPack, toEngineCards } from "data";
+import {
+  getFreshPack,
+  getPack,
+  maxSeatsForPack,
+  rulesForPack,
+  seatCountsForPack,
+  soccerPoolOfPackId,
+  sportOfPack,
+  toEngineCards,
+} from "data";
 import { BotPersonality, DraftMode, MAX_SEATS, MIN_SEATS, SeatKind } from "engine";
 import { SessionBlock, SHOT_CLOCK_MS } from "game";
 import {
   describePackPositions,
+  lineupStyleOf,
+  packTitleWithPool,
   personalityBlurbKey,
   personalityNameKey,
   type TranslationKey,
@@ -38,7 +49,15 @@ export const SEAT_CHOICES: readonly SeatChoice[] = [
 export const useSetup = (params: SetupParams) => {
   const navigation = useNavigation<RootNavigation>();
   const { t } = useTranslation();
-  const pack = getPack(params.packId);
+  const shipped = getPack(params.packId);
+  /**
+   * A new quick draft deals Auction's re-rated copy of the pack, "Play again" of an older game
+   * included. Soccer, a draft pool and an already re-rated pack come back unchanged, so setup
+   * shows, seats and deals exactly the pack the table will play.
+   */
+  const dealt = useMemo(() => (shipped ? getFreshPack(shipped) : null), [shipped]);
+  // A pack that cannot seat even two is treated as gone, so Start can never be a dead button.
+  const pack = dealt && maxSeatsForPack(dealt) >= MIN_SEATS ? dealt : null;
   const startDraft = useGameStore((state) => state.startDraft);
   const unfinished = useGameStore((state) =>
     state.data.session && !state.data.session.revealed ? state.data.session.draft : null
@@ -67,11 +86,18 @@ export const useSetup = (params: SetupParams) => {
     [t]
   );
 
-  const [seats, setSeats] = useState<SetupSeatParam[]>(() =>
-    params.seats && params.seats.length >= MIN_SEATS && params.seats.length <= MAX_SEATS
-      ? params.seats
-      : [makeSeat(0), makeSeat(1)]
-  );
+  /** A player pool may only have cards for two or three seats; setup never offers more. */
+  const seatCounts = useMemo(() => (pack ? seatCountsForPack(pack) : []), [pack]);
+  const seatLimit = seatCounts[seatCounts.length - 1] ?? MAX_SEATS;
+
+  const [seats, setSeats] = useState<SetupSeatParam[]>(() => {
+    if (!params.seats || params.seats.length < MIN_SEATS) return [makeSeat(0), makeSeat(1)];
+    // "Play again" brings the last table; trim it to what this pack can seat, keeping a person.
+    const kept = params.seats.slice(0, Math.max(MIN_SEATS, seatLimit));
+    return kept.some((seat) => seat.kind === SeatKind.Human)
+      ? kept
+      : [makeSeat(0), ...kept.slice(1)];
+  });
   const [isShotClockOn, setIsShotClockOn] = useState(params.shotClock ?? shotClockDefault);
   const [editingSeat, setEditingSeat] = useState<number | null>(null);
   const [pickerSeat, setPickerSeat] = useState<number | null>(null);
@@ -82,6 +108,7 @@ export const useSetup = (params: SetupParams) => {
 
   const handleSeatCount = useCallback(
     (count: number) => {
+      if (count < MIN_SEATS || count > seatLimit) return;
       setEditingSeat(null);
       setPickerSeat(null);
       setSeats((previous) => {
@@ -101,7 +128,7 @@ export const useSetup = (params: SetupParams) => {
         return next;
       });
     },
-    [makeSeat]
+    [makeSeat, seatLimit]
   );
 
   const handleNameChange = useCallback((index: number, name: string) => {
@@ -209,20 +236,39 @@ export const useSetup = (params: SetupParams) => {
     [pack, startDraft, seats, finalNames, isShotClockOn, navigation]
   );
 
-  const unfinishedPack = unfinished ? getPack(unfinished.packId) : null;
-  const replaceBody = unfinished
-    ? t(unfinished.mode === DraftMode.Daily ? "setup.replaceBodyDaily" : "setup.replaceBody", {
-        pack: unfinishedPack?.title ?? "",
-      })
-    : "";
-
   const translate = useCallback(
     (key: TranslationKey, values?: TranslationValues) => t(key, values ?? {}),
     [t]
   );
-  /** Lineups and multi-position packs spell out what every roster is made of. */
+
+  const unfinishedPack = unfinished ? getPack(unfinished.packId) : null;
+  const replaceBody = unfinished
+    ? t(unfinished.mode === DraftMode.Daily ? "setup.replaceBodyDaily" : "setup.replaceBody", {
+        pack: unfinishedPack
+          ? packTitleWithPool(unfinishedPack.id, unfinishedPack.title, translate)
+          : "",
+      })
+    : "";
+
+  const pool = pack ? soccerPoolOfPackId(pack.id) : null;
+  const tableLimit =
+    pack && seatLimit < MAX_SEATS
+      ? pool
+        ? t("setup.tableLimitPool", { pool: pool.name, count: seatLimit })
+        : t("setup.tableLimit", { count: seatLimit })
+      : null;
+  // A pool pack's subtitle is "El Clásico · All-time greats"; its era gets a line of its own.
+  const packLabel = !pack
+    ? ""
+    : pool
+      ? `${pack.title} · ${pool.name}\n${pack.subtitle.replace(`${pool.name} · `, "")}`
+      : `${pack.title} · ${pack.subtitle}`;
+  /**
+   * Lineups and multi-position packs spell out what every roster is made of; a Food menu or UFC
+   * fight card says it in words ("One starter, soup, main, side and dessert per player.").
+   */
   const positions = useMemo(
-    () => (pack ? describePackPositions(pack.slots, translate) : null),
+    () => (pack ? describePackPositions(pack.slots, translate, lineupStyleOf(pack)) : null),
     [pack, translate]
   );
 
@@ -233,9 +279,13 @@ export const useSetup = (params: SetupParams) => {
 
   return {
     pack,
+    packLabel,
+    isPoolPack: !!pool,
     sport: pack ? sportOfPack(pack) : null,
     picks: pack ? pack.slots.reduce((total, slot) => total + slot.count, 0) : 0,
     positions,
+    seatCounts,
+    tableLimit,
     seats,
     seatSubtitle,
     humanCount,

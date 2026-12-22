@@ -11,7 +11,7 @@ import {
 import type { ContentPack } from "data";
 import { TextVariant, useTheme } from "theme";
 
-import type { ModeRowModel } from "../container/useSport";
+import type { ModeRowModel } from "../container/modeModels";
 import { _styles, ARROW_SIZE } from "./ModeRow.styles";
 
 export interface ModeRowProps {
@@ -22,23 +22,30 @@ export interface ModeRowProps {
 
 /**
  * A compact single-position mode under a hairline: title, positions and format. The row chooses
- * the mode; the info button just before the arrow opens "About this pack".
+ * the mode; the info button just before the arrow opens "About this pack". It deals the model's
+ * pack (re-rated where there is a copy); testIDs keep the shipped pack's id.
  */
 export const ModeRow = ({ model, onChoose, onAbout }: ModeRowProps) => {
   const { styles, theme } = useTheme(_styles);
+  const testID = `pack-${model.base.id}`;
   return (
-    <View style={styles.row} testID={`pack-${model.pack.id}`}>
+    <View style={styles.row} testID={testID}>
       <PressableCard
         onPress={() => onChoose(model.pack)}
         accessibilityLabel={model.label}
         style={styles.choose}
-        testID={`pack-${model.pack.id}-choose`}
+        testID={`${testID}-choose`}
       >
         <View style={styles.text}>
           <AppText variant={TextVariant.Title}>{model.pack.title}</AppText>
           <AppText variant={TextVariant.Body} color="textMuted">
             {model.detail}
           </AppText>
+          {model.limit ? (
+            <AppText variant={TextVariant.BodyStrong} color="text" testID={`${testID}-limit`}>
+              {model.limit}
+            </AppText>
+          ) : null}
         </View>
         <View style={styles.aboutSpace} />
         <ArrowRightIcon size={ARROW_SIZE} color={theme.color.primary} />
@@ -49,7 +56,7 @@ export const ModeRow = ({ model, onChoose, onAbout }: ModeRowProps) => {
           variant={IconButtonVariant.Plain}
           accessibilityLabel={model.aboutLabel}
           onPress={() => onAbout(model.pack)}
-          testID={`pack-${model.pack.id}-about`}
+          testID={`${testID}-about`}
         />
       </View>
     </View>

@@ -142,9 +142,74 @@ export const SettingsScreen = () => {
           <AppText variant={TextVariant.Body}>{settings.aboutBody}</AppText>
         </View>
 
+        {settings.ratings ? (
+          <View style={styles.section} testID="settings-ratings">
+            <AppText variant={TextVariant.Label} color="textMuted" i18nKey="settings.ratings" />
+            <View
+              style={[styles.card, styles.stats]}
+              accessible
+              accessibilityLabel={settings.ratings.statsLabel}
+              testID="settings-ratings-stats"
+            >
+              {settings.ratings.stats.map((stat) => (
+                <View key={stat.key} style={styles.stat}>
+                  <AppText variant={TextVariant.Stat} color="primary">
+                    {stat.value}
+                  </AppText>
+                  <AppText variant={TextVariant.Caption} color="textMuted">
+                    {stat.label}
+                  </AppText>
+                </View>
+              ))}
+            </View>
+            <View style={styles.block}>
+              <AppText variant={TextVariant.Subhead}>{settings.ratings.weightsTitle}</AppText>
+              <AppText variant={TextVariant.Body} testID="settings-weights">
+                {settings.ratings.weightsBody}
+              </AppText>
+            </View>
+            <View style={styles.block}>
+              <AppText variant={TextVariant.Subhead} i18nKey="settings.evidenceTitle" />
+              <AppText variant={TextVariant.Body} testID="settings-evidence">
+                {settings.ratings.evidenceBody}
+              </AppText>
+            </View>
+            {settings.ratings.discoveryBody ? (
+              <View style={styles.block}>
+                <AppText variant={TextVariant.Subhead} i18nKey="settings.discoveryTitle" />
+                <AppText variant={TextVariant.Body} testID="settings-discovery">
+                  {settings.ratings.discoveryBody}
+                </AppText>
+              </View>
+            ) : null}
+            <View style={styles.block}>
+              <AppText variant={TextVariant.Subhead} i18nKey="settings.releaseTitle" />
+              <AppText variant={TextVariant.Body} testID="settings-release">
+                {settings.ratings.releaseBody}
+              </AppText>
+            </View>
+          </View>
+        ) : null}
+
         <View style={styles.section}>
           <AppText variant={TextVariant.Label} color="textMuted" i18nKey="settings.content" />
           <AppText variant={TextVariant.Body}>{settings.contentBody}</AppText>
+          {settings.editorialBody ? (
+            <AppText variant={TextVariant.Body} testID="settings-editorial">
+              {settings.editorialBody}
+            </AppText>
+          ) : null}
+          {settings.remixBody ? (
+            <AppText variant={TextVariant.Body} testID="settings-remix">
+              {settings.remixBody}
+            </AppText>
+          ) : null}
+          <AppText variant={TextVariant.Body} testID="settings-rosters">
+            {settings.rostersBody}
+          </AppText>
+          <AppText variant={TextVariant.Body} testID="settings-pools">
+            {settings.poolsBody}
+          </AppText>
         </View>
 
         <View style={styles.section}>

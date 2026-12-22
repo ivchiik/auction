@@ -9,7 +9,6 @@ import {
   rulesForPack,
   toEngineCards,
   toPublicCard,
-  TOPIC_ORDER,
   TopicId,
   type ContentPack,
 } from "data";
@@ -38,6 +37,14 @@ import { EXPANDED_PACKS } from "../expandedCatalog";
 const NOW = Date.UTC(2026, 10, 24, 12);
 const SEEDS = [1, 7, 42, 2_026, 65_537, 4_000_000_000];
 const PERSONALITIES = [BotPersonality.Accountant, BotPersonality.Shark, BotPersonality.Gambler];
+/** The five topics the expansion was briefed for (Food came later with its own collection). */
+const ORIGINAL_TOPICS = [
+  TopicId.Sports,
+  TopicId.Movies,
+  TopicId.Characters,
+  TopicId.Songs,
+  TopicId.Cars,
+];
 const ORIGINAL_PACK_IDS = [
   "nfl-quarterbacks",
   "scifi-80s",
@@ -183,7 +190,7 @@ describe("expanded catalog", () => {
         entry.poolSize,
       ])
     );
-    for (const topic of TOPIC_ORDER) {
+    for (const topic of ORIGINAL_TOPICS) {
       assert.equal(EXPANDED_PACKS.filter((pack) => pack.topic === topic).length, 3, topic);
     }
     for (const id of ORIGINAL_PACK_IDS) {

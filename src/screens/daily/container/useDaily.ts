@@ -2,7 +2,7 @@ import { useNavigation } from "@react-navigation/native";
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { getPack, type TopicId } from "data";
+import { getFreshPack, getPack, type ContentPack, type TopicId } from "data";
 import { DraftMode, DraftPhase, SeatKind, type BotPersonality } from "engine";
 import {
   buildDailyDraftInput,
@@ -96,6 +96,18 @@ export const useDaily = () => {
     : null;
 
   /**
+   * The pack the preview describes. A daily not yet started deals Auction's re-rated copy of
+   * today's planned pack, with the same date seed and opponent; a started one keeps the pack its
+   * attempt was played with, so older dailies keep their titles and scores.
+   */
+  const selectedPack = useMemo<ContentPack | null>(() => {
+    if (!selected?.pack) return null;
+    return selected.state === DailyTopicState.Available
+      ? getFreshPack(selected.pack)
+      : selected.pack;
+  }, [selected]);
+
+  /**
    * Who sat across the table. A daily that has started is described from its own draft or saved
    * record, never from today's plan recomputed against a catalog that may have grown since.
    */
@@ -119,17 +131,17 @@ export const useDaily = () => {
   );
 
   const preview = useMemo<DailyPreviewModel | null>(() => {
-    if (!selected?.pack) return null;
+    if (!selected || !selectedPack) return null;
     const opponent = opponentFor(selected);
-    const picks = selected.pack.slots.reduce((total, slot) => total + slot.count, 0);
+    const picks = selectedPack.slots.reduce((total, slot) => total + slot.count, 0);
     return {
       status: selected,
       eyebrow: t("daily.previewEyebrow", {
         topic: t(topicNameKey(selected.topicId)),
         date: formatShortDateKey(dateKey),
       }),
-      packTitle: selected.pack.title,
-      packSubtitle: selected.pack.subtitle,
+      packTitle: selectedPack.title,
+      packSubtitle: selectedPack.subtitle,
       versus: opponent ? t("daily.previewVersus", { opponent: opponent.name }) : null,
       opponentLine:
         opponent?.personality != null
@@ -138,15 +150,20 @@ export const useDaily = () => {
               blurb: t(personalityBlurbKey(opponent.personality)),
             })
           : null,
-      rulesLine: t("daily.previewRules", { budget: selected.pack.budget, picks }),
+      rulesLine: t("daily.previewRules", { budget: selectedPack.budget, picks }),
     };
-  }, [selected, opponentFor, dateKey, t]);
+  }, [selected, selectedPack, opponentFor, dateKey, t]);
 
   const start = useCallback(
     (replaceUnfinished: boolean) => {
-      if (!selected?.plan || !selected.pack || selected.state !== DailyTopicState.Available) return;
+      if (!selected?.plan || !selectedPack || selected.state !== DailyTopicState.Available) {
+        return;
+      }
       const outcome = startDraft({
-        draft: buildDailyDraftInput(selected.plan, selected.pack, {
+        // Only the pack is re-rated: the plan keeps the date seed, opponent and draft id, so the
+        // one attempt per topic and day still holds and every phone on this build deals the date
+        // the same deck. Its order can differ from an older build's: the lowest-rated come last.
+        draft: buildDailyDraftInput(selected.plan, selectedPack, {
           you: t("common.you"),
           opponent: t(personalityNameKey(selected.plan.opponent)),
         }),
@@ -161,7 +178,7 @@ export const useDaily = () => {
       setSelectedTopic(null);
       navigation.navigate(RootRoute.AUCTION);
     },
-    [selected, startDraft, isShotClockOn, t, navigation]
+    [selected, selectedPack, startDraft, isShotClockOn, t, navigation]
   );
 
   const handleResume = useCallback(() => {

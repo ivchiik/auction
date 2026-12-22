@@ -1,4 +1,9 @@
-import { getPack, PACKS } from "./catalog";
+import { MIN_SEATS } from "engine";
+
+import { getPack, isLineupPack, PACKS } from "./catalog";
+import { maxSeatsForPack } from "./packRules";
+import { getSoccerPoolPack } from "./soccerPools/registry";
+import type { SoccerPoolId } from "./soccerPools/types";
 import { TopicId, type ContentPack } from "./types";
 
 /** Sports inside the Sports topic; names and blurbs live in i18n under `sports.<id>`. */
@@ -7,6 +12,8 @@ export enum SportId {
   NFL = "nfl",
   NBA = "nba",
   F1 = "f1",
+  /** Auction collection modes, all-time greats only. */
+  UFC = "ufc",
 }
 
 export const SPORT_ORDER: readonly SportId[] = [
@@ -14,6 +21,7 @@ export const SPORT_ORDER: readonly SportId[] = [
   SportId.NFL,
   SportId.NBA,
   SportId.F1,
+  SportId.UFC,
 ];
 
 /** Which players a mode draws from: today's or the greats of every era. */
@@ -29,7 +37,7 @@ const ERA_SUFFIX: Record<SportEra, string> = {
   [SportEra.AllTime]: "-alltime",
 };
 
-/** Sport of a Sports pack from its id prefix ("soccer-", "nfl-", "nba-", "f1-"), else null. */
+/** Sport of a Sports pack from its id prefix ("soccer-", "nfl-", "nba-", "f1-", "ufc-"), else null. */
 export const sportOfPack = (pack: ContentPack): SportId | null =>
   pack.topic === TopicId.Sports
     ? (SPORT_ORDER.find((sport) => pack.id.startsWith(`${sport}-`)) ?? null)
@@ -54,9 +62,6 @@ const modeKeyOf = (pack: ContentPack, sport: SportId): string => {
 
 export const rosterSizeOf = (pack: ContentPack): number =>
   pack.slots.reduce((total, slot) => total + slot.count, 0);
-
-/** A lineup has a separate spot count per position group; most packs have one slot. */
-export const isLineupPack = (pack: ContentPack): boolean => pack.slots.length > 1;
 
 const positionsOf = (pack: ContentPack): Set<string> =>
   new Set(pack.slots.flatMap((slot) => slot.accepts));
@@ -130,12 +135,29 @@ export const getSportCatalog = (sport: SportId): SportCatalog => {
   return built;
 };
 
+/**
+ * The pack a mode plays in one era: the shipped pack for All players (`poolId` null), or that
+ * soccer player pool's version of it. Null when the mode has no pack in the era, or the pool
+ * cannot fill even a two-seat table, so choosers simply leave the mode out.
+ */
+export const packForSportMode = (
+  mode: SportMode,
+  era: SportEra,
+  poolId: SoccerPoolId | null
+): ContentPack | null => {
+  const base = mode.packs[era];
+  if (!base) return null;
+  const pack = poolId ? getSoccerPoolPack(poolId, base) : base;
+  return pack && maxSeatsForPack(pack) >= MIN_SEATS ? pack : null;
+};
+
 export const isSportId = (value: string): value is SportId =>
   (SPORT_ORDER as readonly string[]).includes(value);
 
 /**
- * Daily tables stay short: only "quick" packs, the classic $20 budget for five picks, can be a
- * daily. Lineups such as the $40 Starting XI are for quick play only.
+ * The classic format: $20 for five picks. Format only; which packs a daily may deal (the
+ * snapshot's quick packs) is decided in game/daily.ts. Lineups such as the $40 Starting XI are
+ * never quick.
  */
 export const isQuickPack = (pack: ContentPack): boolean =>
   pack.budget === 20 && rosterSizeOf(pack) === 5;

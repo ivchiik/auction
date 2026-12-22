@@ -1,10 +1,10 @@
 import {
+  DAILY_TOPIC_ORDER,
   getPack,
-  getPacksForTopic,
   isQuickPack,
   rulesForPack,
+  SNAPSHOT_PACKS,
   toEngineCards,
-  TOPIC_ORDER,
   type ContentPack,
   type TopicId,
 } from "data";
@@ -33,9 +33,27 @@ export enum DailyTopicState {
   /** Started, then ended without a result: the attempt is used. */
   Abandoned = "abandoned",
   Completed = "completed",
-  /** No pack for this topic (should not happen with the shipped catalog). */
+  /** No daily for this topic: Food is quick play only (or the date is not a valid day). */
   Unavailable = "unavailable",
 }
+
+/**
+ * The packs each daily topic may deal: the quick $20, five-pick packs of the 35-pack licensed
+ * snapshot, and nothing added later. Collection packs (Food, UFC) are quick play only, so every
+ * daily, past or future, deals exactly the pack it did before they arrived.
+ */
+const DAILY_PACK_IDS: ReadonlyMap<string, readonly string[]> = new Map(
+  DAILY_TOPIC_ORDER.map((topic) => [
+    topic,
+    SNAPSHOT_PACKS.filter((pack) => pack.topic === topic && isQuickPack(pack)).map(
+      (pack) => pack.id
+    ),
+  ])
+);
+
+/** Pack ids a topic's daily is drawn from; empty for topics without a daily. */
+export const getDailyPackIds = (topicId: TopicId): readonly string[] =>
+  DAILY_PACK_IDS.get(topicId) ?? [];
 
 export interface DailyTopicStatus {
   topicId: TopicId;
@@ -50,14 +68,8 @@ export const getDailyTopicStatus = (
   dateKey: string,
   topicId: TopicId
 ): DailyTopicStatus => {
-  // Dailies stay short: only the quick $20, five-pick packs take part, never full lineups.
-  const plan = createDailyPlan(
-    dateKey,
-    topicId,
-    getPacksForTopic(topicId)
-      .filter(isQuickPack)
-      .map((pack) => pack.id)
-  );
+  // No pack ids (Food) means no plan, so the topic reads as unavailable.
+  const plan = createDailyPlan(dateKey, topicId, getDailyPackIds(topicId));
   const attempt = findDailyAttempt(data.daily, dateKey, topicId);
   // An attempt keeps the pack it was played with, even if the catalog changes later.
   const pack = getPack(attempt?.packId ?? plan?.packId ?? "");
@@ -85,7 +97,7 @@ export interface DailyBoard {
 }
 
 export const getDailyBoard = (data: GameData, dateKey: string): DailyBoard => {
-  const topics = TOPIC_ORDER.map((topic) => getDailyTopicStatus(data, dateKey, topic));
+  const topics = DAILY_TOPIC_ORDER.map((topic) => getDailyTopicStatus(data, dateKey, topic));
   return {
     dateKey,
     topics,

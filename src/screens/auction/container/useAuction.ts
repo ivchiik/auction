@@ -8,7 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AccessibilityInfo } from "react-native";
 import { useTranslation } from "react-i18next";
 
-import { getPack } from "data";
+import { getPack, soccerPoolOfPackId } from "data";
 import {
   DraftPhase,
   EngineErrorCode,
@@ -20,6 +20,8 @@ import {
 import { buildTableView, type SeatView } from "game";
 import { HapticKind, useAppIsActive, useHaptic, useReducedMotion } from "hooks";
 import {
+  LineupStyle,
+  lineupStyleOf,
   positionLabels,
   slotLabels,
   topicNameKey,
@@ -35,6 +37,8 @@ export enum AuctionOverlay {
   Roster = "roster",
   Rules = "rules",
   Leave = "leave",
+  /** The lot's photo and credits; like every overlay it pauses the clock and the bots. */
+  Photo = "photo",
 }
 
 export interface BidButtonModel {
@@ -338,7 +342,12 @@ export const useAuction = () => {
     cardOfLabel: progress
       ? t("auction.cardOf", { current: pad2(progress.current), total: pad2(progress.total) })
       : "",
-    contextLabel: pack ? t("auction.context", { topic: topicName, pack: pack.title }) : "",
+    /** Soccer pool drafts name their category and era instead: "El Clásico · All-time greats". */
+    contextLabel: pack
+      ? soccerPoolOfPackId(pack.id)
+        ? pack.subtitle
+        : t("auction.context", { topic: topicName, pack: pack.title })
+      : "",
     cardAccessibilityLabel: lot
       ? lotPosition
         ? t("auction.cardLabelPosition", {
@@ -353,9 +362,14 @@ export const useAuction = () => {
             note: lot.card.note,
           })
       : "",
-    /** "Goalkeeper" on the card when the pack mixes positions; null for one-position packs. */
+    /**
+     * "Goalkeeper" on the card when the pack mixes positions; null for one-position packs. A UFC
+     * fight card shows its short weight group ("Light"): the card's subtitle names the division.
+     */
     positionLabel: lotPosition
-      ? lotPosition.name.charAt(0).toUpperCase() + lotPosition.name.slice(1)
+      ? pack && lineupStyleOf(pack) === LineupStyle.FightCard
+        ? lotPosition.short
+        : lotPosition.name.charAt(0).toUpperCase() + lotPosition.name.slice(1)
       : null,
     /** Short tag for "No GK spot" on seats that sit this card out (lineups only). */
     lotTag: lotSlotShort,
@@ -383,6 +397,7 @@ export const useAuction = () => {
     handleNext,
     handleOpenRoster: () => setOverlay(AuctionOverlay.Roster),
     handleOpenRules: () => setOverlay(AuctionOverlay.Rules),
+    handleOpenPhoto: () => setOverlay(AuctionOverlay.Photo),
     handleRequestLeave: () => {
       setLeaveAction(null);
       setOverlay(AuctionOverlay.Leave);

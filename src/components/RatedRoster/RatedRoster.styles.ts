@@ -7,6 +7,14 @@ export const _styles = (theme: Theme) =>
     list: {
       gap: theme.space.lg,
     },
+    hint: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: theme.space.sm,
+    },
+    hintText: {
+      flex: 1,
+    },
     seat: {
       gap: theme.space.sm,
     },
@@ -32,6 +40,14 @@ export const _styles = (theme: Theme) =>
     },
     pickLight: {
       borderTopColor: theme.color.border,
+    },
+    // A pick that opens its rating sheet: a full-size touch target.
+    pickOpen: {
+      minHeight: theme.touchTarget,
+    },
+    // PressableCard's feedback without its scale, so the row rules stay put.
+    pressed: {
+      opacity: 0.82,
     },
     rating: {
       minWidth: 44,

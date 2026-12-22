@@ -17,6 +17,7 @@ export const en = {
     seatNumber: "Seat {{number}}",
     you: "You",
     packMissing: "This pack isn't available anymore.",
+    packInPool: "{{pack}} · {{pool}}",
   },
   tabs: {
     play: "Play",
@@ -43,11 +44,33 @@ export const en = {
       name: "Songs",
       blurb: "Hits, deep cuts and guilty pleasures.",
       daily: "Build a no-skips playlist",
+      headline: "Build your set.",
     },
     cars: {
       name: "Cars",
       blurb: "Build your dream garage.",
       daily: "Your dream garage awaits",
+      headline: "Pick your rides.",
+    },
+    food: {
+      name: "Food",
+      blurb: "Starters, mains and sweet endings.",
+      // Food is quick play only; the daily line exists because every topic has one.
+      daily: "Order for the table",
+      headline: "Build your menu.",
+    },
+    // Actors and Animals are quick play only too; their daily lines exist for the same reason.
+    actors: {
+      name: "Actors",
+      blurb: "Leading roles, scene-stealers and perfect timing.",
+      daily: "Casting call",
+      headline: "Build your cast.",
+    },
+    animals: {
+      name: "Animals",
+      blurb: "Creatures of land, sea and sky.",
+      daily: "Into the wild",
+      headline: "Go wild.",
     },
   },
   sports: {
@@ -56,13 +79,108 @@ export const en = {
     footer: "Every pick has a price.",
     modes_one: "{{count}} mode",
     modes_other: "{{count}} modes",
-    bothEras: "current and all-time players",
-    currentOnly: "current players",
+    erasBoth: "current and all-time {{people}}",
+    erasCurrent: "current {{people}}",
+    erasAllTime: "all-time greats",
     sportLabel: "{{name}}. {{blurb}}. {{modes}}, {{eras}}.",
-    soccer: { name: "Soccer", blurb: "Positions & Starting XI", headline: "Build your side." },
-    nfl: { name: "NFL", blurb: "Positions & full lineup", headline: "Build your roster." },
-    nba: { name: "NBA", blurb: "Guards, wings & bigs", headline: "Build your five." },
-    f1: { name: "Formula 1", blurb: "Drivers & fantasy team", headline: "Build your grid." },
+    soccer: {
+      name: "Soccer",
+      blurb: "Positions & Starting XI",
+      headline: "Build your side.",
+      people: "players",
+    },
+    nfl: {
+      name: "NFL",
+      blurb: "Positions & full lineup",
+      headline: "Build your roster.",
+      people: "players",
+    },
+    nba: {
+      name: "NBA",
+      blurb: "Guards, wings & bigs",
+      headline: "Build your five.",
+      people: "players",
+    },
+    f1: {
+      name: "Formula 1",
+      blurb: "Drivers & fantasy team",
+      headline: "Build your grid.",
+      people: "drivers",
+    },
+    ufc: {
+      name: "UFC",
+      blurb: "Fight Night & pound for pound",
+      headline: "Build your fight card.",
+      people: "fighters",
+    },
+  },
+  lineups: {
+    // Sports teams keep sport.lineupEyebrow ("The whole team") and sport.lineupCta.
+    menu: {
+      eyebrow_one: "{{number}} course",
+      eyebrow_other: "{{number}} courses",
+      cta: "Draft a menu",
+      positions: "Courses",
+    },
+    fightCard: {
+      eyebrow_one: "{{number}} fighter",
+      eyebrow_other: "{{number}} fighters",
+      cta: "Draft a fight card",
+      positions: "Weight groups",
+    },
+    cast: {
+      eyebrow_one: "{{number}} actor",
+      eyebrow_other: "{{number}} actors",
+      cta: "Draft a cast",
+      positions: "Roles",
+    },
+    wildlife: {
+      eyebrow_one: "{{number}} animal",
+      eyebrow_other: "{{number}} animals",
+      cta: "Draft your wildlife",
+      positions: "Habitats",
+    },
+    garage: {
+      eyebrow_one: "{{number}} car",
+      eyebrow_other: "{{number}} cars",
+      cta: "Draft a garage",
+      positions: "Classes",
+    },
+    set: {
+      eyebrow_one: "{{number}} song",
+      eyebrow_other: "{{number}} songs",
+      cta: "Draft a set",
+      positions: "Set list",
+    },
+    squad: {
+      eyebrow_one: "{{number}} character",
+      eyebrow_other: "{{number}} characters",
+      cta: "Draft a team",
+      positions: "Team spots",
+    },
+    price: "${{budget}} each for {{picks}} picks.",
+    // "One starter, soup, main, side and dessert per player."
+    oneEach: "One {{items}} per player.",
+    // "Two men from flyweight to lightweight, two men from welterweight to heavyweight and one
+    // woman per player."
+    counted: "{{items}} per player.",
+    and: "{{list}} and {{last}}",
+    countOne: "one {{name}}",
+    countMany: "{{number}} {{plural}}",
+  },
+  numbers: {
+    one: "one",
+    two: "two",
+    three: "three",
+    four: "four",
+    five: "five",
+    six: "six",
+    seven: "seven",
+    eight: "eight",
+    nine: "nine",
+    ten: "ten",
+    eleven: "eleven",
+    twelve: "twelve",
   },
   sport: {
     eraLabel: "Which players?",
@@ -79,6 +197,23 @@ export const en = {
     moreLead: "Narrower pools that the modes above already include.",
     footer: "Ratings stay hidden until the reveal.",
     lineup: "Lineup: {{slots}}",
+    eraInPool: "{{era}}, {{pool}}",
+    poolTitle: "Player pool",
+    poolAll: "All players",
+    poolAllDetail: "Rivalries, leagues & nations",
+    poolPickerLabel: "Player pool: {{pool}}, {{detail}}",
+    poolPickerHint: "Opens the list of player pools.",
+    poolOptionLabel: "{{pool}}, {{detail}}",
+    poolGroups: {
+      rivalry: "Rivalries",
+      league: "Leagues",
+      nation: "National team",
+    },
+    tableLimit: "Up to {{count}} at the table",
+    poolEmptyTitle: "Not enough players here yet.",
+    poolEmptyBody:
+      "This pool can't fill a two-seat table in this era. Try the other era or another pool.",
+    poolEmptyCta: "Show all players",
   },
   positions: {
     // No-break space: a narrow line wraps between slots, never between "ST" and "×1".
@@ -104,6 +239,53 @@ export const en = {
     c: { short: "C", name: "center", plural: "centers" },
     driver: { short: "Driver", name: "driver", plural: "drivers" },
     constructors: { short: "Team", name: "constructor", plural: "constructors" },
+    // Food courses.
+    starter: { short: "Starter", name: "starter", plural: "starters" },
+    soup: { short: "Soup", name: "soup", plural: "soups" },
+    main: { short: "Main", name: "main", plural: "mains" },
+    side: { short: "Side", name: "side", plural: "sides" },
+    dessert: { short: "Dessert", name: "dessert", plural: "desserts" },
+    breakfast: { short: "Breakfast", name: "breakfast dish", plural: "breakfast dishes" },
+    drink: { short: "Drink", name: "drink", plural: "drinks" },
+    dish: { short: "Dish", name: "dish", plural: "dishes" },
+    // UFC weight groups, worded like their packs: men's flyweight to lightweight, men's
+    // welterweight to heavyweight, and the women's divisions.
+    light: {
+      short: "Light",
+      name: "man from flyweight to lightweight",
+      plural: "men from flyweight to lightweight",
+    },
+    heavy: {
+      short: "Heavy",
+      name: "man from welterweight to heavyweight",
+      plural: "men from welterweight to heavyweight",
+    },
+    women: { short: "Women", name: "woman", plural: "women" },
+    fighter: { short: "Fighter", name: "fighter", plural: "fighters" },
+    // Actors, worded like their packs: Dramatic Leads, Comedy Greats and Action Stars.
+    drama: { short: "Drama", name: "dramatic lead", plural: "dramatic leads" },
+    comedy: { short: "Comedy", name: "comedy great", plural: "comedy greats" },
+    action: { short: "Action", name: "action star", plural: "action stars" },
+    // Animal habitats.
+    land: { short: "Land", name: "land animal", plural: "land animals" },
+    sea: { short: "Sea", name: "sea animal", plural: "sea animals" },
+    sky: { short: "Sky", name: "flying animal", plural: "flying animals" },
+    // Dream Garage remix classes.
+    classic: { short: "Classic", name: "classic supercar", plural: "classic supercars" },
+    sport: { short: "Sports", name: "sports car", plural: "sports cars" },
+    hyper: { short: "Hyper", name: "hypercar", plural: "hypercars" },
+    offroad: { short: "Off-road", name: "off-roader", plural: "off-roaders" },
+    // Festival Set remix slots.
+    retro: { short: "'80s", name: "'80s pop hit", plural: "'80s pop hits" },
+    pop: { short: "Pop", name: "2020s pop hit", plural: "2020s pop hits" },
+    rock: { short: "Rock", name: "rock song", plural: "rock songs" },
+    hiphop: { short: "Hip-hop", name: "hip-hop track", plural: "hip-hop tracks" },
+    // Spots of a balanced character team.
+    defender: { short: "Defense", name: "defender", plural: "defenders" },
+    powerhouse: { short: "Power", name: "powerhouse", plural: "powerhouses" },
+    attacker: { short: "Attack", name: "attacker", plural: "attackers" },
+    strategist: { short: "Strategy", name: "strategist", plural: "strategists" },
+    allrounder: { short: "All-round", name: "all-rounder", plural: "all-rounders" },
   },
   personalities: {
     accountant: { name: "The Accountant", blurb: "pays fair value" },
@@ -126,7 +308,6 @@ export const en = {
     dailyProgress: "{{done}} of {{total}} drafted today",
     dailyAllDone: "All five drafted. New tables at midnight.",
     pickTitle: "Pick your obsession.",
-    carsWide: "{{name}} · {{blurb}}",
     topicLabel: "{{name}}. {{blurb}}",
     resumeEyebrow: "Draft in progress",
     resumeDailyEyebrow: "Daily in progress",
@@ -142,14 +323,85 @@ export const en = {
     discardConfirm: "Discard draft",
     keep: "Keep it",
   },
+  // Discovery pools: Auction drafts that cut across a topic's or sport's packs. Pool titles,
+  // sections and descriptions are content data; only the controls around them are copy here.
+  discovery: {
+    title: "Discovery pools",
+    new: "New",
+    pools_one: "{{count}} pool",
+    pools_other: "{{count}} pools",
+    // "8 pools · Era, Style, Origin": the section names are content data.
+    entryDetail: "{{pools}} · {{sections}}",
+    entryDetailLabel: "{{pools}}: {{sections}}",
+    entryPicked: "Picked: {{pool}}",
+    entryLabel: "Discovery pools, new. {{detail}}.",
+    entryHint: "Opens the list of discovery pools.",
+    lead: "Each pool is its own draft, drawn from across {{name}}. Choose one, then narrow it with a second if you like.",
+    // Why a chooser's own switch leaves the pools alone, so the two never seem to stack.
+    scope: {
+      side: "Pools set their own rules. The All, Heroes and Villains switch only filters the casts on the main list.",
+      era: "Pools set their own rules. The Current and All-time switch only filters the modes on the main list.",
+    },
+    meta: "{{cards}} · {{seats}}",
+    metaLabel: "{{cards}}, {{seats}}",
+    narrowTitle: "Narrow it down · optional",
+    narrowLead: "Keep only the cards that are in both pools.",
+    narrowLeadPicked: "Only cards in both pools are dealt. Tap the ticked pool again to undo.",
+    narrowNone: "No other pool shares enough cards with this one to seat a table.",
+    bothMeta: "{{count}} in both · {{seats}}",
+    bothLabel_one: "{{count}} card in both, {{seats}}",
+    bothLabel_other: "{{count}} cards in both, {{seats}}",
+    narrowLabel: "Narrow with {{pool}}",
+    pair: "{{first}} · {{second}}",
+    pairLabel: "{{first}}, narrowed by {{second}}",
+    stats: "{{cards}} · {{format}} · {{seats}}",
+    summaryLabel: "Your draft: {{pool}}. {{cards}}, {{price}} {{seats}}.",
+    picked: "Picked {{pool}}. {{cards}}, {{seats}}.",
+    unavailable: "This choice can't seat a table right now. Clear it and pick another pool.",
+    clear: "Clear",
+    clearLabel: "Clear the chosen pools",
+    start: "Set the table",
+    startLabel: "Set the table for {{pool}}: {{cards}}, {{seats}}",
+  },
+  // Character rosters (Marvel, DC, Attack on Titan, Mortal Kombat). Roster names, what each score
+  // measures and the team shapes are content data; only the controls around them are copy here.
+  rosters: {
+    // A roster's card opens its sheet, so what it says out loud starts with what the sheet offers.
+    choose: {
+      scoringAndSide: "Choose the scoring and side for {{roster}}",
+      sideAndShape: "Choose a side and team shape for {{roster}}",
+      side: "Choose a side for {{roster}}",
+      shape: "Choose a team shape for {{roster}}",
+      none: "Review the draft for {{roster}}",
+    },
+    characters: "{{count}} characters",
+    // A whole side's size. A team shape can seat fewer, so table sizes stay with the shapes.
+    total: "{{characters}} in total",
+    // Attack on Titan: "Fan favorites for all 72, or squad skills for 30".
+    scorings: "{{full}} for all {{total}}, or {{other}} for {{part}}",
+    scoringsTitle: "Two ways to score",
+    scoringsBody:
+      "{{scorings}}. The two scales are separate and never mix. Open the card to choose one.",
+    sideNote: "{{side}} Each keeps the same score as in the full roster.",
+    eyebrow: "Character roster",
+    // Under the Heroes or Villains switch; "All" is the switch's own first option.
+    pinned: "The cast list is set to {{side}}. Choose All there to see every side.",
+    sidesLabel: "Who's in the draft",
+    shapeTitle: "Team shape",
+    // Sides offer different shapes, so this names none of them; each option describes itself.
+    shapeLead: "Choose how to fill your five spots.",
+    picked: "Picked {{roster}}. {{characters}}, {{seats}}.",
+    summaryLabel:
+      "Your draft: {{roster}}, scored by {{scoring}}. {{characters}}, {{price}} {{seats}}.",
+  },
   topic: {
     title: "Choose your pack.",
     cards: "{{count}} cards",
     format: "${{budget}} · {{picks}} picks",
-    ratedOn: "Rated on: {{basis}}",
+    ratedOn: "{{basis}}",
     choose: "Set the table for {{pack}}",
     about: "About this pack",
-    aboutLabel: "About the {{pack}} pack",
+    aboutLabel: "About {{pack}}",
     detailEyebrow: "Pack details",
     positions: "Positions",
     snapshot: "Snapshot",
@@ -158,6 +410,57 @@ export const en = {
     images: "Artwork",
     imagesSome: "Photos load from {{hosts}}. Offline, drawn cards stand in for them.",
     imagesNone: "This pack has no photos, so every card is drawn.",
+    // Character rosters: portraits are cleared one card at a time, and most builds have none.
+    imagesPortraits_one:
+      "{{count}} of these {{total}} cards has a portrait in this version. The rest are drawn.",
+    imagesPortraits_other:
+      "{{count}} of these {{total}} cards have a portrait in this version. The rest are drawn.",
+    imagesPortraitsAll: "Every card has a portrait in this version.",
+    poolSource: "Player pool",
+    poolSourceBody: "Players chosen by Auction editorial on {{date}}. {{selection}}",
+    editorialSource: "Auction editorial",
+    editorialSourceBody: "Chosen and rated by Auction editorial on {{date}}. {{selection}}",
+    remixSource: "Auction remix",
+    remixSourceBody:
+      "Mixed by Auction on {{date}} from snapshot cards. {{selection}} Each card keeps its original name, rating and rating basis.",
+    // The full character rosters were never in the snapshot, and their numbers can be years older
+    // than the day they were scored.
+    rosterSource: "Character roster",
+    rosterSourceBody:
+      "Supplied for Auction and scored on {{scored}}. The numbers behind the scores are dated {{date}}. {{selection}}",
+    // Re-rated packs: where the cards came from, without the old rating claims. Their rating
+    // method follows under "How ratings work".
+    editorialSourceBodyFresh: "Chosen by Auction editorial on {{date}}. {{selection}}",
+    remixSourceBodyFresh: "Mixed by Auction on {{date}} from snapshot cards. {{selection}}",
+    // Characters: each cast in full, or only the cards tagged as heroes or villains.
+    characterFilter: {
+      // Visible over the switch, so it reads as part of the cast list rather than the pools.
+      heading: "Casts",
+      label: "Which characters?",
+      // Follows the Heroes and Villains hints, for a cast the switch has to leave out.
+      unsorted: "{{cast}} isn't sorted into heroes and villains, so you'll find it under All.",
+      all: { name: "All", spoken: "All characters", hint: "Every card in each cast." },
+      hero: {
+        name: "Heroes",
+        spoken: "Heroes only",
+        hint: "Only the heroes in each cast.",
+        note: "{{count}} of the {{total}} {{cast}} cards: the ones tagged as heroes in the snapshot. Ratings and their basis are unchanged.",
+        freshNote:
+          "{{count}} of the {{total}} {{cast}} cards: the ones tagged as heroes in the snapshot.",
+      },
+      villain: {
+        name: "Villains",
+        spoken: "Villains only",
+        hint: "Only the villains in each cast.",
+        note: "{{count}} of the {{total}} {{cast}} cards: the ones tagged as villains in the snapshot. Ratings and their basis are unchanged.",
+        freshNote:
+          "{{count}} of the {{total}} {{cast}} cards: the ones tagged as villains in the snapshot.",
+      },
+    },
+    // Every table size setup offers for a pack, from the engine's deck check.
+    seatRange: "{{min}}–{{max}} players",
+    seatRangeLabel: "{{min}} to {{max}} players",
+    seatsOnly: "{{count}} players only",
   },
   setup: {
     eyebrow: "Make it a game night",
@@ -187,6 +490,8 @@ export const en = {
     replaceBodyDaily: "Your unfinished {{pack}} daily will end, and today's attempt stays used.",
     replaceConfirm: "End it and start",
     keepOld: "Keep the old one",
+    tableLimit: "This pack has enough cards for up to {{count}} at the table.",
+    tableLimitPool: "Up to {{count}} people can play {{pool}} in this mode.",
   },
   auction: {
     title: "The draft room",
@@ -260,6 +565,60 @@ export const en = {
     cardLabel: "{{name}}. {{subtitle}}. {{note}} Rating hidden until the verdict.",
     cardLabelPosition:
       "{{position}}: {{name}}. {{subtitle}}. {{note}} Rating hidden until the verdict.",
+  },
+  // After the reveal: how one pick's score was built. Only picks whose saved score matches a
+  // rating profile open it. Roles, facts, grades, reasons, method and source are data.
+  ratingDetail: {
+    hint: "Tap a pick to see how its score was built.",
+    openHint: "Shows how this score was built.",
+    score: "Score",
+    scoreLabel: "Score {{rating}}",
+    drafted: "{{name}} paid ${{price}}",
+    factsTitle: "At a glance",
+    factLabel: "{{label}}: {{value}}",
+    breakdownTitle: "How the score is built",
+    breakdownLead: "Each grade counts toward the score by its weight.",
+    metricWeight: "Weight {{weight}}% · {{points}} pts",
+    metricLabel:
+      "{{label}}: grade {{value}}, weight {{weight}} percent, {{points}} points. {{basis}}",
+    // Character rosters: the role's skills, then a specialty that reads two of them together.
+    specialtyLead:
+      "The role's skills make up {{share}}% of the score. Each grade counts by its weight.",
+    specialtyEyebrow: "Specialty · {{weight}}% of the score",
+    specialtySkill: "{{skill}} {{grade}}",
+    specialtyRule: "The lower grade counts, so both have to be strong. {{reason}}",
+    specialtyLabel:
+      "Specialty: {{name}}, grade {{value}}. {{first}} {{firstGrade}}, {{second}} {{secondGrade}}. The lower grade counts, so both have to be strong. {{reason}} Weight {{weight}} percent, {{points}} points.",
+    mathTitle: "The math",
+    mathSkills: "Role skills",
+    mathTotal: "Weighted total",
+    mathRounded: "Rounded score",
+    mathLabel: "Weighted total {{total}}, rounded to a score of {{rating}}.",
+    mathSpecialtyLabel:
+      "Role skills {{skills}} plus {{specialty}} {{points}} make a weighted total of {{total}}, rounded to a score of {{rating}}.",
+    originalTitle: "Original score",
+    originalLabel: "Original score {{rating}}",
+    sourceDate: "Source date: {{date}}",
+    methodTitle: "Rating method",
+    sourceTitle: "Source",
+  },
+  photo: {
+    eyebrow: "Photo",
+    open: "View photo",
+    openHint: "Shows the photo larger, with its credits.",
+    subjectTitle: "In the photo",
+    relatedTitle: "Related photo",
+    relatedNote: "A related picture: it doesn't show {{name}}.",
+    lotRelated: "Related photo: {{label}}",
+    lotRelatedLabel: "The photo is a related picture, not {{name}}: {{label}}",
+    imageSubject: "Photo: {{label}}",
+    imageRelated: "Related photo, not {{name}}: {{label}}",
+    creditsTitle: "Photo credits",
+    credit: "Photo",
+    license: "License",
+    source: "Source",
+    linkLabel: "{{label}}: {{value}}",
+    linkHint: "Opens in your browser.",
   },
   verdict: {
     preEyebrow: "Rosters are in",
@@ -382,9 +741,53 @@ export const en = {
     about: "About {{app}}",
     aboutBody:
       "{{app}} is a pass-and-play draft for two to four seats: everyone gets the same budget, cards come up one at a time, and hidden ratings settle the argument.",
+    // Weighted scores, the original ratings beside them, draft pools and this offline release.
+    ratings: "Ratings and pools",
+    statCards_one: "card scored",
+    statCards_other: "cards scored",
+    statCategories_one: "category",
+    statCategories_other: "categories",
+    statPools_one: "draft pool",
+    statPools_other: "draft pools",
+    weightsTitle: "{{app}}'s weights",
+    weightsBody:
+      "Quick drafts and dailies outside soccer use {{app}}'s weighted scores, across {{places}}. Each card is scored on {{traits}} traits that suit its role, each weighted by how much it matters. Those trait scores are {{app}}'s editorial calls, not measured facts.",
+    traitRange: "{{min}} to {{max}}",
+    evidenceTitle: "Original ratings",
+    evidenceBody:
+      "Every card keeps its original rating and basis as a separate reference: the snapshot's published ratings, or the simpler blends {{app}} first gave its own packs. Drafts, dailies and results saved before this update keep the scores they were played with.",
+    discoveryTitle: "Draft pools",
+    discoveryCount_one: "{{count}} draft pool deals these cards in a new grouping.",
+    discoveryCount_other: "{{count}} draft pools deal these cards in new groupings.",
+    discoveryAdded_one: "One card in them is new to {{app}}.",
+    discoveryAdded_other: "{{count}} cards in them are new to {{app}}.",
+    discoveryPair:
+      "Two pools from the same category can also be paired to deal only the cards they share, when there are enough of them.",
+    releaseTitle: "This version",
+    releaseBody:
+      "These scores and pools ship inside this version of {{app}} and work offline; nothing updates them over the internet. Soccer keeps its own ratings and player pools.",
     content: "Content",
     contentBody:
-      "{{packs}} packs and {{cards}} cards from a data snapshot taken {{date}}, used with permission. Every rating keeps its published basis. Photos belong to their hosts and fall back to drawn cards offline.",
+      "{{packs}} packs and {{cards}} cards come from a data snapshot taken {{date}}, used with permission. Soccer plays on their published ratings; other packs keep them as the original reference. Photos belong to their hosts and fall back to drawn cards offline.",
+    poolsBody:
+      "Soccer's player pools (rivalries, leagues and German internationals) were chosen by Auction on {{date}}. Where a player's rating is the same as on their snapshot card from the same era, that card's basis is kept; other ratings and the notes are Auction editorial. Photos reuse the matching cards, credits included.",
+    editorialBody_one:
+      "{{count}} pack in {{places}} is Auction editorial: {{items}} entries chosen on {{date}} and shown on drawn cards. Its original ratings were Auction's own blends, not published figures, and stay on record.",
+    editorialBody_other:
+      "{{count}} packs in {{places}} are Auction editorial: {{items}} entries chosen on {{date}} and shown on drawn cards. Their original ratings were Auction's own blends, not published figures, and stay on record.",
+    remixBody_one:
+      "{{count}} remix lineup in {{places}} deals {{cards}} snapshot cards under their original names, with their snapshot ratings and basis on record.",
+    remixBody_other:
+      "{{count}} remix lineups in {{places}} deal {{cards}} snapshot cards under their original names, with their snapshot ratings and basis on record.",
+    rostersBody:
+      "The full Marvel, DC, Attack on Titan and Mortal Kombat rosters hold {{count}} characters, supplied for {{app}}, scored on {{date}} and {{artwork}}. Team ability and squad skills are {{app}}'s own role-weighted scores. Fan favorites and the critic ranking keep their own scales and don't measure power.",
+    // {{artwork}}: what this build shows for those characters.
+    rostersDrawn: "shown on drawn cards",
+    rostersPortraits_one:
+      "shown on drawn cards, except {{count}} that has a portrait in this version",
+    rostersPortraits_other:
+      "shown on drawn cards, except {{count}} that have a portrait in this version",
+    rostersPortraitsAll: "shown with a portrait each",
     money: "Play money",
     moneyBody:
       "Every dollar in {{app}} is play money. Nothing can be bought, sold or won, and there are no ads or accounts.",
@@ -414,7 +817,7 @@ export const en = {
       "You always keep $1 for every other open spot, so your limit drops as your roster fills. The buttons show what you can afford.",
     positionsTitle: "Positions",
     positionsBody:
-      "Lineup packs have spots for each position, such as one keeper and two centre-backs. A card can only fill a spot of its own position, so once yours are full you sit those cards out. The roster sheet shows every open spot.",
+      "Lineup packs have spots for each position or course, such as one keeper and two centre-backs, or one starter and one dessert. A card can only fill a spot of its own kind, so once yours are full you sit those cards out. The roster sheet shows every open spot.",
     hidingTitle: "No hiding",
     hidingBody:
       "Full rosters sit out. When only one seat still has room, it takes each card that fits at $1. When the cards left for a position only just cover its open spots, nobody can skip them.",

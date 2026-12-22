@@ -18,9 +18,15 @@ import { TopicTile } from "./components/TopicTile";
 import { useHome } from "./container/useHome";
 import { _styles } from "./HomeTab.styles";
 
+/**
+ * Eight topics, two to a row, in this explicit order: Food beside Sports, Actors beside Movies,
+ * Animals beside Characters.
+ */
 const GRID_ROWS: readonly (readonly TopicId[])[] = [
-  [TopicId.Sports, TopicId.Movies],
-  [TopicId.Characters, TopicId.Songs],
+  [TopicId.Sports, TopicId.Food],
+  [TopicId.Movies, TopicId.Actors],
+  [TopicId.Characters, TopicId.Animals],
+  [TopicId.Songs, TopicId.Cars],
 ];
 
 export const HomeTab = () => {
@@ -91,7 +97,6 @@ export const HomeTab = () => {
               ))}
             </View>
           ))}
-          <TopicTile topic={TopicId.Cars} wide onPress={home.handleOpenTopic} />
         </View>
       </AppScreen>
 

@@ -1,11 +1,18 @@
 import { useNavigation } from "@react-navigation/native";
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { sportOfPackId, TopicId, type SportId } from "data";
 import { computeStreak, DraftMode, SeatKind } from "engine";
 import { averageRatingOf, finishedDateKeys, formatAverage, type HistoryRecord } from "game";
-import { formatShortDate, isTopicId } from "i18n";
+import {
+  formatShortDate,
+  isTopicId,
+  packTitleWithPool,
+  type TranslateFn,
+  type TranslationKey,
+  type TranslationValues,
+} from "i18n";
 import { MainTab, RootRoute, type RootNavigation } from "navigation";
 import { useClockStore, useGameStore, useUIStore } from "stores";
 
@@ -19,17 +26,14 @@ export interface CollectionItem {
   accessibilityLabel: string;
 }
 
-export const resultLineFor = (
-  record: HistoryRecord,
-  t: ReturnType<typeof useTranslation>["t"]
-): string => {
+export const resultLineFor = (record: HistoryRecord, translate: TranslateFn): string => {
   const winners = record.seats.filter((seat) => seat.isWinner);
   const lead = winners[0];
   if (!lead) return "";
   const average = formatAverage(averageRatingOf(lead.picks));
   return record.isTie || winners.length > 1
-    ? t("collection.resultTie", { points: lead.totalRating, average })
-    : t("collection.resultWin", { name: lead.name, points: lead.totalRating, average });
+    ? translate("collection.resultTie", { points: lead.totalRating, average })
+    : translate("collection.resultWin", { name: lead.name, points: lead.totalRating, average });
 };
 
 export const useCollection = () => {
@@ -39,6 +43,10 @@ export const useCollection = () => {
   const daily = useGameStore((state) => state.data.daily);
   const dateKey = useClockStore((state) => state.dateKey);
   const setActiveTab = useUIStore((state) => state.setActiveTab);
+  const translate = useCallback(
+    (key: TranslationKey, values?: TranslationValues) => t(key, values ?? {}),
+    [t]
+  );
 
   const items = useMemo<CollectionItem[]>(
     () =>
@@ -47,22 +55,24 @@ export const useCollection = () => {
           t(record.mode === DraftMode.Daily ? "collection.daily" : "collection.quick"),
           formatShortDate(record.finishedAt),
         ].join(" · ");
-        const result = resultLineFor(record, t);
+        const result = resultLineFor(record, translate);
+        // A soccer player pool keeps its name on the shelf: "Starting XI · El Clásico".
+        const packTitle = packTitleWithPool(record.packId, record.packTitle, translate);
         return {
           id: record.id,
           topic: isTopicId(record.topicId) ? record.topicId : TopicId.Sports,
           sport: sportOfPackId(record.packId),
-          packTitle: record.packTitle,
+          packTitle,
           meta,
           result,
           accessibilityLabel: t("collection.recordLabel", {
-            pack: record.packTitle,
+            pack: packTitle,
             date: meta,
             result,
           }),
         };
       }),
-    [history, t]
+    [history, t, translate]
   );
 
   const wins = history.filter((record) =>

@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { getPack, sportOfPack, TOPIC_ORDER, TopicId, type SportId } from "data";
 import { DraftMode, DraftPhase, getDeckProgress } from "engine";
 import { DailyTopicState, GameDataNotice, getDailyBoard, type ActiveSession } from "game";
-import { topicNameKey, type TranslationKey } from "i18n";
+import { packTitleWithPool, topicNameKey, type TranslationKey, type TranslationValues } from "i18n";
 import { MainTab, RootRoute, type RootNavigation } from "navigation";
 import { useClockStore, useGameStore, useUIStore } from "stores";
 
@@ -36,6 +36,10 @@ export const useHome = () => {
   const dateKey = useClockStore((state) => state.dateKey);
   const setActiveTab = useUIStore((state) => state.setActiveTab);
   const [isDiscardOpen, setIsDiscardOpen] = useState(false);
+  const translate = useCallback(
+    (key: TranslationKey, values?: TranslationValues) => t(key, values ?? {}),
+    [t]
+  );
 
   const session: ActiveSession | null = data.session;
   const resume = useMemo<ResumeModel | null>(() => {
@@ -58,14 +62,14 @@ export const useHome = () => {
     return {
       topic: pack.topic,
       sport: sportOfPack(pack),
-      packTitle: pack.title,
+      packTitle: packTitleWithPool(pack.id, pack.title, translate),
       eyebrow: t(isDaily ? "home.resumeDailyEyebrow" : "home.resumeEyebrow"),
       status,
       ctaLabel: t(goesToVerdict ? "home.seeVerdict" : "home.resume"),
       isDaily,
       goesToVerdict,
     };
-  }, [session, t]);
+  }, [session, t, translate]);
 
   const board = useMemo(() => getDailyBoard(data, dateKey), [data, dateKey]);
   const featuredTopic =

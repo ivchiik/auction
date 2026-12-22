@@ -5,6 +5,8 @@ export { AppSheet } from "./AppSheet/AppSheet";
 export { AppSwitch } from "./AppSwitch/AppSwitch";
 export { AppText } from "./AppText/AppText";
 export { CardArt, monogramFor } from "./CardArt/CardArt";
+export { CardPhotoSheet } from "./CardPhoto/CardPhotoSheet";
+export { useCardPhotoSheet } from "./CardPhoto/useCardPhotoSheet";
 export { ConfirmSheet } from "./ConfirmSheet/ConfirmSheet";
 export { EmptyState } from "./EmptyState/EmptyState";
 export { HighlightCard, HighlightKind } from "./HighlightCard/HighlightCard";
@@ -14,28 +16,45 @@ export {
   ArrowRightIcon,
   ArrowUpRightIcon,
   BadgeCheckIcon,
+  CakeSliceIcon,
   CarIcon,
+  CarrotIcon,
   CheckIcon,
+  ChefHatIcon,
   ChevronDownIcon,
   CircleHelpIcon,
   CrownIcon,
   Disc3Icon,
+  EggFriedIcon,
   ExternalLinkIcon,
   FilmIcon,
   FlameIcon,
+  GlassWaterIcon,
+  GlobeIcon,
+  HandFistIcon,
   InfoIcon,
   LayersIcon,
   LayoutGridIcon,
+  Link2Icon,
   LockIcon,
+  Maximize2Icon,
+  PawPrintIcon,
   PencilIcon,
   RugbyBallIcon,
+  SaladIcon,
   SettingsIcon,
   ShareIcon,
+  SoupIcon,
   SunIcon,
+  TheaterIcon,
   TimerIcon,
   TrendingDownIcon,
+  UsersIcon,
+  UtensilsIcon,
   XIcon,
 } from "./icons/icons";
+export { RoleIcon } from "./icons/RoleIcon";
+export { hasRoleIcon } from "./icons/roleIcons";
 export { SportIcon } from "./icons/SportIcon";
 export { TopicIcon } from "./icons/TopicIcon";
 export { IconButton } from "./IconButton/IconButton";
@@ -61,10 +80,12 @@ export type { AppSheetProps } from "./AppSheet/AppSheet";
 export type { AppSwitchProps } from "./AppSwitch/AppSwitch";
 export type { AppTextProps } from "./AppText/AppText.types";
 export type { CardArtProps } from "./CardArt/CardArt";
+export type { CardPhotoSheetProps } from "./CardPhoto/CardPhotoSheet";
 export type { ConfirmSheetProps } from "./ConfirmSheet/ConfirmSheet";
 export type { EmptyStateProps } from "./EmptyState/EmptyState";
 export type { HighlightCardProps } from "./HighlightCard/HighlightCard";
 export type { IconComponent } from "./icons/icons";
+export type { RoleIconProps } from "./icons/RoleIcon";
 export type { SportIconProps } from "./icons/SportIcon";
 export type { TopicIconProps } from "./icons/TopicIcon";
 export type { IconButtonProps } from "./IconButton/IconButton.types";

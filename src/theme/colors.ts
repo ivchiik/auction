@@ -17,6 +17,12 @@ export const PALETTE = {
   sand: "#E9DDCF",
   citron: "#E8EBBE",
   blush: "#EFD3C8",
+  /** Warm butter for Food: golden where citron is green and blush is pink. */
+  saffron: "#F6E6BE",
+  /** Cool spotlight blue for Actors, the one blue beside the warm stage tones. */
+  powder: "#D9E2F0",
+  /** Sea-glass green for Animals: cooler and brighter than Sports' grey sage. */
+  seafoam: "#D4E8DE",
   scrim: "rgba(28, 37, 32, 0.45)",
 } as const;
 
@@ -44,6 +50,9 @@ export interface ColorTheme {
   topicCharacters: string;
   topicSongs: string;
   topicCars: string;
+  topicFood: string;
+  topicActors: string;
+  topicAnimals: string;
   seat1: string;
   onSeat1: string;
   seat2: string;
@@ -79,6 +88,9 @@ export const LIGHT_COLORS: ColorTheme = {
   topicCharacters: PALETTE.lavender,
   topicSongs: PALETTE.citron,
   topicCars: PALETTE.blush,
+  topicFood: PALETTE.saffron,
+  topicActors: PALETTE.powder,
+  topicAnimals: PALETTE.seafoam,
   seat1: PALETTE.vermilion,
   onSeat1: PALETTE.ivory,
   seat2: PALETTE.lavender,

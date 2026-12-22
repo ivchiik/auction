@@ -1,5 +1,3 @@
-import { useCallback } from "react";
-import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
 import {
@@ -10,46 +8,39 @@ import {
   InfoIcon,
   PressableCard,
   TOPIC_SURFACE,
+  UsersIcon,
 } from "components";
-import { rosterSizeOf, type ContentPack } from "data";
-import { describePackPositions, type TranslationKey, type TranslationValues } from "i18n";
+import type { ContentPack } from "data";
 import { TextVariant, useTheme } from "theme";
 
-import { _styles } from "./PackCard.styles";
+import type { PackCardModel } from "../container/modeModels";
+import { _styles, SEATS_ICON_SIZE } from "./PackCard.styles";
 
 export interface PackCardProps {
-  pack: ContentPack;
+  model: PackCardModel;
   onChoose: (pack: ContentPack) => void;
   onAbout: (pack: ContentPack) => void;
 }
 
-/** A pack or sport mode: format, positions for lineups, rating basis and "About this pack". */
-export const PackCard = ({ pack, onChoose, onAbout }: PackCardProps) => {
+/**
+ * A listed pack: format, table sizes for Characters, positions for lineups, rating basis and
+ * "About this pack". Every Characters category uses it, full rosters and snapshot casts alike.
+ */
+export const PackCard = ({ model, onChoose, onAbout }: PackCardProps) => {
   const { styles, theme } = useTheme(_styles);
-  const { t } = useTranslation();
-  const translate = useCallback(
-    (key: TranslationKey, values?: TranslationValues) => t(key, values ?? {}),
-    [t]
-  );
-  const meta = [
-    t("topic.cards", { count: pack.cards.length }),
-    t("topic.format", { budget: pack.budget, picks: rosterSizeOf(pack) }),
-  ].join(" · ");
-  const positions = describePackPositions(pack.slots, translate);
-  const label = [t("topic.choose", { pack: pack.title }), pack.subtitle, meta, positions?.label]
-    .filter(Boolean)
-    .join(". ");
+  const { pack } = model;
+  const testID = `pack-${model.base.id}`;
 
   return (
     <View
       style={[styles.card, { backgroundColor: theme.color[TOPIC_SURFACE[pack.topic]] }]}
-      testID={`pack-${pack.id}`}
+      testID={testID}
     >
       <PressableCard
         onPress={() => onChoose(pack)}
-        accessibilityLabel={`${label}.`}
+        accessibilityLabel={model.label}
         style={styles.choose}
-        testID={`pack-${pack.id}-choose`}
+        testID={`${testID}-choose`}
       >
         <AppText variant={TextVariant.Label} color="textMuted">
           {pack.subtitle}
@@ -60,20 +51,32 @@ export const PackCard = ({ pack, onChoose, onAbout }: PackCardProps) => {
           </AppText>
           <ArrowRightIcon size={28} color={theme.color.primary} />
         </View>
-        <AppText variant={TextVariant.BodyStrong}>{meta}</AppText>
-        {positions ? <AppText variant={TextVariant.Body}>{positions.text}</AppText> : null}
+        <AppText variant={TextVariant.BodyStrong}>{model.stats}</AppText>
+        {model.seats ? (
+          <View style={styles.seats}>
+            <UsersIcon size={SEATS_ICON_SIZE} color={theme.color.primary} />
+            <AppText
+              variant={TextVariant.BodyStrong}
+              style={styles.seatsText}
+              testID={`${testID}-seats`}
+            >
+              {model.seats}
+            </AppText>
+          </View>
+        ) : null}
+        {model.positions ? <AppText variant={TextVariant.Body}>{model.positions}</AppText> : null}
         <AppText variant={TextVariant.Body} color="textMuted">
-          {t("topic.ratedOn", { basis: pack.ratingLabel })}
+          {model.basis}
         </AppText>
       </PressableCard>
       <AppButton
         i18nKey="topic.about"
         variant={ButtonVariant.Ghost}
         onPress={() => onAbout(pack)}
-        accessibilityLabel={t("topic.aboutLabel", { pack: pack.title })}
+        accessibilityLabel={model.aboutLabel}
         leading={<InfoIcon size={18} color={theme.color.primary} />}
         style={styles.about}
-        testID={`pack-${pack.id}-about`}
+        testID={`${testID}-about`}
       />
     </View>
   );

@@ -1,18 +1,24 @@
 import { Image } from "expo-image";
-import { useState } from "react";
 import { Text, View } from "react-native";
 
-import type { TopicId } from "data";
+import type { DisplayCardPhoto, TopicId } from "data";
 import { useReducedMotion } from "hooks";
-import { clipFreeLineHeight, useTheme } from "theme";
+import { useTheme } from "theme";
 
+import { RoleIcon } from "../icons/RoleIcon";
+import { hasRoleIcon } from "../icons/roleIcons";
 import { TopicIcon } from "../icons/TopicIcon";
-import { _styles } from "./CardArt.styles";
+import { _styles, monogramLayout } from "./CardArt.styles";
+import { photoViewOf } from "./photoSource";
+import { useImageLoad } from "./useImageLoad";
 
 export interface CardArtProps {
   name: string;
   topic: TopicId;
-  imageUri: string | null;
+  /** The card's position code: Food courses and UFC weight groups draw their own glyph. */
+  position?: string | null;
+  /** The card's cleared photo (getDisplayCardPhoto), drawn with its own fit; null draws it. */
+  photo?: DisplayCardPhoto | null;
   width: number;
   height: number;
   radius?: number;
@@ -37,30 +43,30 @@ export const monogramFor = (name: string): string => {
 const FADE_MS = 180;
 
 /**
- * Card artwork. A remote photo when it loads; otherwise (no photo, offline, failed) a drawn card
- * with a monogram and the topic glyph, so play never depends on the network. Decorative for
- * screen readers: the parent card carries the spoken label.
+ * Card artwork: the card's cleared photo (bundled, from the photo service a build opts into, or
+ * remote). Without one, or while it loads or after it fails, a drawn card: the monogram above
+ * the role or topic badge, so play never depends on the network. A card's own image address is
+ * never shown. Decorative for screen readers: the parent card carries the spoken label.
  */
-interface LoadState {
-  uri: string | null;
-  hasLoaded: boolean;
-  hasFailed: boolean;
-}
-
-export const CardArt = ({ name, topic, imageUri, width, height, radius = 0 }: CardArtProps) => {
-  const { styles } = useTheme(_styles);
+export const CardArt = ({
+  name,
+  topic,
+  position = null,
+  photo = null,
+  width,
+  height,
+  radius = 0,
+}: CardArtProps) => {
+  const { styles, theme } = useTheme(_styles);
   const isReducedMotion = useReducedMotion();
-  const [loadState, setLoadState] = useState<LoadState>({
-    uri: imageUri,
-    hasLoaded: false,
-    hasFailed: false,
-  });
-  // A new card starts fresh without an effect: state recorded for another URL is ignored.
-  const { hasLoaded, hasFailed } =
-    loadState.uri === imageUri ? loadState : { hasLoaded: false, hasFailed: false };
+  const view = photo ? photoViewOf(photo) : null;
+  const sourceKey = view?.key ?? null;
+  // A new card starts fresh: load state recorded for another picture is ignored.
+  const { hasLoaded, hasFailed, handleLoad, handleError } = useImageLoad(sourceKey);
 
-  const showPhoto = !!imageUri && !hasFailed;
-  const monogramSize = Math.round(Math.min(width, height) * 0.42);
+  const showPhoto = !!view && !hasFailed;
+  const layout = monogramLayout(width, height, theme.space.sm);
+  const glyphColor = theme.color.onPrimary;
 
   return (
     <View
@@ -69,33 +75,48 @@ export const CardArt = ({ name, topic, imageUri, width, height, radius = 0 }: Ca
       style={[styles.frame, { width, height, borderRadius: radius }]}
     >
       {!showPhoto || !hasLoaded ? (
-        <View style={styles.fallback}>
-          <Text
-            allowFontScaling={false}
-            numberOfLines={1}
-            adjustsFontSizeToFit
+        <View style={[styles.fallback, { borderRadius: radius }]}>
+          <View style={styles.monogramBox}>
+            <Text
+              allowFontScaling={false}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              style={[
+                styles.monogram,
+                { fontSize: layout.fontSize, lineHeight: layout.lineHeight },
+              ]}
+            >
+              {monogramFor(name)}
+            </Text>
+          </View>
+          <View
             style={[
-              styles.monogram,
-              { fontSize: monogramSize, lineHeight: clipFreeLineHeight(monogramSize) },
+              styles.badge,
+              {
+                width: layout.badgeSize,
+                height: layout.badgeSize,
+                borderRadius: layout.badgeRadius,
+              },
             ]}
           >
-            {monogramFor(name)}
-          </Text>
-          <View style={styles.glyph}>
-            <TopicIcon topic={topic} size={Math.max(18, Math.round(width * 0.16))} />
+            {hasRoleIcon(position) ? (
+              <RoleIcon position={position} size={layout.glyphSize} color={glyphColor} />
+            ) : (
+              <TopicIcon topic={topic} size={layout.glyphSize} color={glyphColor} />
+            )}
           </View>
         </View>
       ) : null}
-      {showPhoto ? (
+      {view && showPhoto ? (
         <Image
-          source={{ uri: imageUri }}
+          source={view.source}
           style={styles.fill}
-          contentFit="contain"
+          contentFit={photo?.fit ?? "contain"}
           cachePolicy="memory-disk"
-          recyclingKey={imageUri}
+          recyclingKey={sourceKey}
           transition={isReducedMotion ? 0 : FADE_MS}
-          onLoad={() => setLoadState({ uri: imageUri, hasLoaded: true, hasFailed: false })}
-          onError={() => setLoadState({ uri: imageUri, hasLoaded: false, hasFailed: true })}
+          onLoad={handleLoad}
+          onError={handleError}
           accessible={false}
         />
       ) : null}

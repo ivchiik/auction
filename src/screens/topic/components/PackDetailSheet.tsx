@@ -4,7 +4,7 @@ import { View } from "react-native";
 import { AppSheet, AppText } from "components";
 import { TextVariant, useTheme } from "theme";
 
-import type { PackDetailModel } from "../container/usePackDetail";
+import type { PackDetailModel } from "../container/detailModels";
 import { _styles } from "./PackDetailSheet.styles";
 
 export interface PackDetailSheetProps {
@@ -12,7 +12,10 @@ export interface PackDetailSheetProps {
   onClose: () => void;
 }
 
-/** Positions, snapshot, rating method and photo credits. The card-data source is not named. */
+/**
+ * What a Heroes or Villains card keeps, positions, where the cards came from, rating method and
+ * photo credits. The card-data source is not named.
+ */
 export const PackDetailSheet = ({ detail, onClose }: PackDetailSheetProps) => {
   const { styles } = useTheme(_styles);
   const { t } = useTranslation();
@@ -26,24 +29,32 @@ export const PackDetailSheet = ({ detail, onClose }: PackDetailSheetProps) => {
     >
       {detail ? (
         <>
+          {detail.note ? (
+            <View style={styles.section} testID="pack-detail-note">
+              <AppText variant={TextVariant.Subhead}>{detail.note.title}</AppText>
+              <AppText variant={TextVariant.Body} color="textMuted">
+                {detail.note.body}
+              </AppText>
+            </View>
+          ) : null}
           {detail.positions ? (
             <View style={styles.section}>
-              <AppText variant={TextVariant.Subhead} i18nKey="topic.positions" />
+              <AppText variant={TextVariant.Subhead}>{detail.positionsTitle}</AppText>
               <AppText variant={TextVariant.Body} color="textMuted">
                 {detail.positions}
               </AppText>
             </View>
           ) : null}
           <View style={styles.section}>
-            <AppText variant={TextVariant.Subhead} i18nKey="topic.snapshot" />
-            <AppText variant={TextVariant.Body} color="textMuted">
-              {detail.snapshot}
+            <AppText variant={TextVariant.Subhead}>{detail.sourceTitle}</AppText>
+            <AppText variant={TextVariant.Body} color="textMuted" testID="pack-detail-source">
+              {detail.source}
             </AppText>
           </View>
           <View style={styles.section}>
             <AppText variant={TextVariant.Subhead} i18nKey="topic.method" />
-            <AppText variant={TextVariant.Body} color="textMuted">
-              {detail.pack.provenance.ratingMethod}
+            <AppText variant={TextVariant.Body} color="textMuted" testID="pack-detail-method">
+              {detail.method}
             </AppText>
           </View>
           <View style={styles.section}>
