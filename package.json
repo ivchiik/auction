@@ -13,7 +13,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "tsx --test --test-reporter=spec \"src/**/__tests__/*.test.ts\"",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm run check:neutral && npm test",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run check:neutral && node --import tsx scripts/index-roster-portraits.ts --no-media --check && npm test",
     "check:neutral": "node scripts/check-runtime-neutral.mjs",
     "content:extract": "node scripts/extract-source-packs.mjs"
   },

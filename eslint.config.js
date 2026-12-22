@@ -47,7 +47,7 @@ module.exports = defineConfig([
     },
   },
   {
-    files: ["scripts/**/*.mjs", "*.config.js"],
+    files: ["scripts/**/*.{mjs,ts}", "*.config.js"],
     languageOptions: { globals: { ...globals.node } },
     rules: {
       // Build-time scripts report their progress on stdout.
