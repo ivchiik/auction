@@ -5,7 +5,7 @@
 - The original source website/company name and URL must never appear in the application, its accessibility text, share output, or bundled runtime content. Because the repository is public, tracked docs and scripts never name it either (user decision, 2026-11-24): write "the source site". Exact provenance lives only in git-ignored `.work/SOURCE-PROVENANCE.md`, and `npm run check:neutral` fails on any mention in the repository. Preserve third-party image credits.
 - User explicitly authorized publishing the completed project to the public GitHub repository `ivchiik/auction`. Review the upload for credentials, private files, and generated build clutter before pushing.
 - User approved English, iOS and Android, React Native/Expo, same-device 2–4 players and computer opponents first. Permission to reuse game data/images is granted; source/API access has not arrived.
-- Codex owns research, product decisions, task management, Brilliant design direction, review and independent verification. Claude Code must implement application code using explicitly selected Opus 5.5 with maximum effort. Do not silently substitute a model.
+- Codex owns research, product decisions, task management, Brilliant design direction, review and independent verification. Claude Code must implement application code using explicitly selected Opus 5.6 with maximum effort. Do not silently substitute a model.
 - Read docs/PRODUCT.md, docs/TASKS.md and design/BRIEF.md before implementation. Keep status factual. Do not call a mock or local demo production integration.
 - Only AGENTS.md contains project instructions. CLAUDE.md is exactly `@AGENTS.md`.
 

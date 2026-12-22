@@ -11,6 +11,23 @@ coverage/
 .work/
 *.log
 
+# Local device tooling and machine-specific agent settings
+/.mcp.json
+/.codex/config.toml
+/.claude/rules/argent.md
+
+# Card photo binaries live in the private object store (.work/open-media/objects).
+# Track only catalog.json, objects.json and accuracy.json in assets/card-photos.
+/assets/card-photos/*.jpg
+/assets/card-photos/*.jpeg
+/assets/card-photos/*.png
+/assets/card-photos/*.webp
+/assets/card-photos/*.svg
+
+# Approved roster portraits for builds on one computer, written by
+# scripts/index-roster-portraits.ts. The tracked src/data/rosterPortraits.ts stays empty.
+/src/data/rosterPortraits.native.ts
+
 # Expo / React Native (from the SDK 58 blank-typescript template)
 expo-env.d.ts
 .metro-health-check*
