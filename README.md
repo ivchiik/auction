@@ -2,7 +2,13 @@
 
 A native mobile auction game: everyone at the table gets the same play budget and an empty roster, cards come up one at a time, and hidden ratings settle the argument at the end.
 
-**Status:** playable hiring pitch, version 0.2.0, with a standalone Android preview and iPhone validation through Expo Go. Local data only. See [build and install notes](docs/BUILD.md) and [native evidence](artifacts/README.md).
+**Auction 0.2.0** includes [22 collection modes and eight character filters](docs/COLLECTIONS.md) in the iOS preview. The earlier standalone Android preview predates these packs. See the [verification log](docs/QA.md), [build and install notes](docs/BUILD.md) and [native evidence](artifacts/README.md).
+
+For a quick game with friends, scroll to **Party packs** on Play. The [14 lineups](docs/COLLECTIONS.md#party-packs) include Pizza Lineup, Heist Crew and Dream House Upgrades. Everybody gets $30 to fill five different spots.
+
+## Learn the backend
+
+Start with the [hands-on Node.js guide](backend/README.md). Catalog Studio edits football and 11 other groups. In the [snapshot lab](backend/SNAPSHOT-LAB.md), change one rating in a disposable database and see what appears in [Auction Open Data](backend/OPEN-DATA.md). The mobile game keeps its own offline catalog. See [Photo rights](docs/PHOTO-RIGHTS.md) for image sources, approvals and developer downloads.
 
 ## Run it
 
@@ -10,12 +16,19 @@ Requirements: Node 22.13 or newer (the project was built on 22.14.0), npm, and E
 
 ```bash
 npm ci
+node scripts/index-card-photos.mjs --no-media  # only for a checkout without the private photos
 npm start            # Metro; press i (iOS simulator) or a (Android emulator), or scan with Expo Go
 npm run ios          # compile a native iOS app (Xcode 26.4+ required)
 npm run android      # compile and open a native Android app
 ```
 
-Every native module is part of Expo Go for SDK 58, so no development build is needed for that path. Native builds keep the preview identifier `com.paddle.pitch` from the first build, so an installed preview updates in place and keeps its saved games; it is never shown to players. This Mac needs a newer Xcode before it can compile the iOS standalone app. Android build commands and the codegen prerequisite are in [BUILD.md](docs/BUILD.md).
+If you have the [private photo store](docs/PHOTOS.md#maintaining-the-library), run `node scripts/index-card-photos.mjs` without the flag. The flag generates a local build with no embedded card photos. Running the command again without the flag restores the private build's index.
+
+The [photo accuracy guide](docs/PHOTO-ACCURACY.md) explains how to review only the uncertain cards and prepare a new mobile snapshot. Hidden pictures stay in the private archive. A card without a displayable image uses initials.
+
+[Photo finder](docs/PHOTO-FINDER.md) searches for replacement pictures and ranks them locally in Catalog Studio. The mobile app runs independently of the matching tools.
+
+Every native module is part of Expo Go for SDK 58. Native builds keep the preview identifier `com.paddle.pitch` so an installed preview updates in place and keeps its saved games. Players see Auction. Native build notes are in [BUILD.md](docs/BUILD.md).
 
 | Script                            | What it does                                                                         |
 | --------------------------------- | ------------------------------------------------------------------------------------ |
@@ -29,12 +42,15 @@ Every native module is part of Expo Go for SDK 58, so no development build is ne
 
 ## What you can play
 
-- **Play:** pick a topic (Sports, Movies, Characters, Songs, Cars). Sports asks for a sport first (Soccer, NFL, NBA, Formula 1), then a mode: the whole-team lineup leads, then single-position modes, with current players or all-time greats where both exist. Other topics list their packs. 35 packs, 2,409 cards.
+- **Play** includes 57 base packs across Sports, Food, Movies, Actors, Characters, Animals, Songs and Cars. Sports opens Soccer, NFL, NBA, Formula 1 or UFC. Pick a lineup or a single pool, then choose the players at your table.
+- **Characters** lists all nine casts together. Choose All, Heroes or Villains, then tap a card. [Marvel, DC, Marvel vs DC, Attack on Titan and Mortal Kombat](docs/CHARACTER-ROSTERS.md) open their draft options. Find Attack on Titan under All to choose a faction or draft a squad. After the reveal, tap a skill-based pick to see how its role and specialty affected the score.
+- **[Ensemble Cast, Wild Kingdom, Festival Set and Dream Garage](docs/COLLECTIONS.md)** give each seat $30 for five picks across multiple roles.
+- **[Food and UFC](docs/FOOD-UFC.md)** add twelve modes. Spend $30 on a five-course meal or a Fight Night card with five fighters. The other ten new packs offer five picks for $20.
 - **Lineups:** the soccer Starting XI is $40 for 11 picks (GK ×1, CB ×2, FB ×2, MID ×3, W ×2, ST ×1); the NFL full lineup and the Formula 1 fantasy team are $30 for 7. Each card fills a spot for its position, seats with no open spot for that position sit the card out, and setup, the auction, the roster sheet and the verdict all show spots by position. Single-position modes are $20 for five.
 - **The table:** 2–4 seats, each a person (pass the phone) or a computer: The Accountant, The Shark or The Gambler. Optional ten-second shot clock.
 - **The auction:** openings at $1/$2/$3 and raises of +$1/+$2/+$3, two opening skips each, a $1 reserve for every other open spot, passing out of a card, rotating openers, forced $1 fills for the last seat with room, and a lock on skipping when the cards left only just cover the open spots. Buttons show the resulting amount and why anything is unavailable. Ratings never appear before the verdict.
 - **The verdict:** rosters first with ratings hidden, then a deliberate reveal: winner or tie, scores, each roster's average rating to one decimal, grades against the best and worst legal lineup from the cards shown, the steal of the draft and the biggest overpay, every pick's rating with its basis, native share, play again.
-- **Daily:** five date-seeded tables (one per topic) with a fixed pack and computer opponent, one attempt each, local streaks, and a new board at local midnight without restarting. Dailies stay quick: always a $20, five-pick pack.
+- **Daily** keeps five date-seeded tables from the original topics, a fixed opponent, one attempt each, local streaks and a new board at local midnight. The 22 collection modes and filtered character pools are available in regular play.
 - **Collection:** every finished draft with full detail and averages. **Settings:** haptics, reduced motion, shot-clock default, rules, how grades work, content, play-money and local-data notes, and a confirmed erase.
 - Drafts save after every move and resume after a restart. Corrupt or outdated saves are cleared with a notice. Gameplay works offline; remote photos use designed fallbacks when unavailable.
 
@@ -65,7 +81,7 @@ scripts/       pack generators and the neutrality guard (developer tools, never 
 
 ## Content and attribution
 
-Cards, notes, ratings and rating bases come from a 2026-11-24 snapshot of the original game's public data file, used with permission. Neither the app nor this repository names that source: `npm run check:neutral` fails the gate if its name or address appears in any file. The library is a curated selection, not the full catalog or a live feed. Photos are linked from third-party hosts and credited in each pack's details; drawn cards stand in for them offline or when absent. See `docs/CONTENT.md`, `docs/CONTENT-EXPANSION.md` and `docs/SPORTS-CATALOG.md`.
+The first 35 packs use a licensed snapshot from 2026-11-24. Festival Set and Dream Garage draw from that snapshot. Auction's soccer pools and the other [collection modes](docs/COLLECTIONS.md) use separately curated data. `npm run check:neutral` checks the repository for the source's name and address. Photos are linked from third-party hosts and credited in each pack's details. Drawn cards work offline. See `docs/CONTENT.md`, `docs/CONTENT-EXPANSION.md` and `docs/SPORTS-CATALOG.md`.
 
 ## Verification
 

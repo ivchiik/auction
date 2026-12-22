@@ -11,7 +11,7 @@ Make a ten-minute social auction feel excellent on a phone: pick a topic, fill a
 - Same-device play and computer opponents; online multiplayer is a later separately scoped release.
 - Permission to reuse data and images is granted, but no source code or API was supplied.
 - No real-money transactions. The currency is game credit, consistent with the source game's About page.
-- Codex plans/designs/reviews/tests. Claude Code Opus 5.5 at max effort implements app code.
+- Codex plans, designs, reviews and tests. Claude Code implements app code with Opus 5.6 at maximum effort.
 
 ## Core rules observed in published how-to
 - 2–4 seats. Single-position drafts: $20 and five picks. Mixed position modes can use $30/$40 and differing slot rules.
