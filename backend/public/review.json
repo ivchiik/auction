@@ -1,0 +1,412 @@
+[
+  {
+    "id": "current--erling-haaland",
+    "name": "Erling Haaland",
+    "era": "current",
+    "role": "ST",
+    "original": 99,
+    "first": [
+      98, 96, 85, 94, 91, 98, 96, 98, 76, 80, 69, 55, 72, 87, 84, 95, 83, 79, 80, 90, 95, 33, 32,
+      29, 35, 96, 85, 87, 93, 90, 87, 79, 96
+    ],
+    "second": [
+      97, 96, 84, 93, 89, 98, 95, 98, 76, 78, 68, 54, 71, 86, 83, 94, 82, 79, 79, 90, 95, 32, 31,
+      29, 34, 96, 86, 86, 92, 89, 86, 78, 96
+    ],
+    "note": "Ten goals in 12 league appearances by 30 November followed a 27-goal season. Movement and finishing stand out. The passing and defensive estimates have less evidence.",
+    "confidence": "Medium",
+    "sources": [
+      {
+        "label": "Premier League · 2026/27",
+        "url": "https://www.premierleague.com/en/news/4737300"
+      },
+      {
+        "label": "Premier League · 2025/26",
+        "url": "https://www.premierleague.com/en/news/4591856/haaland-wins-202526-premier-league-golden-boot-award"
+      },
+      {
+        "label": "Premier League · technical analysis",
+        "url": "https://www.premierleague.com/en/news/4438397/opta-analysis-of-erling-haaland-goalscoring-statistics-at-start-of-2025-26-season"
+      },
+      {
+        "label": "Premier League · timing runs",
+        "url": "https://www.premierleague.com/en/news/4106641"
+      }
+    ]
+  },
+  {
+    "id": "current--harry-kane",
+    "name": "Harry Kane",
+    "era": "current",
+    "role": "ST",
+    "specialist": "DLF",
+    "original": 99,
+    "first": [
+      92, 93, 90, 90, 94, 94, 93, 94, 92, 88, 92, 77, 86, 89, 86, 94, 83, 73, 79, 67, 74, 54, 50,
+      47, 54, 87, 80, 82, 79, 89, 94, 89, 95
+    ],
+    "second": [
+      97, 95, 92, 92, 96, 97, 95, 96, 91, 87, 91, 76, 86, 90, 87, 96, 83, 74, 80, 69, 75, 54, 50,
+      47, 53, 88, 82, 82, 81, 91, 94, 90, 96
+    ],
+    "note": "Kane drops into midfield to link play as well as finishing chances. The Bundesliga analysis of his passing against Dortmund illustrates why the deep-lying forward role fits.",
+    "confidence": "Medium",
+    "sources": [
+      {
+        "url": "https://www.bundesliga.com/en/bundesliga/news/harry-kane-bayern-munich-most-complete-striker-world-football-34493/",
+        "label": "Bundesliga · role analysis"
+      },
+      {
+        "url": "https://www.bundesliga.com/en/player/harry-kane/",
+        "label": "Bundesliga · 2026/27"
+      },
+      {
+        "url": "https://www.bundesliga.com/en/bundesliga/news/top-scorers-2025-26-harry-kane-guirassy-schick-burkardt-kleindienst-32768/",
+        "label": "Bundesliga · 2025/26"
+      }
+    ]
+  },
+  {
+    "id": "current--deniz-undav",
+    "name": "Deniz Undav",
+    "era": "current",
+    "role": "ST",
+    "original": 96,
+    "first": [
+      80, 85, 79, 82, 78, 86, 84, 85, 83, 84, 75, 68, 76, 85, 83, 82, 82, 78, 87, 75, 74, 36, 42,
+      32, 39, 82, 76, 82, 72, 75, 82, 78, 84
+    ],
+    "second": [
+      90, 86, 82, 85, 80, 89, 88, 89, 84, 84, 76, 68, 78, 86, 84, 87, 83, 79, 87, 77, 75, 36, 42,
+      32, 39, 83, 79, 83, 73, 77, 84, 80, 86
+    ],
+    "note": "Nineteen Bundesliga goals last season carry weight. One goal in the newer 12 appearances warrants caution. The sample is too short to conclude that his finishing ability has permanently declined.",
+    "confidence": "Low",
+    "sources": [
+      {
+        "url": "https://www.bundesliga.com/en/player/deniz-undav/",
+        "label": "Bundesliga · 2026/27"
+      },
+      {
+        "url": "https://www.bundesliga.com/en/bundesliga/news/deniz-undav-signs-contract-extension-stuttgart-germany-world-cup-37640",
+        "label": "Bundesliga · 2025/26"
+      },
+      {
+        "label": "Bundesliga · link play",
+        "url": "https://www.bundesliga.com/en/bundesliga/news/who-is-deniz-undav-stuttgart-striker-brighton-germany-euro2024-25442"
+      }
+    ]
+  },
+  {
+    "id": "current--lamine-yamal",
+    "name": "Lamine Yamal",
+    "era": "current",
+    "role": "W",
+    "original": 98,
+    "first": [
+      88, 86, 90, 81, 86, 92, 90, 92, 95, 91, 92, 92, 94, 96, 97, 91, 98, 96, 91, 94, 89, 39, 51,
+      36, 47, 68, 82, 62, 65, 53, 88, 93, 89
+    ],
+    "second": [
+      86, 84, 89, 80, 82, 89, 89, 89, 93, 90, 91, 91, 93, 95, 96, 89, 97, 95, 92, 94, 89, 40, 51,
+      36, 47, 66, 81, 61, 64, 53, 87, 92, 87
+    ],
+    "note": "Barcelona reported ten goals and ten assists after his first 12 club games, following 16 goals and 11 assists in the previous league season. Close control and creation are his strongest areas. The periods cover different competitions.",
+    "confidence": "Medium",
+    "sources": [
+      {
+        "url": "https://www.fcbarcelona.com/en/football/first-team/news/4596623/lamine-yamals-double-digits",
+        "label": "Barcelona · 2026/27"
+      },
+      {
+        "url": "https://www.fcbarcelona.com/en/football/first-team/news/4514485/-202526/featured",
+        "label": "Barcelona · 2025/26"
+      },
+      {
+        "label": "UEFA · wing play",
+        "url": "https://www.uefa.com/uefaeuro/history/news/0291-1bde164db7c4-e4b2f7db6f83-1000--euro-2024-technical-report/"
+      }
+    ]
+  },
+  {
+    "id": "current--bukayo-saka",
+    "name": "Bukayo Saka",
+    "era": "current",
+    "role": "W",
+    "original": 82,
+    "first": [
+      86, 85, 84, 78, 91, 89, 88, 89, 87, 88, 81, 88, 89, 90, 91, 88, 91, 89, 91, 89, 86, 58, 61,
+      55, 62, 77, 85, 73, 70, 62, 88, 89, 89
+    ],
+    "second": [
+      83, 84, 82, 77, 88, 87, 86, 87, 87, 87, 81, 87, 89, 89, 90, 87, 90, 89, 90, 89, 86, 57, 60,
+      55, 62, 77, 86, 73, 70, 62, 87, 88, 88
+    ],
+    "note": "League analysis counted 53 carries ending in a shot or chance created during 2025/26. The newer sample covers seven starts and 598 minutes, so this proposed increase needs a longer look.",
+    "confidence": "Low",
+    "sources": [
+      {
+        "url": "https://www.premierleague.com/en/news/4719712",
+        "label": "Premier League · early 2026/27"
+      },
+      {
+        "url": "https://www.premierleague.com/en/news/4650977/just-how-important-is-saka-to-arsenalx/",
+        "label": "Premier League · 2025/26"
+      },
+      {
+        "label": "Statsbench · seven-match sample",
+        "url": "https://blog.statsbench.com/premier-league/players/bukayo-saka/"
+      },
+      {
+        "label": "Premier League · one-on-ones",
+        "url": "https://www.premierleague.com/es/news/4177561"
+      }
+    ]
+  },
+  {
+    "id": "current--bruno-fernandes",
+    "name": "Bruno Fernandes",
+    "era": "current",
+    "role": "CAM",
+    "original": 90,
+    "first": [
+      82, 91, 87, 84, 91, 88, 89, 87, 95, 90, 94, 92, 90, 88, 87, 87, 84, 82, 81, 75, 73, 65, 73,
+      59, 67, 68, 93, 80, 73, 63, 93, 86, 92
+    ],
+    "second": [
+      84, 92, 88, 85, 92, 90, 91, 89, 97, 92, 96, 94, 92, 90, 89, 90, 85, 83, 82, 76, 74, 64, 72,
+      59, 67, 68, 94, 81, 74, 64, 93, 87, 92
+    ],
+    "note": "His 21 assists in 2025/26 and 31 chances created in the November league update point to sustained creativity. Vision and delivery carry most of his value in this attacking midfield role.",
+    "confidence": "Medium",
+    "sources": [
+      {
+        "url": "https://www.premierleague.com/en/news/4737173/who-has-the-most-assists-so-far-this-season",
+        "label": "Premier League · 2026/27"
+      },
+      {
+        "url": "https://www.premierleague.com/en/news/4591818",
+        "label": "Premier League · 2025/26"
+      },
+      {
+        "label": "Premier League · midfield roles",
+        "url": "https://www.premierleague.com/en/news/4272700"
+      }
+    ]
+  },
+  {
+    "id": "alltime--lionel-messi",
+    "name": "Lionel Messi",
+    "era": "alltime",
+    "role": "W",
+    "specialist": "CRF",
+    "original": 99,
+    "first": [
+      97, 89, 95, 87, 78, 97, 97, 98, 99, 97, 96, 89, 97, 99, 99, 97, 99, 97, 98, 92, 87, 35, 43,
+      28, 35, 71, 80, 55, 67, 70, 97, 98, 97
+    ],
+    "second": [
+      99, 92, 97, 91, 81, 99, 99, 99, 98, 97, 94, 87, 97, 99, 99, 99, 99, 99, 99, 98, 94, 36, 45,
+      29, 37, 73, 91, 62, 72, 75, 99, 99, 99
+    ],
+    "peak": "2010/11–2012/13",
+    "longevity": 99,
+    "note": "Messi scored 672 goals for Barcelona. In 2019/20 he also led La Liga in assists and successful dribbles. The creative forward role gives more weight to how he created chances for others.",
+    "confidence": "Medium",
+    "sources": [
+      {
+        "url": "https://www.fcbarcelona.com/en/news/1744580/leo-messi-best-dribbler-in-la-liga",
+        "label": "Barcelona · creation and dribbling"
+      },
+      {
+        "url": "https://www.fcbarcelona.com/en/card/2214377/leo-messi",
+        "label": "Barcelona · career records"
+      },
+      {
+        "url": "https://www.fcbarcelona.com/en/news/1125678/messi-scores-40-goals-for-the-fifth-consecutive-season",
+        "label": "Barcelona · peak seasons"
+      },
+      {
+        "label": "FIFA · timing and space",
+        "url": "https://www.fifatrainingcentre.com/en/fifa-world-cup-2026/how-argentina-create-the-conditions-for-messi-to-thrive.php"
+      }
+    ]
+  },
+  {
+    "id": "alltime--xavi",
+    "name": "Xavi",
+    "era": "alltime",
+    "role": "CM",
+    "specialist": "PM",
+    "original": 95,
+    "first": [
+      73, 78, 81, 71, 70, 86, 94, 92, 99, 99, 98, 88, 91, 98, 98, 98, 91, 90, 93, 73, 68, 75, 86,
+      72, 85, 67, 93, 76, 61, 54, 98, 97, 99
+    ],
+    "second": [
+      78, 81, 86, 75, 73, 90, 97, 96, 99, 99, 99, 91, 94, 99, 99, 99, 94, 93, 95, 77, 72, 79, 90,
+      75, 88, 68, 97, 81, 64, 56, 99, 99, 99
+    ],
+    "peak": "2008/09–2010/11",
+    "longevity": 97,
+    "note": "Barcelona describes how Xavi dictated play with precise passing and close control across his 767 appearances. Those two skills carry the most weight in his midfield playmaker role.",
+    "confidence": "Medium",
+    "sources": [
+      {
+        "url": "https://www.fcbarcelona.com/en/football/barca-legends/players/4231987/xavi",
+        "label": "Barcelona · playing style"
+      },
+      {
+        "label": "Barcelona · appearances",
+        "url": "https://www.fcbarcelona.com/en/news/2345219/xavi-hernandez-2021-present"
+      },
+      {
+        "url": "https://www.uefa.com/uefaeuro/history/news/0253-0d7bf41f947c-89e2a774fb12-1000--xavi-emerges-as-euro-s-top-man/",
+        "label": "UEFA · Spain at EURO 2008"
+      },
+      {
+        "label": "UEFA · passing and control",
+        "url": "https://www.uefa.com/uefachampionsleague/news/0253-0d7f8b86005d-6ed24fe221d4-1000--masterclass-xavi-on-passing-and-control/"
+      }
+    ]
+  },
+  {
+    "id": "alltime--sergio-busquets",
+    "name": "Sergio Busquets",
+    "era": "alltime",
+    "role": "CDM",
+    "specialist": "HP",
+    "original": 90,
+    "first": [
+      60, 67, 62, 56, 70, 75, 94, 87, 94, 98, 94, 67, 77, 97, 94, 98, 84, 76, 85, 58, 56, 90, 98,
+      91, 98, 81, 88, 88, 73, 77, 98, 98, 98
+    ],
+    "second": [
+      62, 70, 67, 59, 72, 79, 97, 91, 97, 99, 96, 70, 80, 99, 97, 99, 88, 82, 89, 64, 61, 94, 99,
+      95, 99, 83, 93, 90, 76, 80, 99, 99, 99
+    ],
+    "peak": "2010/11–2012/13",
+    "longevity": 96,
+    "note": "Busquets often checked his surroundings before receiving and used his first touch to switch play. His timing and ability to keep possession under pressure are why we chose holding playmaker. The three new grades are scouting estimates.",
+    "confidence": "Medium",
+    "sources": [
+      {
+        "url": "https://www.fcbarcelona.com/en/news/3569210/sergio-busquets/amp",
+        "label": "Barcelona · player profile"
+      },
+      {
+        "url": "https://www.fcbarcelona.com/en/football/first-team/news/4369754/sergio-busquets-to-retire-at-the-end-of-the-season",
+        "label": "Barcelona · career retrospective"
+      },
+      {
+        "url": "https://www.uefa.com/uefachampionsleague/news/01f1-0e789a96945b-f026b8f324a1-1000--pique-on-the-men-who-make-barcelona-tick/",
+        "label": "UEFA · reading the game"
+      },
+      {
+        "label": "Apunts · receiving and turning",
+        "url": "https://revista-apunts.com/wp-content/uploads/2020/05/52-62-140-ENG.pdf"
+      },
+      {
+        "label": "The Guardian · under pressure",
+        "url": "https://www.theguardian.com/football/2025/nov/20/sergio-busquets-inter-miami-data-retirement"
+      }
+    ]
+  },
+  {
+    "id": "alltime--paolo-maldini",
+    "name": "Paolo Maldini",
+    "era": "alltime",
+    "role": "FB",
+    "original": 99,
+    "first": [
+      59, 73, 66, 63, 67, 75, 96, 88, 86, 90, 88, 84, 78, 91, 89, 98, 85, 83, 88, 86, 89, 98, 98,
+      99, 99, 89, 93, 86, 90, 87, 97, 85, 97
+    ],
+    "second": [
+      61, 77, 71, 65, 69, 80, 99, 92, 88, 92, 90, 89, 82, 94, 92, 99, 89, 89, 91, 92, 95, 99, 99,
+      99, 99, 92, 97, 89, 93, 90, 99, 88, 99
+    ],
+    "peak": "1992/93–1994/95",
+    "longevity": 99,
+    "note": "Maldini defended at left-back and centre-back across a long career. His positioning stands out. We have less evidence for receiving under pressure in midfield. Trying a midfield role here only compares skills.",
+    "confidence": "Low",
+    "sources": [
+      {
+        "url": "https://www.acmilan.com/en/club/legends/player/paolo-maldini",
+        "label": "Milan · career totals"
+      },
+      {
+        "url": "https://www.uefa.com/uefachampionsleague/news/024e-0e99786bb0fa-6f7268847500-1000--100-club-paolo-maldini/",
+        "label": "UEFA · European career"
+      },
+      {
+        "url": "https://www.figc.it/en/fans/news/happy-birthday-to-paolo-maldini-an-icon-in-italian-and-world-football-f26l4cy2",
+        "label": "FIGC · international career"
+      },
+      {
+        "label": "Milan · defensive roles",
+        "url": "https://www.acmilan.com/en/news/articles/history/2020-08-27/tbt-the-first-without-paolo"
+      }
+    ]
+  },
+  {
+    "id": "alltime--sergio-ramos",
+    "name": "Sergio Ramos",
+    "era": "alltime",
+    "role": "CB",
+    "original": 94,
+    "first": [
+      74, 86, 72, 72, 87, 84, 92, 87, 82, 90, 91, 79, 82, 89, 84, 88, 77, 75, 80, 79, 83, 93, 92,
+      90, 90, 90, 88, 94, 97, 96, 88, 83, 91
+    ],
+    "second": [
+      79, 89, 76, 76, 89, 89, 96, 92, 86, 93, 94, 82, 85, 92, 88, 92, 81, 81, 84, 85, 88, 97, 96,
+      94, 94, 94, 93, 96, 99, 99, 92, 87, 94
+    ],
+    "peak": "2015/16–2017/18",
+    "longevity": 96,
+    "note": "Real Madrid records 671 appearances over 16 seasons. Aerial ability earns high marks. Even with his scoring record, finishing adds no points at centre-back, where defending carries 40%.",
+    "confidence": "Medium",
+    "sources": [
+      {
+        "url": "https://www.realmadrid.com/en-US/the-club/history/football-legends/sergio-ramos-garcia?pid=1384791177940",
+        "label": "Real Madrid · career record"
+      },
+      {
+        "url": "https://www.uefa.com/news/0253-0d8209d37771-871328b415a6-1000--happy-birthday-sergio-ramos/",
+        "label": "UEFA · career analysis"
+      },
+      {
+        "label": "UEFA · passing decisions (PDF)",
+        "url": "https://es.uefa.com/MultimediaFiles/Download/uefaorg/General/02/49/98/04/2499804_DOWNLOAD.pdf#page=18"
+      }
+    ]
+  },
+  {
+    "id": "alltime--manuel-neuer",
+    "name": "Manuel Neuer",
+    "era": "alltime",
+    "role": "GK",
+    "original": 96,
+    "first": [94, 94, 90, 94, 90, 95],
+    "second": [98, 98, 95, 99, 95, 98],
+    "peak": "2012/13–2014/15",
+    "longevity": 97,
+    "note": "Over 500 competitive games for Bayern and the 2014 World Cup inform his assessment. One-on-ones and distribution capture some of his sweeping. The goalkeeper weights are provisional.",
+    "confidence": "Low",
+    "sources": [
+      {
+        "url": "https://fcbayern.com/en/teams/first-team/manuel-neuer",
+        "label": "Bayern · career profile"
+      },
+      {
+        "url": "https://www.fifa.com/en/tournaments/mens/worldcup/articles/neuer-germany-world-cup-journey",
+        "label": "FIFA · World Cup career"
+      },
+      {
+        "url": "https://www.bundesliga.com/en/bundesliga/news/manuel-neuer-goalkeeper-who-revolutionised-goalkeeping-bayern-munich-20065",
+        "label": "Bundesliga · sweeping and distribution"
+      }
+    ]
+  }
+]

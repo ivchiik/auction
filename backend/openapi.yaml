@@ -1,0 +1,430 @@
+openapi: 3.1.0
+info:
+  title: Auction Open Data
+  version: 1.0.0
+  description: >-
+    Local developer preview. The server reads a single catalog snapshot at startup.
+    Data and photos are pending redistribution review. Use the exact ID returned by
+    a list. Imported observations, editorial grades and Studio ratings have different
+    sources. A photo describes the subject or a related theme. No image files are served.
+servers:
+  - url: /api/v1
+    description: Same origin as the running service
+  - url: http://127.0.0.1:4320/api/v1
+    description: Default local service when importing this file from disk
+paths:
+  /categories:
+    get:
+      operationId: listCategories
+      summary: Browse categories, pools and packs with their record counts
+      responses:
+        "200":
+          description: Counts for the loaded snapshot
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Directory" }
+        "400": { $ref: "#/components/responses/Invalid" }
+  /football/players:
+    get:
+      operationId: listFootballPlayers
+      summary: Search or export football players
+      parameters:
+        - $ref: "#/components/parameters/Search"
+        - $ref: "#/components/parameters/Membership"
+        - $ref: "#/components/parameters/Position"
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PageSize"
+        - $ref: "#/components/parameters/Format"
+        - $ref: "#/components/parameters/Club"
+        - $ref: "#/components/parameters/Era"
+      responses:
+        "200": { $ref: "#/components/responses/Collection" }
+        "400": { $ref: "#/components/responses/Invalid" }
+  /football/players/{id}:
+    get:
+      operationId: getFootballPlayer
+      summary: Retrieve a football player by ID including the era prefix
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+          example: current--pedri
+      responses:
+        "200": { $ref: "#/components/responses/Detail" }
+        "400": { $ref: "#/components/responses/Invalid" }
+        "404": { $ref: "#/components/responses/Missing" }
+  /ufc/fighters:
+    get:
+      operationId: listFighters
+      summary: Search or export UFC fighters
+      parameters:
+        - $ref: "#/components/parameters/Search"
+        - $ref: "#/components/parameters/Membership"
+        - $ref: "#/components/parameters/Position"
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PageSize"
+        - $ref: "#/components/parameters/Format"
+        - $ref: "#/components/parameters/Division"
+      responses:
+        "200": { $ref: "#/components/responses/Collection" }
+        "400": { $ref: "#/components/responses/Invalid" }
+  /ufc/fighters/{id}:
+    get:
+      operationId: getFighter
+      summary: Retrieve a UFC fighter by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+          example: ufc--ilia-topuria
+      responses:
+        "200": { $ref: "#/components/responses/Detail" }
+        "400": { $ref: "#/components/responses/Invalid" }
+        "404": { $ref: "#/components/responses/Missing" }
+  /records:
+    get:
+      operationId: listRecords
+      summary: Search the catalog or download all matching records
+      description: >-
+        Combine filters to narrow the results. Specify category for filters that are
+        specific to one group. Omit page and pageSize when downloading an export.
+      parameters:
+        - $ref: "#/components/parameters/Category"
+        - $ref: "#/components/parameters/Search"
+        - $ref: "#/components/parameters/Membership"
+        - $ref: "#/components/parameters/Position"
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PageSize"
+        - $ref: "#/components/parameters/Format"
+        - $ref: "#/components/parameters/Club"
+        - $ref: "#/components/parameters/Era"
+        - $ref: "#/components/parameters/Type"
+        - $ref: "#/components/parameters/Country"
+        - $ref: "#/components/parameters/Brand"
+        - $ref: "#/components/parameters/Habitat"
+        - $ref: "#/components/parameters/Genre"
+        - $ref: "#/components/parameters/Division"
+      responses:
+        "200": { $ref: "#/components/responses/Collection" }
+        "400": { $ref: "#/components/responses/Invalid" }
+  /records/{id}:
+    get:
+      operationId: getRecord
+      summary: Look up a single record by its exact ID
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200": { $ref: "#/components/responses/Detail" }
+        "400": { $ref: "#/components/responses/Invalid" }
+        "404": { $ref: "#/components/responses/Missing" }
+  /{category}:
+    get:
+      operationId: listCategoryRecords
+      summary: Limit a search or export to one category
+      parameters:
+        - $ref: "#/components/parameters/CategoryPath"
+        - $ref: "#/components/parameters/Search"
+        - $ref: "#/components/parameters/Membership"
+        - $ref: "#/components/parameters/Position"
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PageSize"
+        - $ref: "#/components/parameters/Format"
+        - $ref: "#/components/parameters/Club"
+        - $ref: "#/components/parameters/Era"
+        - $ref: "#/components/parameters/Type"
+        - $ref: "#/components/parameters/Country"
+        - $ref: "#/components/parameters/Brand"
+        - $ref: "#/components/parameters/Habitat"
+        - $ref: "#/components/parameters/Genre"
+        - $ref: "#/components/parameters/Division"
+      responses:
+        "200": { $ref: "#/components/responses/Collection" }
+        "400": { $ref: "#/components/responses/Invalid" }
+        "404": { $ref: "#/components/responses/Missing" }
+  /{category}/{id}:
+    get:
+      operationId: getCategoryRecord
+      summary: Retrieve a record within a single category
+      parameters:
+        - $ref: "#/components/parameters/CategoryPath"
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200": { $ref: "#/components/responses/Detail" }
+        "400": { $ref: "#/components/responses/Invalid" }
+        "404": { $ref: "#/components/responses/Missing" }
+components:
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: string }
+      examples:
+        dish: { value: food--pkhali }
+        player: { value: current--pedri }
+    CategoryPath:
+      name: category
+      in: path
+      required: true
+      schema: { $ref: "#/components/schemas/CategoryId" }
+      example: food
+    Category:
+      name: category
+      in: query
+      schema: { $ref: "#/components/schemas/CategoryId" }
+    Search:
+      name: q
+      in: query
+      description: Search a name or subtitle without regard to case or accents.
+      schema: { type: string, minLength: 1, maxLength: 80 }
+    Membership:
+      name: membership
+      in: query
+      description: Exact pack or pool ID from the category directory.
+      schema: { type: string }
+      example: food-pool-georgian-table
+    Position:
+      name: position
+      in: query
+      description: Position code such as gk for a football goalkeeper or starter for a dish.
+      schema: { type: string }
+    Page:
+      name: page
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 10000, default: 1 }
+    PageSize:
+      name: pageSize
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+    Format:
+      name: format
+      in: query
+      description: Download the entire filtered set. Omit both pagination parameters.
+      schema: { type: string, enum: [json, csv] }
+    Club:
+      name: club
+      in: query
+      description: Football only. Match a complete club name in the stored club line.
+      schema: { type: string }
+      example: Barcelona
+    Era:
+      name: era
+      in: query
+      description: Football only.
+      schema: { type: string, enum: [current, alltime] }
+    Type:
+      name: type
+      in: query
+      description: Food only. The position of the dish on the menu.
+      schema: { type: string }
+      example: dessert
+    Country:
+      name: country
+      in: query
+      description: Food only. Match whole words in the origin text. The Georgian table also identifies Georgian dishes.
+      schema: { type: string, minLength: 1, maxLength: 80 }
+      example: Georgia
+    Brand:
+      name: brand
+      in: query
+      description: Cars only. The brand in the card subtitle.
+      schema: { type: string }
+      example: Ferrari
+    Habitat:
+      name: habitat
+      in: query
+      description: Animals only. Ocean and sea select the same group.
+      schema: { type: string, enum: [land, ocean, sea, sky] }
+    Genre:
+      name: genre
+      in: query
+      description: Movies only. Genre of the original pack.
+      schema: { type: string, enum: [horror, action, scifi, comedy] }
+    Division:
+      name: division
+      in: query
+      description: UFC only. Match the division in the supplied profile.
+      schema: { type: string }
+      example: Featherweight
+  responses:
+    Collection:
+      description: A page of records or the full filtered set requested with format.
+      headers:
+        Content-Disposition:
+          description: Downloads only. Attachment with the snapshot filename.
+          schema: { type: string }
+        X-Auction-Snapshot:
+          description: Downloads only. Fingerprint of the records at startup.
+          schema: { type: string }
+        X-Auction-Status:
+          description: Downloads only. The release status of this dataset.
+          schema: { type: string, const: local-unreviewed }
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: "#/components/schemas/Snapshot"
+              - type: object
+                required: [total, items]
+                properties:
+                  total: { type: integer, minimum: 0 }
+                  page: { type: integer, minimum: 1 }
+                  pageSize: { type: integer, minimum: 1, maximum: 100 }
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/Record" }
+        text/csv:
+          schema: { type: string }
+    Detail:
+      description: One complete record with its snapshot metadata
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: "#/components/schemas/Snapshot"
+              - type: object
+                required: [item]
+                properties:
+                  item: { $ref: "#/components/schemas/Record" }
+    Invalid:
+      description: Invalid parameter or malformed request
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Missing:
+      description: No matching record or category at this address
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
+    Snapshot:
+      type: object
+      required: [version, snapshot, notice]
+      properties:
+        version: { type: string, const: v1 }
+        snapshot:
+          type: string
+          description: Identifier of the loaded records. Compare across responses before joining pages.
+        notice: { type: string }
+    CategoryId:
+      type: string
+      enum: [football, food, ufc, actors, animals, characters, cars, songs, movies, nba, nfl, f1]
+    Membership:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: string }
+        name: { type: string }
+    Directory:
+      allOf:
+        - $ref: "#/components/schemas/Snapshot"
+        - type: object
+          required: [total, categories]
+          properties:
+            total: { type: integer, minimum: 0 }
+            categories:
+              type: array
+              items:
+                type: object
+                required: [id, name, count, memberships]
+                properties:
+                  id: { $ref: "#/components/schemas/CategoryId" }
+                  name: { type: string }
+                  count: { type: integer, minimum: 0 }
+                  memberships:
+                    type: array
+                    items:
+                      allOf:
+                        - $ref: "#/components/schemas/Membership"
+                        - type: object
+                          required: [count]
+                          properties:
+                            count: { type: integer, minimum: 0 }
+    Record:
+      type: object
+      additionalProperties: false
+      required:
+        [
+          id,
+          category,
+          name,
+          subtitle,
+          position,
+          era,
+          club,
+          sourceDate,
+          memberships,
+          facts,
+          rating,
+          photo,
+        ]
+      properties:
+        id: { type: string }
+        category: { $ref: "#/components/schemas/CategoryId" }
+        name: { type: string }
+        subtitle: { type: string }
+        position: { type: string }
+        era: { type: [string, "null"], enum: [current, alltime, null] }
+        club: { type: [string, "null"] }
+        sourceDate: { type: string, format: date }
+        memberships:
+          type: array
+          items: { $ref: "#/components/schemas/Membership" }
+        facts:
+          type: array
+          description: Descriptors as recorded by the catalog. May contain editorial observations.
+          items:
+            type: object
+            required: [label, value]
+            properties:
+              label: { type: string }
+              value: { type: string }
+        rating: { $ref: "#/components/schemas/Rating" }
+        photo:
+          oneOf:
+            - $ref: "#/components/schemas/Photo"
+            - type: "null"
+    Rating:
+      type: object
+      additionalProperties: false
+      required: [original, studio, editorial, role, metrics, source, method]
+      properties:
+        original: { type: integer, minimum: 40, maximum: 99 }
+        studio: { type: integer, minimum: 40, maximum: 99 }
+        editorial: { type: [integer, "null"], minimum: 40, maximum: 99 }
+        role: { type: [string, "null"] }
+        source: { type: string }
+        method: { type: [string, "null"] }
+        metrics:
+          type: array
+          items:
+            type: object
+            required: [label, value, weight, basis]
+            properties:
+              label: { type: string }
+              value: { type: integer, minimum: 40, maximum: 99 }
+              weight: { type: integer, minimum: 1, maximum: 100 }
+              basis: { type: string }
+    Photo:
+      type: object
+      additionalProperties: false
+      required: [id, kind, label, credit, license, licenseUrl, source, redistribution]
+      properties:
+        id: { type: string }
+        kind: { type: string, enum: [subject, related] }
+        label: { type: string }
+        credit: { type: string }
+        license: { type: string }
+        licenseUrl: { type: string }
+        source: { type: string }
+        redistribution:
+          type: string
+          enum: [unreviewed, approved, rejected]
+          description: Review status of this image. Its presence in the catalog confers no reuse permissions.

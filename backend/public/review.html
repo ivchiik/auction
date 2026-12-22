@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#193d31" />
+    <title>Rating review · Auction</title>
+    <link rel="stylesheet" href="/review.css" />
+    <script type="module" src="/review.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <p class="brand">
+          <span class="brand-name">Auction<span class="brand-dot" aria-hidden="true"></span></span>
+          <span class="brand-section">Catalog studio</span>
+        </p>
+        <a class="home-link" href="/">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M19 12H5m6-6-6 6 6 6" />
+          </svg>
+          <span><span class="visually-hidden">Back to </span>Player ratings</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="shell page">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">
+            <span>Football</span>
+            <span class="eyebrow-count" id="profile-count"></span>
+          </p>
+          <h1 class="title">Rating review</h1>
+          <p class="lede">Compare the original scores with our estimates. Nothing here is saved.</p>
+        </div>
+        <button class="guide-button" id="guide-open" type="button" aria-haspopup="dialog">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 7v14" />
+            <path
+              d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+            />
+          </svg>
+          Scoring guide
+        </button>
+      </div>
+
+      <div class="status" id="status" role="status">
+        <p id="status-text">Loading the review…</p>
+        <button class="text-button" id="reload" type="button" hidden>Reload page</button>
+      </div>
+
+      <div class="workspace" id="workspace" hidden>
+        <div class="roster" id="roster">
+          <section class="roster-group">
+            <div class="roster-head">
+              <h2 class="roster-title">Current players</h2>
+              <span aria-hidden="true">Old</span>
+              <span aria-hidden="true">New</span>
+            </div>
+            <ol class="roster-list" id="list-current"></ol>
+          </section>
+          <section class="roster-group">
+            <div class="roster-head">
+              <h2 class="roster-title">All-time greats</h2>
+              <span aria-hidden="true">Old</span>
+              <span aria-hidden="true">New</span>
+            </div>
+            <ol class="roster-list" id="list-alltime"></ol>
+          </section>
+        </div>
+
+        <section class="detail" id="detail" aria-labelledby="detail-name">
+          <div class="quick">
+            <label class="quick-label" for="quick-player">Player</label>
+            <span class="select-wrap">
+              <select class="select" id="quick-player"></select>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </span>
+          </div>
+
+          <div class="hero" id="hero">
+            <p class="hero-kicker">
+              <span id="detail-era"></span>
+              <span aria-hidden="true">/</span>
+              <span id="detail-role"></span>
+            </p>
+            <h2 class="hero-name" id="detail-name" tabindex="-1"></h2>
+            <p class="formula" id="formula"></p>
+            <div class="scores">
+              <p class="score">
+                <span class="score-label">Original</span>
+                <span class="score-value" id="detail-original"></span>
+              </p>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+              <p class="score score-new">
+                <span class="score-label" id="score-label">Estimate</span>
+                <span class="score-value" id="detail-score"></span>
+              </p>
+            </div>
+          </div>
+
+          <dl class="blend" id="blend" hidden></dl>
+
+          <section class="breakdown">
+            <div class="breakdown-head">
+              <h3 class="section-title">Attribute breakdown</h3>
+              <span class="select-wrap role-field" id="role-field">
+                <label class="visually-hidden" for="role">Preview another role</label>
+                <select class="select" id="role"></select>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </span>
+            </div>
+            <p class="preview-note" id="preview-note" role="status"></p>
+            <p class="provisional" id="provisional" hidden>Goalkeeper weights are provisional.</p>
+            <div class="groups-head" aria-hidden="true">
+              <span>Skill group</span>
+              <span>Weight</span>
+              <span id="head-first"></span>
+              <span id="head-second"></span>
+            </div>
+            <ul class="groups" id="groups" aria-label="Skill groups"></ul>
+          </section>
+
+          <section class="evidence">
+            <h3 class="evidence-title">
+              <span>Evidence</span>
+              <span aria-hidden="true">/</span>
+              <span id="confidence"></span>
+            </h3>
+            <p class="note" id="note"></p>
+            <ul class="sources" id="sources" aria-label="Sources"></ul>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <dialog class="guide" id="guide" aria-labelledby="guide-title">
+      <div class="guide-body">
+        <div class="guide-head">
+          <h2 class="guide-title" id="guide-title">Scoring guide</h2>
+          <button class="guide-close" id="guide-close" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+            <span class="visually-hidden">Close the scoring guide</span>
+          </button>
+        </div>
+        <p class="guide-lede">
+          We estimated each skill using the sources listed with the player. Those sources describe
+          performances. The grades are our own.
+        </p>
+
+        <h3>Grades</h3>
+        <p>
+          Each skill uses a 1–99 scale. The confidence label tells you how much evidence we found.
+        </p>
+        <ul>
+          <li>97–99 · Historically exceptional</li>
+          <li>94–96 · Among the best of a generation</li>
+          <li>90–93 · World class</li>
+          <li>86–89 · Elite</li>
+        </ul>
+
+        <h3>Groups and roles</h3>
+        <p>
+          Outfield players have 33 skills in ten groups. Goalkeepers have six skills and their
+          weights are provisional. We average the skills in each group, then multiply that average
+          by the group’s weight for the position. The weights add up to 100%. Skills count equally
+          within a group, except in Shooting and Game reading and in a holding playmaker’s passing
+          and defending.
+        </p>
+
+        <h3>Shooting</h3>
+        <p>
+          Finishing makes up 50% of the shooting score, shot power 20%, long shots 15%, volleys 10%
+          and penalties 5%. The shares are the same for every outfield player, role and period. For
+          a striker, shooting is 30% of the rating, so finishing counts for 50% of 30%, or 15%
+          overall. Penalties count for 1.5%.
+        </p>
+
+        <h3>Game reading</h3>
+        <p>
+          Game reading has three skills with fixed shares of the game reading score. It counts only
+          for a holding playmaker. Every other role gives it 0%, so its grades show on the card but
+          do not change the estimate.
+        </p>
+        <ul>
+          <li>Tactical intelligence · 30% · Choosing the next action and when to take it</li>
+          <li>Press resistance · 40% · Keeping possession when an opponent closes in</li>
+          <li>Spatial awareness · 30% · Spotting space to receive or cover before a pass</li>
+        </ul>
+
+        <h3>Specialist roles</h3>
+        <p>
+          Some players have a specialist role. Their estimate is 80% of the specialist score plus
+          20% of the score in a fixed position. A deep-lying forward always pairs with striker, a
+          creative forward with winger, a midfield playmaker with central midfielder and a holding
+          playmaker with defensive midfielder. We assign these roles by hand, only to players in the
+          paired position, and never pick whichever role scores highest. A specialist role changes
+          only the weights, never the grades. Every other player uses 100% of their position’s
+          score.
+        </p>
+
+        <h3>Holding playmaker</h3>
+        <p>
+          The holding playmaker score gives defending 32%, passing 24%, game reading 20%, ball
+          control 16% and physical 8%. Inside its passing, vision counts 35%, short passing 40% and
+          long passing 25%. Crossing and curve count nothing there. Inside its defending, tackling
+          counts 20%, interceptions 30%, marking 15% and defensive awareness 35%.
+        </p>
+        <p>
+          The 20% defensive midfielder part counts passing and defending skills equally, so the
+          shares on the card mix both parts. That is why crossing and curve still show a small
+          share. For example, passing counts 80% × 24% plus 20% × 21%, or 23.4% of each period. Game
+          reading counts 80% × 20%, or 16% of each period. For all-time players, longevity is
+          separate, so game reading accounts for 13.6% of the final estimate.
+        </p>
+
+        <h3>Seasons</h3>
+        <ul>
+          <li>For current players we use 60% of 2026/27 so far and 40% of 2025/26.</li>
+          <li>
+            For all-time greats we use 50% of the whole career, 35% of the best three consecutive
+            seasons and 15% for longevity.
+          </li>
+        </ul>
+
+        <h3>Rounding and bonuses</h3>
+        <p>
+          The calculations use full precision. We round the final score once and add no bonuses. The
+          breakdown shows one decimal place for readability.
+        </p>
+
+        <h3>Original scores</h3>
+        <p>
+          Original is the score in the imported catalog snapshot, taken before any Catalog Studio
+          edits.
+        </p>
+
+        <h3>Nothing is saved</h3>
+        <p>
+          This page only reads. A role preview lasts until you pick another player or reload, and it
+          never changes a rating. A specialist role previewed on a player from another position is a
+          comparison only and cannot be assigned.
+        </p>
+      </div>
+    </dialog>
+
+    <template id="icon-chevron">
+      <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="m9 6 6 6-6 6" />
+      </svg>
+    </template>
+    <template id="icon-external">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M7 7h10v10M7 17 17 7" />
+      </svg>
+    </template>
+  </body>
+</html>

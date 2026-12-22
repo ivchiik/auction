@@ -1,0 +1,16 @@
+{
+  "name": "backend",
+  "private": true,
+  "type": "module",
+  "description": "Local learning backend for Auction: a small JSON API and Catalog Studio over PGlite.",
+  "scripts": {
+    "start": "node --import tsx server.ts",
+    "open-data": "node --import tsx server.ts --open-data",
+    "rights": "node rights/server.mjs",
+    "test": "node --import tsx --test *.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.3"
+  }
+}

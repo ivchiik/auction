@@ -1,0 +1,25 @@
+{
+  // The backend runs on Node.js only, so it has its own settings instead of the app's Expo ones.
+  "compilerOptions": {
+    "target": "ES2024",
+    "lib": ["ES2024"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "noEmit": true,
+    "strict": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    // The app's pure data and engine folders use bare imports such as "engine".
+    // These paths let tsc and tsx find them from the backend folder.
+    "paths": {
+      "data": ["../src/data"],
+      "engine": ["../src/engine"]
+    }
+  },
+  "include": ["*.ts"]
+}

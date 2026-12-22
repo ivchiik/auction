@@ -1,0 +1,1235 @@
+/* Rating review. Read-only page; layout follows design/exports/rating-review.png (1360 wide). */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --ivory: #f6f2e9;
+  --paper: #fffdf9;
+  --ink: #1c2520;
+  --ink-muted: #5b655f;
+  --forest: #193d31;
+  --forest-line: #4e6d60;
+  --mist: #c3d0c7;
+  --vermilion: #f25736;
+  --acid: #e4ef85;
+  --white: #ffffff;
+  --rule: #dcd7cb;
+  --field-line: #c4c1b5;
+  --selected: #e2ebdc;
+  --hover: #eeeadf;
+  --tint: #f0efe5;
+  --danger: #b03a1f;
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --gutter: clamp(16px, 4.5vw, 80px);
+}
+
+/* ---- Base ---- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--forest);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.shell {
+  width: min(1200px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.text-button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--field-line);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--forest);
+  font-weight: 700;
+}
+
+/* ---- Top bar ---- */
+
+.topbar {
+  background: var(--forest);
+  color: var(--ivory);
+}
+
+.topbar :focus-visible {
+  outline-color: var(--acid);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 76px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.brand-name {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.brand-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 3px;
+  border-radius: 50%;
+  background: var(--vermilion);
+}
+
+.brand-section {
+  margin-left: 28px;
+  padding-left: 24px;
+  border-left: 1px solid var(--forest-line);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--acid);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.home-link .icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---- Page heading ---- */
+
+.page {
+  padding-block: 40px 64px;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 24px;
+  margin-bottom: 36px;
+}
+
+.eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 13px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 3px;
+  background: var(--vermilion);
+}
+
+.eyebrow-count:empty {
+  display: none;
+}
+
+.eyebrow-count::before {
+  content: "/";
+  content: "/" / "";
+  margin-right: 13px;
+}
+
+.title {
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  margin-top: 8px;
+  color: var(--ink-muted);
+  font-size: 16px;
+}
+
+.guide-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 22px 0 16px;
+  border: 1px solid var(--field-line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--forest);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.guide-button .icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---- Loading and error state ---- */
+
+.status {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 56px 20px;
+  border-block: 1px solid var(--rule);
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.status p {
+  max-width: 56ch;
+}
+
+.status.is-error {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+/* ---- Workspace ---- */
+
+.workspace {
+  display: grid;
+  grid-template-columns: 365px minmax(0, 1fr);
+  gap: 38px;
+  align-items: start;
+}
+
+/* ---- Player list ---- */
+
+.roster-group + .roster-group {
+  margin-top: 26px;
+}
+
+.roster-head,
+.pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 60px 52px 36px;
+  column-gap: 8px;
+  align-items: center;
+  padding: 0 12px 0 15px;
+}
+
+.roster-head {
+  min-height: 42px;
+  padding-left: 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.roster-title {
+  grid-column: 1 / 3;
+  color: var(--forest);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+
+.roster-list li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.pick {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.pick:focus-visible {
+  outline-offset: -3px;
+}
+
+.pick[aria-current="true"] {
+  background: var(--selected);
+  box-shadow: inset 4px 0 0 var(--forest);
+}
+
+.pick-name {
+  padding-block: 8px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.pick-role {
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.pick-old,
+.pick-new {
+  font-variant-numeric: tabular-nums;
+}
+
+.pick-old {
+  color: var(--ink-muted);
+  font-size: 16px;
+}
+
+.pick-new {
+  color: var(--forest);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ---- Selects ---- */
+
+.select-wrap {
+  position: relative;
+  display: block;
+}
+
+.select {
+  width: 100%;
+  height: 44px;
+  padding: 0 44px 0 16px;
+  overflow: hidden;
+  border: 1px solid var(--field-line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+}
+
+.select.is-preview {
+  border-color: var(--vermilion);
+  box-shadow: inset 0 0 0 1px var(--vermilion);
+}
+
+.select-wrap .icon {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 22px;
+  height: 22px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* Phones only: switch players without scrolling back to the list. */
+.quick {
+  display: none;
+}
+
+/* ---- Player card ---- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "kicker scores"
+    "name scores"
+    "formula scores";
+  align-items: center;
+  column-gap: 24px;
+  padding: 30px 32px 28px 28px;
+  border-radius: 20px;
+  background: var(--forest);
+  color: var(--ivory);
+}
+
+.hero :focus-visible {
+  outline-color: var(--acid);
+}
+
+.hero-kicker {
+  grid-area: kicker;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  color: var(--acid);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.hero-name {
+  grid-area: name;
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.formula {
+  grid-area: formula;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 22px;
+  margin-top: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.term {
+  display: inline-flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+}
+
+.term > span {
+  white-space: nowrap;
+}
+
+.term-label,
+.plus {
+  color: var(--mist);
+}
+
+.scores {
+  grid-area: scores;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 4px 16px;
+}
+
+.scores > .icon {
+  width: 26px;
+  height: 26px;
+  margin-bottom: 12px;
+  color: var(--acid);
+}
+
+.score {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+
+.score-label {
+  color: var(--mist);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.score-value {
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.score-new .score-value {
+  color: var(--acid);
+  font-size: 64px;
+  line-height: 1;
+}
+
+/* Another role is on screen: the label becomes a highlighted tag. */
+.hero.is-preview .score-new .score-label {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--acid);
+  color: var(--forest);
+  letter-spacing: 0.1em;
+}
+
+/* ---- Specialist split ---- */
+
+/* Only a blended result shows this strip: three columns, or three rows on phones. */
+.blend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 12px 0 0;
+  padding: 16px 0;
+  border-radius: 14px;
+  background: var(--selected);
+}
+
+/* Values sit at the bottom, so the figures line up when a label wraps. */
+.blend-part {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  padding-inline: 22px;
+}
+
+.blend-part + .blend-part {
+  border-left: 1px solid var(--mist);
+}
+
+.blend-label {
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.blend-value {
+  flex: none;
+  margin: 0;
+  color: var(--forest);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* ---- Attribute breakdown ---- */
+
+.breakdown {
+  margin-top: 26px;
+}
+
+.breakdown-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* Wide enough for the longest role option on one line. */
+.role-field {
+  flex: 0 1 286px;
+}
+
+.preview-note:not(:empty) {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-left: 4px solid var(--vermilion);
+  border-radius: 0 8px 8px 0;
+  background: var(--white);
+  font-size: 14px;
+}
+
+.provisional {
+  margin-top: 14px;
+  color: var(--ink-muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.groups-head,
+.group-row,
+.skill {
+  display: grid;
+  grid-template-columns: minmax(0, 41fr) minmax(0, 30fr) minmax(0, 16fr) minmax(0, 13fr);
+  align-items: center;
+  column-gap: 12px;
+}
+
+.groups-head {
+  margin-top: 24px;
+  padding: 0 4px 10px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.group {
+  border-bottom: 1px solid var(--rule);
+}
+
+.group summary {
+  display: block;
+  list-style: none;
+  cursor: pointer;
+}
+
+.group summary::-webkit-details-marker {
+  display: none;
+}
+
+.group summary:focus-visible {
+  outline-offset: -3px;
+}
+
+.group-row {
+  min-height: 44px;
+  padding: 8px 4px;
+}
+
+.group-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.group-name .icon,
+.chevron-space {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+details[open] > summary .chevron {
+  transform: rotate(90deg);
+}
+
+.weight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.bar {
+  flex: 0 1 110px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--rule);
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--forest);
+}
+
+.weight-value {
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.weight-value,
+.mean,
+.grade {
+  font-variant-numeric: tabular-nums;
+}
+
+.mean {
+  color: var(--ink-muted);
+}
+
+.mean-first {
+  color: var(--forest);
+  font-weight: 700;
+}
+
+.skills {
+  padding: 0 4px 10px;
+}
+
+.skill {
+  min-height: 32px;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.skill-name {
+  grid-column: 1 / 3;
+  padding-left: 30px;
+}
+
+/* A weighted skill (Shooting, Game reading, a holding playmaker's Passing and Defending) shows its
+   share of the group in the Weight column. The narrower name wraps on small phones instead of
+   running into the percentage. */
+.skill.is-weighted .skill-name {
+  grid-column: 1;
+  overflow-wrap: anywhere;
+}
+
+.skill-weight {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lines up with the skill names above it. */
+.skills-note {
+  padding: 0 4px 12px 34px;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.grade-first {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ---- Game reading ---- */
+
+/* The first group on every outfield card. Its open panel is tinted, as in
+   design/exports/rating-game-reading.png. The note below the grades closes the panel. */
+.group.is-reading .skills {
+  padding-top: 8px;
+  padding-bottom: 4px;
+  border-radius: 8px 8px 0 0;
+  background: var(--tint);
+}
+
+.group.is-reading .skills-note {
+  padding-top: 6px;
+  padding-bottom: 14px;
+  border-radius: 0 0 8px 8px;
+  background: var(--tint);
+}
+
+.group.is-reading .skill {
+  font-size: 15px;
+}
+
+.group.is-reading .skill-name {
+  color: var(--forest);
+  font-weight: 700;
+}
+
+.group.is-reading .skill-weight {
+  color: var(--forest);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* At 0% the grades still show but count for nothing, so the summary drops its emphasis. A low
+   grade that counts keeps it. */
+.group.is-inactive .mean-first {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+/* The definition takes a second line across the whole row, so it fits small phones. */
+.skill.has-definition {
+  row-gap: 2px;
+  padding-block: 6px;
+}
+
+.skill.has-definition > :not(.skill-definition) {
+  grid-row: 1;
+}
+
+.skill-definition {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  padding-left: 30px;
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 1.32;
+}
+
+/* ---- Evidence ---- */
+
+.evidence {
+  margin-top: 34px;
+}
+
+.evidence-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  color: var(--forest);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.note {
+  max-width: 72ch;
+  margin-top: 10px;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  margin-top: 6px;
+}
+
+.source {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--forest);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+span.source {
+  color: var(--ink-muted);
+}
+
+.source .icon {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
+}
+
+/* ---- Scoring guide ---- */
+
+.guide {
+  width: min(600px, 100% - 32px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 16px;
+  background: var(--ivory);
+  color: var(--ink);
+  box-shadow: 0 24px 64px rgb(12 28 22 / 0.3);
+}
+
+.guide::backdrop {
+  background: rgb(12 28 22 / 0.55);
+}
+
+.guide-body {
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 24px 28px 30px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.guide-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.guide-title {
+  padding-top: 4px;
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.guide-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--field-line);
+  border-radius: 10px;
+  background: var(--white);
+}
+
+.guide-lede {
+  margin-top: 12px;
+  font-size: 16px;
+}
+
+.guide h3 {
+  margin-top: 20px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.guide-body > p:not(.guide-lede),
+.guide li {
+  margin-top: 4px;
+  color: var(--ink-muted);
+}
+
+.guide ul {
+  padding-left: 20px;
+  list-style: disc;
+}
+
+/* ---- Interaction details ---- */
+
+@media (hover: hover) {
+  .pick:hover:not([aria-current="true"]),
+  .group summary:hover {
+    background: var(--hover);
+  }
+
+  .guide-button:hover,
+  .guide-close:hover,
+  .text-button:hover {
+    background: var(--hover);
+  }
+
+  .home-link:hover,
+  a.source:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+@media (pointer: coarse) {
+  .group-row,
+  .home-link,
+  .guide-button,
+  .source {
+    min-height: 48px;
+  }
+
+  .select {
+    height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chevron {
+    transition: transform 0.15s ease;
+  }
+
+  .pick,
+  .group summary {
+    transition: background-color 0.15s ease;
+  }
+}
+
+/* ---- Narrower screens ---- */
+
+@media (max-width: 1179px) {
+  .workspace {
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+/* One column: the list, then the player. Same width as oneColumn in review.js. */
+@media (max-width: 959px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    max-width: 680px;
+    margin-inline: auto;
+  }
+
+  .detail {
+    scroll-margin-top: 16px;
+  }
+
+  .quick {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .quick-label {
+    color: var(--forest);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .quick .select {
+    height: 52px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 639px) {
+  .topbar-inner {
+    gap: 12px;
+    min-height: 60px;
+  }
+
+  .brand-name {
+    font-size: 24px;
+  }
+
+  .brand-section {
+    margin-left: 12px;
+    padding-left: 12px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+
+  .home-link {
+    gap: 6px;
+    font-size: 14px;
+  }
+
+  .home-link .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .page {
+    padding-block: 24px 40px;
+  }
+
+  .page-head {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 26px;
+  }
+
+  .title {
+    font-size: 38px;
+    line-height: 1.15;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "kicker"
+      "name"
+      "scores"
+      "formula";
+    padding: 22px 20px;
+    border-radius: 16px;
+  }
+
+  .hero-name {
+    font-size: 28px;
+  }
+
+  .scores {
+    margin-top: 14px;
+  }
+
+  .score-value {
+    font-size: 32px;
+  }
+
+  .score-new .score-value {
+    font-size: 52px;
+  }
+
+  /* Three rows, the label on the left and the value on the right. */
+  .blend {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 4px 16px;
+    border-radius: 12px;
+  }
+
+  .blend-part {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 0;
+  }
+
+  .blend-part + .blend-part {
+    border-top: 1px solid var(--mist);
+    border-left: 0;
+  }
+
+  .blend-value {
+    font-size: 19px;
+  }
+
+  .section-title {
+    font-size: 24px;
+  }
+
+  .role-field {
+    flex: 1 1 220px;
+  }
+
+  .groups-head,
+  .group-row,
+  .skill {
+    grid-template-columns: minmax(0, 1fr) 64px 52px 48px;
+    column-gap: 8px;
+  }
+
+  .groups-head {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  .group-name {
+    gap: 8px;
+    line-height: 1.3;
+  }
+
+  /* Percentage above a full-width bar, so both fit the narrow column. */
+  .weight {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 5px;
+  }
+
+  .bar {
+    flex: none;
+  }
+
+  .skill-name,
+  .skill-definition {
+    padding-left: 28px;
+  }
+
+  .skills-note {
+    padding-left: 32px;
+  }
+}
+
+/* The back link needs the room on small phones. */
+@media (max-width: 459px) {
+  .brand-section {
+    display: none;
+  }
+
+  .roster-head,
+  .pick {
+    grid-template-columns: minmax(0, 1fr) 40px 36px 32px;
+    padding-right: 10px;
+  }
+
+  .pick {
+    padding-left: 12px;
+  }
+
+  .guide-body {
+    padding-inline: 20px;
+  }
+}
+
+/* 320-wide phones: narrower number columns leave room for names such as "Interceptions" and
+   "Tactical intelligence" beside a percentage. */
+@media (max-width: 359px) {
+  .groups-head,
+  .group-row,
+  .skill {
+    grid-template-columns: minmax(0, 1fr) 52px 48px 48px;
+    column-gap: 6px;
+  }
+}

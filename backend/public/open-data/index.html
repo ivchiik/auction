@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Auction Open Data · Local preview</title>
+    <link rel="stylesheet" href="/explorer.css" />
+    <script type="module" src="/explorer.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#results-heading">Skip to results</a>
+
+    <header class="topbar">
+      <p class="brand">
+        <span class="wordmark">Auction<span class="wordmark-dot">.</span></span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-product">Open Data</span>
+      </p>
+      <nav class="topbar-nav" aria-label="Open Data">
+        <a class="topbar-link" href="/openapi.yaml">OpenAPI</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-text">
+          <h1 id="page-title">Explore the catalog<span class="title-dot">.</span></h1>
+          <p id="catalog-summary" class="lede">Loading the catalog…</p>
+          <p class="preview-note">
+            <strong>Local preview.</strong> Read-only, on this computer only. Records and photo
+            credits are pending redistribution review.
+          </p>
+        </div>
+
+        <aside class="developer" aria-labelledby="developer-title">
+          <h2 id="developer-title" class="kicker">Build with it</h2>
+          <ul class="resource-list">
+            <li>
+              <a href="/openapi.yaml">OpenAPI description</a>
+              <a class="resource-download" href="/openapi.yaml" download="auction-openapi.yaml"
+                >Download<span class="visually-hidden"> the OpenAPI description</span></a
+              >
+            </li>
+            <li>
+              <a href="/client.mjs"><code>client.mjs</code> client</a>
+              <a class="resource-download" href="/client.mjs" download="client.mjs"
+                >Download<span class="visually-hidden"> client.mjs</span></a
+              >
+            </li>
+            <li>
+              <a href="/client.d.mts"><code>client.d.mts</code> types</a>
+              <a class="resource-download" href="/client.d.mts" download="client.d.mts"
+                >Download<span class="visually-hidden"> client.d.mts</span></a
+              >
+            </li>
+          </ul>
+          <details class="snippet">
+            <summary>Use the client</summary>
+            <p>
+              Save both files side by side. They need no packages and run in Node.js 18 or later.
+            </p>
+            <pre><code>import { createClient } from "./client.mjs";
+
+const api = createClient();
+const page = await api.list({ category: "food", type: "dessert" });
+console.log(page.total, page.items.map((item) =&gt; item.id));</code></pre>
+          </details>
+        </aside>
+      </section>
+
+      <noscript>
+        <p class="notice">
+          The explorer needs JavaScript. The API itself works without it. Open
+          <a href="/api/v1/categories">/api/v1/categories</a>.
+        </p>
+      </noscript>
+
+      <div class="workspace" id="workspace">
+        <nav class="pane pane-categories" aria-label="Categories">
+          <fieldset class="category-group">
+            <legend class="pane-title">Categories</legend>
+            <div id="category-list" class="category-list"></div>
+          </fieldset>
+        </nav>
+
+        <section class="pane pane-results" aria-labelledby="results-heading">
+          <form id="filters" class="filters" role="search" novalidate>
+            <div class="field field-search">
+              <label for="search">Search names and subtitles</label>
+              <input
+                id="search"
+                name="q"
+                type="search"
+                maxlength="80"
+                autocomplete="off"
+                spellcheck="false"
+                enterkeyhint="search"
+              />
+            </div>
+            <div class="filter-row">
+              <div class="field">
+                <label for="membership">Pack or pool</label>
+                <select id="membership" name="membership">
+                  <option value="">All packs and pools</option>
+                </select>
+              </div>
+              <div id="category-filters" class="category-filters"></div>
+              <div class="field" id="position-field">
+                <label for="position">Role code</label>
+                <input
+                  id="position"
+                  name="position"
+                  type="text"
+                  maxlength="120"
+                  autocomplete="off"
+                  spellcheck="false"
+                  list="suggest-position"
+                />
+                <datalist id="suggest-position"></datalist>
+              </div>
+              <button type="button" id="reset" class="button button-quiet">Reset filters</button>
+            </div>
+          </form>
+
+          <div class="querybar" role="group" aria-labelledby="query-label">
+            <p class="query-line">
+              <span id="query-label" class="method">GET</span>
+              <code id="query-url" class="query-url"></code>
+            </p>
+            <div class="query-actions">
+              <button type="button" id="copy-url" class="button">Copy URL</button>
+              <a id="open-json" class="button" href="/api/v1/records" target="_blank" rel="noopener"
+                >Open JSON</a
+              >
+              <a id="download-csv" class="button" href="/api/v1/records?format=csv" download
+                >Download CSV</a
+              >
+              <a id="download-json" class="button" href="/api/v1/records?format=json" download
+                >Download JSON</a
+              >
+            </div>
+            <p class="query-note">
+              Downloads include every match, without pages.
+              <span id="copy-status" role="status"></span>
+            </p>
+          </div>
+
+          <div class="results-head">
+            <h2 id="results-heading" class="pane-title" tabindex="-1">Records</h2>
+            <p id="results-summary" class="results-summary" role="status">Loading…</p>
+          </div>
+          <div id="results-error" class="notice notice-error" role="alert" hidden>
+            <p id="results-error-text"></p>
+            <button type="button" id="retry" class="button">Try again</button>
+          </div>
+          <ul id="results-list" class="results-list" aria-labelledby="results-heading"></ul>
+          <div id="results-empty" class="empty" hidden>
+            <p>No records match these filters.</p>
+            <button type="button" id="empty-reset" class="button">Reset filters</button>
+          </div>
+          <nav id="pager" class="pager" aria-label="Pages">
+            <button type="button" id="prev-page" class="button">Previous</button>
+            <p id="page-status" class="page-status"></p>
+            <button type="button" id="next-page" class="button">Next</button>
+            <div class="field field-inline">
+              <label for="page-size">Per page</label>
+              <select id="page-size">
+                <option value="20">20</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+            </div>
+          </nav>
+        </section>
+
+        <section id="detail" class="pane pane-detail" aria-labelledby="detail-label">
+          <h2 id="detail-label" class="pane-title">Record</h2>
+          <div id="detail-body" class="detail-body">
+            <p class="placeholder">
+              Choose a record to see its exact ID, packs, facts, scores and photo credit.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Snapshot <code id="snapshot-id">not loaded</code></p>
+    </footer>
+  </body>
+</html>

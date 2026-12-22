@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: https://a.espncdn.com https://images.fotmob.com https://images.mubicdn.net https://img.a.transfermarkt.technology https://m.media-amazon.com https://r2.thesportsdb.com https://raw.githubusercontent.com https://res.cloudinary.com https://static.clubs.nfl.com https://thumb.wikimedia.org https://upload.wikimedia.org https://www.ufc.com; base-uri 'none'; object-src 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#193d31" />
+    <title>Card library · Auction</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/library.css" />
+    <script type="module" src="/library.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <p class="brand">
+          <span class="brand-name">Auction<span class="brand-dot" aria-hidden="true"></span></span>
+          <span class="brand-section">Catalog studio</span>
+        </p>
+        <div class="topbar-end">
+          <p class="connection" id="connection">
+            <span class="connection-dot" aria-hidden="true"></span>
+            <span id="connection-label">Connecting…</span>
+          </p>
+          <a
+            class="api-link"
+            id="api-link"
+            href="/api/library"
+            target="_blank"
+            rel="noopener"
+            aria-label="API, open this list as JSON in a new tab"
+          >
+            API
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M7 7h10v10M7 17 17 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell layout" id="layout" data-view="list">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow lib-eyebrow">
+            <span>Collections</span>
+            <span class="lib-count" id="library-count"></span>
+          </p>
+          <h1 class="title">Card library</h1>
+          <nav class="studio-links" aria-label="Other studio pages">
+            <a class="review-link" href="/">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M19 12H5m6-6-6 6 6 6" />
+              </svg>
+              <span><span class="visually-hidden">Back to </span>Football ratings</span>
+            </a>
+            <a class="review-link" href="/review">
+              Rating review
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </a>
+            <a class="review-link" href="http://127.0.0.1:4325/">
+              Photo rights<span class="visually-hidden"> (local desk, npm run rights)</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </a>
+            <a class="review-link" href="http://127.0.0.1:4325/accuracy">
+              Photo accuracy<span class="visually-hidden"> (local desk, npm run rights)</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </a>
+            <a class="review-link" href="http://127.0.0.1:4326/">
+              Photo finder<span class="visually-hidden"> (private local studio)</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </a>
+          </nav>
+        </div>
+        <div class="lib-groups" id="group-picker" hidden>
+          <fieldset id="groups" aria-describedby="group-note">
+            <legend class="visually-hidden">Group</legend>
+            <div class="lib-groups-track" id="group-options"></div>
+          </fieldset>
+          <p class="lib-groups-note" id="group-note" hidden></p>
+        </div>
+        <p class="lib-storage" id="storage" data-mode="unknown">
+          <span class="lib-storage-dot" aria-hidden="true"></span>
+          <span>
+            <strong id="storage-label">Checking the database…</strong>
+            <span id="storage-text"></span>
+            A Studio rating applies to every pack that lists the card and stays here. The phone
+            never reads it: new games use the game score shown with each card.
+          </span>
+        </p>
+      </div>
+
+      <div class="workspace lib-workspace">
+        <section class="browse" aria-labelledby="cards-title">
+          <h2 class="visually-hidden" id="cards-title">Cards</h2>
+          <form class="filters lib-filters" id="filters" role="search" aria-label="Filter cards">
+            <label class="field field-search">
+              <span class="visually-hidden">Search cards by name or subtitle</span>
+              <svg class="icon field-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.8-3.8" />
+              </svg>
+              <input
+                class="control"
+                id="search"
+                type="search"
+                placeholder="Search cards"
+                maxlength="80"
+                autocomplete="off"
+                spellcheck="false"
+                enterkeyhint="search"
+                disabled
+              />
+            </label>
+            <label class="field">
+              <span class="visually-hidden">Pack or discovery pool</span>
+              <select class="control" id="pack" disabled>
+                <option value="">All cards</option>
+              </select>
+              <svg
+                class="icon field-chevron"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </label>
+          </form>
+
+          <div class="list-head lib-list-head" aria-hidden="true">
+            <span class="head-player">Card</span>
+            <span class="head-pos">Position</span>
+            <span class="head-rating">Studio</span>
+          </div>
+          <ol class="players lib-cards" id="cards" aria-labelledby="cards-title" hidden></ol>
+          <div class="list-message" id="list-message">
+            <p id="list-message-text">Loading cards…</p>
+            <button class="text-button" id="list-action" type="button" hidden></button>
+          </div>
+
+          <nav class="pager" id="pager" aria-label="Card pages" hidden>
+            <p class="pager-summary" id="summary" role="status"></p>
+            <div class="pager-controls">
+              <p class="pager-page" id="page-label"></p>
+              <button
+                class="pager-button"
+                id="prev"
+                type="button"
+                aria-label="Previous page"
+                aria-disabled="true"
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M19 12H5m6-6-6 6 6 6" />
+                </svg>
+              </button>
+              <button
+                class="pager-button"
+                id="next"
+                type="button"
+                aria-label="Next page"
+                aria-disabled="true"
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </nav>
+        </section>
+
+        <section class="panel" id="panel" aria-label="Rating editor" aria-busy="true">
+          <button class="back" id="back" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M19 12H5m6-6-6 6 6 6" />
+            </svg>
+            Back to list
+          </button>
+
+          <div class="panel-message" id="panel-message">
+            <p id="panel-message-text">Loading card…</p>
+            <button class="text-button" id="panel-retry" type="button" hidden>Try again</button>
+          </div>
+
+          <div class="panel-body" id="panel-body" hidden>
+            <div class="hero lib-hero">
+              <p class="hero-kicker">
+                <span id="detail-group"></span>
+                <span aria-hidden="true">/</span>
+                <span id="detail-position"></span>
+              </p>
+              <h2 class="hero-name" id="detail-name"></h2>
+              <p class="hero-club" id="detail-subtitle"></p>
+              <p class="hero-rating lib-hero-rating">
+                <span class="lib-hero-label"
+                  >Studio<span class="visually-hidden"> rating</span></span
+                >
+                <span id="detail-rating"></span>
+              </p>
+            </div>
+            <figure class="photo-figure" id="detail-photo" hidden>
+              <div class="photo-frame"></div>
+              <figcaption class="photo-caption">
+                <p class="photo-eyebrow"></p>
+                <p class="photo-label"></p>
+                <p class="photo-note" hidden></p>
+                <ul class="photo-credits" aria-label="Photo credits"></ul>
+              </figcaption>
+            </figure>
+            <p class="lib-note" id="detail-note"></p>
+
+            <section class="lib-scores" aria-labelledby="scores-title">
+              <h3 class="visually-hidden" id="scores-title">Three ratings side by side</h3>
+              <dl class="lib-compare">
+                <div class="lib-score is-imported">
+                  <dt id="original-label">Imported</dt>
+                  <dd class="lib-score-value" id="detail-original"></dd>
+                  <dd class="lib-score-note" id="original-note"></dd>
+                </div>
+                <div class="lib-score is-game">
+                  <dt>New games</dt>
+                  <dd class="lib-score-value" id="detail-game"></dd>
+                  <dd class="lib-score-note" id="game-note"></dd>
+                </div>
+                <div class="lib-score is-current">
+                  <dt>Studio</dt>
+                  <dd class="lib-score-value" id="detail-current"></dd>
+                  <dd class="lib-score-note" id="current-note"></dd>
+                </div>
+              </dl>
+              <p class="lib-explain" id="detail-explain"></p>
+            </section>
+
+            <form class="editor lib-editor" id="editor" novalidate>
+              <h3 class="lib-section-title is-current">Studio rating</h3>
+              <fieldset class="editor-fields" id="editor-fields">
+                <legend class="visually-hidden">Change the Studio rating</legend>
+                <div class="label-row">
+                  <label class="label" for="rating">New rating</label>
+                  <span class="hint" id="rating-hint">40 – 99</span>
+                </div>
+                <input
+                  class="input input-rating"
+                  id="rating"
+                  type="number"
+                  inputmode="numeric"
+                  min="40"
+                  max="99"
+                  step="1"
+                  required
+                  aria-describedby="rating-hint rating-error"
+                />
+                <p class="field-error" id="rating-error"></p>
+                <label class="label label-reason" for="reason">Reason for change</label>
+                <textarea
+                  class="input input-reason"
+                  id="reason"
+                  rows="2"
+                  maxlength="240"
+                  placeholder="What changed?"
+                  required
+                  aria-describedby="reason-error"
+                ></textarea>
+                <p class="field-error" id="reason-error"></p>
+                <button class="primary" id="save" type="submit">Save rating</button>
+              </fieldset>
+              <p class="form-status" id="form-status" role="status"></p>
+              <p class="form-note" id="form-note"></p>
+            </form>
+
+            <section class="lib-profile" id="profile" aria-labelledby="profile-title">
+              <h3 class="lib-section-title is-game" id="profile-title">New games</h3>
+              <p class="lib-profile-empty" id="profile-empty" hidden></p>
+              <div class="lib-profile-body" id="profile-body">
+                <p class="lib-role">Scored as <strong id="profile-role"></strong></p>
+                <dl class="lib-traits" id="profile-facts"></dl>
+                <fieldset
+                  class="lib-whatif"
+                  id="whatif-fields"
+                  data-state="bundled"
+                  aria-describedby="whatif-hint"
+                >
+                  <legend class="lib-whatif-legend">Grades and weights</legend>
+                  <p class="lib-whatif-hint" id="whatif-hint">
+                    Try other grades to preview the score. Nothing here is saved.
+                  </p>
+                  <p class="lib-metrics-head" aria-hidden="true">
+                    <span>Grade × weight</span>
+                    <span>Points</span>
+                  </p>
+                  <ol class="lib-metrics" id="profile-metrics"></ol>
+                  <dl class="lib-total">
+                    <div class="lib-total-row">
+                      <dt id="total-label">Weighted total</dt>
+                      <dd class="lib-total-figures">
+                        <span class="lib-total-value" id="whatif-total"></span>
+                        <span class="lib-total-was" id="total-was"></span>
+                      </dd>
+                    </div>
+                    <div class="lib-total-row is-score">
+                      <dt id="score-label">Game score</dt>
+                      <dd class="lib-total-figures">
+                        <span class="lib-total-score" id="whatif-score"></span>
+                        <span class="lib-total-was" id="score-was"></span>
+                      </dd>
+                    </div>
+                  </dl>
+                  <p class="lib-whatif-status" id="whatif-status" role="status"></p>
+                  <div class="lib-whatif-actions">
+                    <button class="text-button" id="whatif-reset" type="button">
+                      Reset grades
+                    </button>
+                    <button class="text-button lib-use" id="whatif-use" type="button"></button>
+                  </div>
+                </fieldset>
+                <p class="lib-method">
+                  <strong id="method-title"></strong>
+                  <span id="profile-method"></span>
+                </p>
+                <p class="lib-method">
+                  <strong>Source.</strong>
+                  <span id="profile-source"></span>
+                </p>
+                <p class="lib-method lib-warning" id="profile-warning" hidden></p>
+              </div>
+            </section>
+
+            <section class="facts lib-facts lib-imported" aria-labelledby="imported-title">
+              <h3 class="lib-section-title is-imported" id="imported-title">Imported</h3>
+              <p class="facts-head">
+                <span id="basis-label">Rating basis</span>
+                <span class="facts-source">
+                  <span id="source-label">Source date</span>
+                  <time id="detail-source"></time>
+                </span>
+              </p>
+              <p class="facts-basis" id="detail-basis"></p>
+            </section>
+
+            <div class="facts lib-facts lib-membership">
+              <p class="facts-head lib-packs-head" id="packs-title"></p>
+              <ul class="facts-pools" id="detail-packs" aria-labelledby="packs-title"></ul>
+              <p class="lib-id">Card id <code id="detail-id"></code></p>
+            </div>
+
+            <section class="history" aria-labelledby="history-title">
+              <h3 class="history-title" id="history-title">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M3 12a9 9 0 1 0 2.64-6.36L3 8.3M3 3.5v4.8h4.8M12 7.5V12l3 2" />
+                </svg>
+                <span id="history-heading">No Studio edits yet</span>
+              </h3>
+              <ol class="history-list" id="history-list"></ol>
+            </section>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <template id="group-template">
+      <label class="lib-group">
+        <input type="radio" name="group" />
+        <span class="lib-group-face" aria-hidden="true">
+          <span class="lib-group-name"></span>
+          <span class="lib-group-count"></span>
+        </span>
+      </label>
+    </template>
+
+    <template id="row-template">
+      <li>
+        <button class="row" type="button">
+          <span class="avatar" aria-hidden="true"></span>
+          <span class="row-player">
+            <span class="row-name"></span>
+            <span class="row-sub">
+              <span class="lib-row-side"></span>
+              <span class="lib-row-subtitle"></span>
+            </span>
+          </span>
+          <span class="row-pos"></span>
+          <span class="row-rating"></span>
+          <svg class="icon row-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m9 6 6 6-6 6" />
+          </svg>
+        </button>
+      </li>
+    </template>
+
+    <template id="metric-template">
+      <li class="lib-metric">
+        <p class="lib-metric-head">
+          <span class="lib-metric-name"></span>
+          <span class="lib-metric-points">
+            <span class="visually-hidden">Points </span>
+            <span class="lib-points-value"></span>
+          </span>
+        </p>
+        <div class="lib-metric-controls">
+          <input class="lib-grade" type="number" inputmode="numeric" min="40" max="99" step="1" />
+          <span class="lib-metric-weight">
+            <span aria-hidden="true">×</span>
+            <span class="visually-hidden">weight</span>
+            <span class="lib-weight-value"></span>
+          </span>
+          <input class="lib-grade-range" type="range" min="40" max="99" step="1" />
+        </div>
+        <p class="lib-metric-basis">
+          <span class="lib-metric-was"></span>
+          <span class="lib-basis-text"></span>
+        </p>
+      </li>
+    </template>
+
+    <template id="history-template">
+      <li class="history-item">
+        <p class="history-line">
+          <span class="history-change">
+            <span class="visually-hidden history-spoken"></span>
+            <span aria-hidden="true">
+              <span class="history-from"></span>
+              →
+              <strong class="history-to"></strong>
+            </span>
+          </span>
+          <time class="history-time"></time>
+        </p>
+        <p class="history-reason"></p>
+      </li>
+    </template>
+  </body>
+</html>

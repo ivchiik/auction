@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: https://a.espncdn.com https://images.fotmob.com https://images.mubicdn.net https://img.a.transfermarkt.technology https://m.media-amazon.com https://r2.thesportsdb.com https://raw.githubusercontent.com https://res.cloudinary.com https://static.clubs.nfl.com https://thumb.wikimedia.org https://upload.wikimedia.org https://www.ufc.com; base-uri 'none'; object-src 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#193d31" />
+    <title>Player ratings · Auction</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/library.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <p class="brand">
+          <span class="brand-name">Auction<span class="brand-dot" aria-hidden="true"></span></span>
+          <span class="brand-section">Catalog studio</span>
+        </p>
+        <div class="topbar-end">
+          <p class="connection" id="connection">
+            <span class="connection-dot" aria-hidden="true"></span>
+            <span id="connection-label">Local database</span>
+          </p>
+          <a
+            class="api-link"
+            id="api-link"
+            href="/api/players?era=current&amp;page=1&amp;pageSize=8"
+            target="_blank"
+            rel="noopener"
+            aria-label="API, open this list as JSON in a new tab"
+          >
+            API
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M7 7h10v10M7 17 17 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell layout" id="layout" data-view="list">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Football</p>
+          <h1 class="title">Player ratings</h1>
+          <nav class="studio-links" aria-label="Other studio pages">
+            <a class="review-link" href="/review">
+              Rating review
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </a>
+            <a class="review-link" href="/library">
+              Card library
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </a>
+            <a class="review-link" href="http://127.0.0.1:4325/">
+              Photo rights<span class="visually-hidden"> (local desk, npm run rights)</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </a>
+            <a class="review-link" href="http://127.0.0.1:4325/accuracy">
+              Photo accuracy<span class="visually-hidden"> (local desk, npm run rights)</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </a>
+            <a class="review-link" href="http://127.0.0.1:4326/">
+              Photo finder<span class="visually-hidden"> (private local studio)</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </a>
+          </nav>
+        </div>
+        <fieldset class="era">
+          <legend class="visually-hidden">Era</legend>
+          <label class="era-option">
+            <input type="radio" name="era" value="current" checked />
+            <span>Current players</span>
+          </label>
+          <label class="era-option">
+            <input type="radio" name="era" value="alltime" />
+            <span>All-time greats</span>
+          </label>
+        </fieldset>
+      </div>
+
+      <div class="workspace">
+        <section class="browse" aria-labelledby="players-title">
+          <h2 class="visually-hidden" id="players-title">Players</h2>
+          <form class="filters" id="filters" role="search" aria-label="Filter players">
+            <label class="field field-search">
+              <span class="visually-hidden">Search players by name or club</span>
+              <svg class="icon field-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.8-3.8" />
+              </svg>
+              <input
+                class="control"
+                id="search"
+                type="search"
+                placeholder="Search players"
+                maxlength="80"
+                autocomplete="off"
+                spellcheck="false"
+                enterkeyhint="search"
+              />
+            </label>
+            <label class="field">
+              <span class="visually-hidden">Category</span>
+              <select class="control" id="pool">
+                <option value="">All categories</option>
+              </select>
+              <svg
+                class="icon field-chevron"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </label>
+            <label class="field">
+              <span class="visually-hidden">Position</span>
+              <select class="control" id="position">
+                <option value="">All positions</option>
+                <option value="gk">Goalkeepers</option>
+                <option value="cb">Centre-backs</option>
+                <option value="fb">Full-backs</option>
+                <option value="mid">Midfielders</option>
+                <option value="w">Wingers</option>
+                <option value="st">Strikers</option>
+              </select>
+              <svg
+                class="icon field-chevron"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </label>
+          </form>
+
+          <div class="list-head" aria-hidden="true">
+            <span class="head-player">Player</span>
+            <span class="head-club">Club</span>
+            <span class="head-pos">Pos</span>
+            <span class="head-rating">
+              Rating
+              <svg class="icon" viewBox="0 0 24 24" focusable="false">
+                <path d="M12 5v14M6 13l6 6 6-6" />
+              </svg>
+            </span>
+          </div>
+          <ol
+            class="players"
+            id="players"
+            aria-labelledby="players-title"
+            aria-describedby="sort-note"
+            hidden
+          ></ol>
+          <p class="visually-hidden" id="sort-note">Sorted by rating, highest first.</p>
+          <div class="list-message" id="list-message">
+            <p id="list-message-text">Loading players…</p>
+            <button class="text-button" id="list-action" type="button" hidden></button>
+          </div>
+
+          <nav class="pager" id="pager" aria-label="Player pages" hidden>
+            <p class="pager-summary" id="summary" role="status"></p>
+            <div class="pager-controls">
+              <p class="pager-page" id="page-label"></p>
+              <button
+                class="pager-button"
+                id="prev"
+                type="button"
+                aria-label="Previous page"
+                aria-disabled="true"
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M19 12H5m6-6-6 6 6 6" />
+                </svg>
+              </button>
+              <button
+                class="pager-button"
+                id="next"
+                type="button"
+                aria-label="Next page"
+                aria-disabled="true"
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </nav>
+        </section>
+
+        <section class="panel" id="panel" aria-label="Rating editor" aria-busy="true">
+          <button class="back" id="back" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M19 12H5m6-6-6 6 6 6" />
+            </svg>
+            All players
+          </button>
+
+          <div class="panel-message" id="panel-message">
+            <p id="panel-message-text">Loading player…</p>
+            <button class="text-button" id="panel-retry" type="button" hidden>Try again</button>
+          </div>
+
+          <div class="panel-body" id="panel-body" hidden>
+            <div class="hero">
+              <p class="hero-kicker">
+                <span id="detail-position"></span>
+                <span aria-hidden="true">/</span>
+                <span id="detail-era"></span>
+              </p>
+              <h2 class="hero-name" id="detail-name"></h2>
+              <p class="hero-club" id="detail-club"></p>
+              <p class="hero-rating">
+                <span class="visually-hidden">Rating</span>
+                <span id="detail-rating"></span>
+              </p>
+            </div>
+
+            <figure class="photo-figure" id="detail-photo" hidden>
+              <div class="photo-frame"></div>
+              <figcaption class="photo-caption">
+                <p class="photo-eyebrow"></p>
+                <p class="photo-label"></p>
+                <p class="photo-note" hidden></p>
+                <ul class="photo-credits" aria-label="Photo credits"></ul>
+              </figcaption>
+            </figure>
+
+            <form class="editor" id="editor" novalidate>
+              <fieldset class="editor-fields" id="editor-fields">
+                <legend class="visually-hidden">Change the rating</legend>
+                <div class="label-row">
+                  <label class="label" for="rating">New rating</label>
+                  <span class="hint" id="rating-hint">40 – 99</span>
+                </div>
+                <input
+                  class="input input-rating"
+                  id="rating"
+                  type="number"
+                  inputmode="numeric"
+                  min="40"
+                  max="99"
+                  step="1"
+                  required
+                  aria-describedby="rating-hint rating-error"
+                />
+                <p class="field-error" id="rating-error"></p>
+                <label class="label label-reason" for="reason">Reason for change</label>
+                <textarea
+                  class="input input-reason"
+                  id="reason"
+                  rows="2"
+                  maxlength="240"
+                  placeholder="What changed?"
+                  required
+                  aria-describedby="reason-error"
+                ></textarea>
+                <p class="field-error" id="reason-error"></p>
+                <button class="primary" id="save" type="submit">Save rating</button>
+              </fieldset>
+              <p class="form-status" id="form-status" role="status"></p>
+              <p class="form-note">Saved in the local database only.</p>
+            </form>
+
+            <div class="facts">
+              <p class="facts-head">
+                <span>
+                  Original rating <span aria-hidden="true">·</span>
+                  <strong id="detail-original"></strong>
+                </span>
+                <span class="facts-source">Source date <time id="detail-source"></time></span>
+              </p>
+              <p class="facts-basis" id="detail-basis"></p>
+              <p class="facts-note" id="detail-note" hidden></p>
+              <ul class="facts-pools" id="detail-pools" aria-label="Categories"></ul>
+            </div>
+
+            <section class="history" aria-labelledby="history-title">
+              <h3 class="history-title" id="history-title">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M3 12a9 9 0 1 0 2.64-6.36L3 8.3M3 3.5v4.8h4.8M12 7.5V12l3 2" />
+                </svg>
+                <span id="history-heading">No rating changes yet</span>
+              </h3>
+              <ol class="history-list" id="history-list"></ol>
+            </section>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <template id="row-template">
+      <li>
+        <button class="row" type="button">
+          <span class="avatar" aria-hidden="true"></span>
+          <span class="row-player">
+            <span class="row-name"></span>
+            <span class="row-sub"></span>
+          </span>
+          <span class="row-club"></span>
+          <span class="row-pos"></span>
+          <span class="row-rating"></span>
+          <svg class="icon row-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m9 6 6 6-6 6" />
+          </svg>
+        </button>
+      </li>
+    </template>
+
+    <template id="history-template">
+      <li class="history-item">
+        <p class="history-line">
+          <span class="history-change">
+            <span class="visually-hidden history-spoken"></span>
+            <span aria-hidden="true">
+              <span class="history-from"></span>
+              →
+              <strong class="history-to"></strong>
+            </span>
+          </span>
+          <time class="history-time"></time>
+        </p>
+        <p class="history-reason"></p>
+      </li>
+    </template>
+  </body>
+</html>

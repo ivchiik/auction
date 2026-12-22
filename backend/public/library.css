@@ -1,0 +1,959 @@
+/* Card library (library.html). The page loads /styles.css, the Catalog studio base, first, so this
+   file only adds what the library needs. index.html also loads it for its row of studio links, so
+   every other rule here is scoped to lib- classes. */
+
+:root {
+  --paper: #fffdf9;
+  --lavender: #d8d0f0;
+  --lavender-wash: #f0ecf9;
+}
+
+/* ---- Links under a page title (here and on index.html) ---- */
+
+.studio-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 28px;
+}
+
+/* ---- Page heading ---- */
+
+.lib-count:empty {
+  display: none;
+}
+
+.lib-count::before {
+  content: "/";
+  content: "/" / "";
+  margin-right: 13px;
+}
+
+/* ---- Group picker: a full-width grid under the title, with a note on the chosen group ---- */
+
+.lib-groups {
+  display: grid;
+  flex: 1 0 100%;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Rows of equal cells on a 60-column grid. library.js gives every group its span for each width
+   (--span-wide, --span-medium, --span-narrow), fuller rows first, so eleven groups make a row of
+   six and a row of five on wide screens with no empty cells. The 4-pixel gaps between cells are
+   the cells' own padding, because 59 grid gaps would take more room than the names. */
+.lib-groups-track {
+  display: grid;
+  grid-template-columns: repeat(60, minmax(0, 1fr));
+  row-gap: 4px;
+  padding: 5px 3px;
+  border-radius: 12px;
+  background: var(--stone);
+}
+
+.lib-group {
+  position: relative;
+  display: grid;
+  grid-column: span var(--span-wide, 60);
+  min-width: 0;
+  padding-inline: 2px;
+}
+
+.lib-group input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.lib-group-face {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--ink-muted);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+/* The grid keeps every name whole; this only guards against an unexpectedly long new name. */
+.lib-group-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lib-group-count {
+  flex: none;
+  font-size: 13px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.lib-group input:checked + .lib-group-face {
+  background: var(--forest);
+  color: var(--ivory);
+}
+
+.lib-group input:focus-visible + .lib-group-face {
+  outline: 3px solid var(--forest);
+  outline-offset: 2px;
+}
+
+.lib-groups-note {
+  max-width: 72ch;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+@media (hover: hover) {
+  .lib-group:hover input:not(:checked) + .lib-group-face {
+    color: var(--ink);
+  }
+}
+
+/* 48-pixel targets for fingers. The stacked cells below are 48 pixels tall already. */
+@media (pointer: coarse) {
+  .lib-group-face {
+    padding-block: 13px;
+  }
+}
+
+/* Where saved ratings go: its own row under the groups. */
+.lib-storage {
+  display: flex;
+  flex: 1 0 100%;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.lib-storage strong {
+  color: var(--ink);
+}
+
+.lib-storage-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--disabled);
+}
+
+.lib-storage[data-mode="local"] .lib-storage-dot {
+  background: var(--forest);
+}
+
+.lib-storage[data-mode="practice"] {
+  border-color: var(--lavender);
+  background: var(--lavender-wash);
+}
+
+.lib-storage[data-mode="practice"] .lib-storage-dot {
+  background: var(--vermilion);
+}
+
+.lib-storage[data-mode="offline"] .lib-storage-dot,
+.lib-storage[data-mode="error"] .lib-storage-dot {
+  background: var(--danger);
+}
+
+/* ---- Workspace: a wider editor column for the ratings and grades ---- */
+
+.lib-workspace {
+  grid-template-columns: minmax(0, 1fr) 420px;
+}
+
+/* ---- Filters: search and pack, side by side while both have room for whole titles ---- */
+
+.lib-filters {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.lib-filters .field-search {
+  grid-column: auto;
+}
+
+/* ---- Card list: card, position, Studio rating ---- */
+
+/* The position column fits the longest names, such as "Shooting guard", in capitals. */
+.lib-list-head,
+.lib-cards .row {
+  grid-template-columns: 36px minmax(0, 1fr) minmax(0, 136px) 52px 16px;
+}
+
+.lib-list-head .head-pos {
+  grid-column: 3;
+}
+
+.lib-list-head .head-rating {
+  grid-column: 4 / 6;
+}
+
+.lib-cards .row {
+  min-height: 62px;
+  padding-block: 8px;
+}
+
+.lib-cards .row-sub {
+  display: block;
+}
+
+.lib-cards .row-pos {
+  overflow: hidden;
+  color: var(--ink-muted);
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* A character's position is the side its source published, shown as a tag: in the position column,
+   or before the subtitle once a narrow list hides that column (below). The word tells the sides
+   apart; the villain tag's dark fill only helps. */
+.lib-cards .lib-row-side {
+  display: none;
+}
+
+.lib-cards .row[data-side] .row-pos,
+.lib-cards .row[data-side] .lib-row-side {
+  justify-self: start;
+  max-width: 100%;
+  padding: 1px 6px;
+  border: 1px solid var(--forest);
+  border-radius: 4px;
+  color: var(--forest);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+.lib-cards .row[data-side="villain"] .row-pos,
+.lib-cards .row[data-side="villain"] .lib-row-side {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+/* ---- Editor: card heading ---- */
+
+/* The halfway line is a football detail; the ring stays behind the rating as a seal. */
+.lib-hero::before {
+  display: none;
+}
+
+/* Group and position wrap between whole names, so a two-word position such as "Sports car" moves
+   to its own line instead of splitting. */
+.lib-hero .hero-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.45em;
+}
+
+.lib-hero .hero-kicker > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The big number is the Studio rating, so it says so. */
+.lib-hero-rating {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+}
+
+.lib-hero-label {
+  color: var(--mist);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.lib-note {
+  margin: 20px 24px 0;
+  padding-left: 14px;
+  border-left: 3px solid var(--vermilion);
+  color: var(--ink-muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ---- Three ratings side by side: imported, new games, Studio ---- */
+
+/* Each rating has a tone that its section heading below repeats: stone for imported, lavender for
+   new games and the selected green for the Studio rating edited here. */
+.lib-scores {
+  container: lib-scores / inline-size;
+  margin: 20px 24px 0;
+}
+
+/* Labels, figures and notes share rows across the three cells, so the figures line up even when a
+   label wraps. */
+.lib-compare {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, auto);
+  column-gap: 8px;
+  margin: 0;
+}
+
+.lib-score {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 2px;
+  align-content: start;
+  min-width: 0;
+  padding: 10px 10px 12px;
+  border-radius: 10px;
+  background: var(--stone);
+}
+
+.lib-score.is-game {
+  background: var(--lavender-wash);
+  box-shadow: inset 0 0 0 1px var(--lavender);
+}
+
+.lib-score.is-current {
+  background: var(--selected);
+}
+
+.lib-score dt {
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.lib-score-value {
+  margin: 0;
+  color: var(--forest);
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.lib-score-note {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.lib-explain {
+  margin-top: 10px;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+/* Narrow panels list the three as rows: label and note on the left, figure on the right. */
+@container lib-scores (max-width: 329px) {
+  .lib-compare {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: 6px;
+  }
+
+  .lib-score {
+    grid-row: auto;
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "label value"
+      "note value";
+    align-items: center;
+    column-gap: 12px;
+    padding: 8px 12px;
+  }
+
+  .lib-score dt {
+    grid-area: label;
+  }
+
+  .lib-score-value {
+    grid-area: value;
+    font-size: 28px;
+  }
+
+  .lib-score-note {
+    grid-area: note;
+  }
+}
+
+/* ---- Section headings: Studio rating, New games, Imported ---- */
+
+.lib-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 20px;
+  text-transform: uppercase;
+}
+
+.lib-section-title::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--forest-line);
+  border-radius: 3px;
+  background: var(--section-tone, var(--stone));
+}
+
+.lib-section-title.is-imported {
+  --section-tone: var(--stone);
+}
+
+.lib-section-title.is-game {
+  --section-tone: var(--lavender);
+}
+
+.lib-section-title.is-current {
+  --section-tone: var(--selected);
+}
+
+/* The Studio form opens its own section, ruled off from the ratings above it. */
+.lib-editor {
+  margin: 22px 24px 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--rule);
+}
+
+.lib-editor .lib-section-title {
+  margin-bottom: 14px;
+}
+
+/* ---- New games: role, facts, graded profile and the grade sandbox ---- */
+
+.lib-profile {
+  margin: 24px 24px 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+
+.lib-profile-empty {
+  margin-top: 10px;
+  color: var(--ink-muted);
+}
+
+.lib-role {
+  margin-top: 10px;
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.lib-role strong {
+  color: var(--ink);
+}
+
+.lib-traits {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 132px), 1fr));
+  gap: 10px 16px;
+  margin: 12px 0 0;
+}
+
+.lib-traits:empty {
+  display: none;
+}
+
+.lib-traits > div {
+  min-width: 0;
+}
+
+.lib-traits dt {
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lib-traits dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.lib-whatif {
+  margin-top: 18px;
+}
+
+.lib-whatif-legend {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.lib-whatif-hint {
+  margin-top: 2px;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.lib-metrics-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* One graded quality: name and points, then grade × weight with its slider, then why. A bar on the
+   left turns vermilion while the grade differs from the game's; the "Was" note says so in words. */
+.lib-metric {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 10px 0 12px 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.lib-metric::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 14px;
+  left: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--stone);
+}
+
+.lib-metric[data-changed]::before {
+  background: var(--vermilion);
+}
+
+.lib-metric-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lib-metric-name {
+  min-width: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.lib-metric-points {
+  flex: none;
+  color: var(--forest);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.lib-metric-controls {
+  display: grid;
+  grid-template-columns: 60px auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 10px;
+}
+
+.lib-grade {
+  width: 60px;
+  height: 40px;
+  padding: 0 6px;
+  border: 1px solid var(--field-line);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+  /* 16 pixels keeps iOS from zooming the page when the field takes focus. */
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  appearance: textfield;
+}
+
+.lib-grade::-webkit-inner-spin-button,
+.lib-grade::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.lib-grade:focus-visible {
+  outline-width: 2px;
+  outline-offset: 0;
+}
+
+.lib-metric[data-changed] .lib-grade {
+  border-color: var(--vermilion);
+  box-shadow: inset 0 0 0 1px var(--vermilion);
+}
+
+.lib-grade[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.lib-metric-weight {
+  color: var(--ink-muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lib-grade-range {
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
+  accent-color: var(--forest);
+  cursor: pointer;
+}
+
+.lib-metric-basis {
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.lib-metric-was {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.lib-metric-was:empty {
+  display: none;
+}
+
+/* Weighted total, then the rounded score. While a grade differs, the score turns into an acid
+   preview tag and the game's own figures follow as "was". */
+.lib-total {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-top: 10px;
+  border-top: 2px solid var(--ink);
+}
+
+.lib-total-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+}
+
+.lib-total-row dt {
+  font-weight: 700;
+}
+
+.lib-total-figures {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.lib-total-was {
+  order: -1;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.lib-total-value {
+  font-weight: 700;
+}
+
+.lib-total-score {
+  color: var(--forest);
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.lib-whatif[data-state="preview"] .lib-total-score {
+  padding-inline: 8px;
+  border-radius: 8px;
+  background: var(--acid);
+}
+
+.lib-whatif-status {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.lib-whatif-status:empty {
+  display: none;
+}
+
+.lib-whatif-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.lib-whatif-actions .text-button {
+  flex: 1 1 auto;
+  padding-inline: 14px;
+}
+
+.lib-whatif-actions .lib-use {
+  border-color: var(--forest);
+}
+
+.lib-whatif-actions .text-button[aria-disabled="true"] {
+  border-color: var(--field-line);
+  background: var(--paper);
+  color: var(--ink-muted);
+  cursor: default;
+}
+
+.lib-method {
+  margin-top: 12px;
+  color: var(--ink-muted);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.lib-method strong {
+  color: var(--ink);
+}
+
+.lib-method.lib-warning {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+/* ---- Imported rating and where the card appears ---- */
+
+.lib-imported .lib-section-title {
+  margin-bottom: 8px;
+}
+
+.lib-packs-head {
+  margin-top: 0;
+}
+
+/* One pack per line: a side filter's title ("Naruto · Heroes") has a dot of its own, so dots between
+   packs would blur where one ends. */
+.lib-facts .facts-pools {
+  display: grid;
+  gap: 2px;
+  margin-top: 4px;
+}
+
+.lib-facts .facts-pools li {
+  overflow-wrap: anywhere;
+}
+
+.lib-facts .facts-pools li + li::before {
+  content: none;
+}
+
+.lib-pool-tag {
+  display: inline-block;
+  margin-left: 2px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--lavender-wash);
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 18px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lib-id {
+  margin-top: 12px;
+  color: var(--ink-muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.lib-id code {
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+/* ---- Interaction details ---- */
+
+@media (hover: hover) {
+  .lib-whatif-actions .text-button[aria-disabled="true"]:hover {
+    background: var(--paper);
+  }
+}
+
+@media (pointer: coarse) {
+  .lib-grade {
+    height: 48px;
+  }
+
+  .lib-grade-range {
+    height: 44px;
+  }
+
+  .lib-whatif-actions .text-button {
+    min-height: 48px;
+  }
+}
+
+/* ---- Narrower screens ---- */
+
+/* Rows of six still fit each name beside its count, with a little less padding. */
+@media (max-width: 1179px) {
+  .lib-workspace {
+    grid-template-columns: minmax(0, 1fr) 384px;
+  }
+
+  .lib-group-face {
+    padding-inline: 8px;
+  }
+}
+
+/* One column: the list, then the editor after a card is chosen (styles.css hides the other). The
+   groups fill rows of four, each name over its count. */
+@media (max-width: 959px) {
+  .lib-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lib-group {
+    grid-column: span var(--span-medium, 60);
+  }
+
+  .lib-group-face {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 6px 4px;
+    line-height: 20px;
+  }
+
+  .lib-group-name {
+    max-width: 100%;
+  }
+
+  .lib-group-count {
+    line-height: 16px;
+  }
+}
+
+/* The smallest phones: rows of three, so "Characters" keeps its whole name. */
+@media (max-width: 419px) {
+  .lib-group {
+    grid-column: span var(--span-narrow, 60);
+  }
+}
+
+/* These follow the list column (a container in styles.css), not the window. */
+
+/* Search over pack, so a long pack or pool title shows in full. */
+@container (max-width: 640px) {
+  .lib-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 560px) {
+  .lib-list-head,
+  .lib-cards .row {
+    grid-template-columns: 36px minmax(0, 1fr) 34px 14px;
+  }
+
+  .lib-list-head .head-pos,
+  .lib-cards .row-pos {
+    display: none;
+  }
+
+  .lib-list-head .head-rating {
+    grid-column: 3 / 5;
+  }
+
+  /* With the position column gone, a hero or villain tag leads the subtitle line. */
+  .lib-cards .row[data-side] .row-sub {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .lib-cards .row[data-side] .lib-row-side {
+    display: block;
+    flex: none;
+    padding-block: 0;
+    line-height: 14px;
+  }
+
+  .lib-cards .row[data-side] .lib-row-subtitle {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 639px) {
+  .lib-groups,
+  .lib-storage {
+    flex: none;
+  }
+
+  .lib-note,
+  .lib-scores,
+  .lib-editor,
+  .lib-profile {
+    margin-inline: 18px;
+  }
+}
+
+/* The count gets a line of its own under "Collections" instead of breaking mid-phrase. */
+@media (max-width: 519px) {
+  .lib-eyebrow {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .lib-count {
+    flex: 1 0 100%;
+    padding-left: 35px;
+  }
+
+  .lib-count::before {
+    content: none;
+  }
+
+  .lib-group-face {
+    font-size: 14px;
+  }
+}
